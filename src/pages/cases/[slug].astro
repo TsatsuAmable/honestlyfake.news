@@ -4,9 +4,14 @@ import Site from '../../layouts/Site.astro';
 import Share from '../../components/Share.astro';
 import Sharing from '../../components/Sharing.astro';
 import Inline from '../../components/Inline.astro';
+import ReaderChallenges from '../../components/ReaderChallenges.astro';
+import { challengesFor, validateChallengeTargets } from '../../lib/reader-challenges';
 
 export async function getStaticPaths() {
-  return (await getCollection('cases', ({ data }) => process.env.HFN_PREVIEW === '1' || data.editorial.status === 'approved')).map(entry => ({ params: { slug: entry.id }, props: { entry } }));
+  const cases = await getCollection('cases');
+  validateChallengeTargets(new Map(cases.map(entry => [entry.id, new Set(entry.data.points.map(point => point.id))])));
+  return cases.filter(({ data }) => process.env.HFN_PREVIEW === '1' || data.editorial.status === 'approved')
+    .map(entry => ({ params: { slug: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props as { entry: CollectionEntry<'cases'> };
 const c = entry.data;
@@ -30,7 +35,7 @@ const meta = 'Fictional role reversal. ' + c.summary;
 <p class="note quote-guide">Tap a quote to find it in its story. Publisher links open in a new tab.</p>
 <section class="comparison-section" id="investigate" aria-labelledby="investigate-title">
 <div class="intro"><div class="pair-top"><h2 id="investigate-title">What the story leaves out</h2><Share target="investigate" kind="analysis" title="What the story leaves out"/></div></div>
-{c.points.map((p,i) => <article id={`share-${p.id}`} class="pair comparison-row">
+{c.points.map((p,i) => { const challenge = challengesFor(entry.id, p.id); return <div class="challenge-layout"><article id={`share-${p.id}`} class="pair comparison-row">
 <div class="pair-top comparison-heading"><h3><span>{i+1}.</span> {p.headline}</h3><Share target={`share-${p.id}`} title={p.headline}/></div>
 <div class="comic-duo comparison-grid">
 <div class="panel fictional"><p class="label">Honestly fake</p><p><a class="quote-link" href={`#the-${p.id}`} aria-label={p.fictionQuote + ' — highlight this in our story'}><mark class="match">{p.fictionQuote}</mark></a></p></div>
@@ -46,7 +51,9 @@ const meta = 'Fictional role reversal. ' + c.summary;
 <p class="card-jump"><a href={`#share-${p.id}`}>Back to the comparison <span aria-hidden="true">↑</span></a></p>
 </section>
 </div>
-</article>)}
+</article>
+<ReaderChallenges point={p.id} {...challenge} />
+</div>; })}
 <p class="comparison-reflection">{c.reflection}</p>
 {c.interpretation?.length ? <details class="gate invest" id="interpretation"><summary>Our reading, if you want it</summary><div class="intro section-gap"><div class="pair-top"><h3>Our reading</h3><Share target="interpretation" kind="analysis" title="Our reading" /></div>{c.interpretation.map(p => <p><strong>{p.label}</strong> <Inline parts={p.body} /></p>)}</div></details> : null}
 <section class="toolkit" id="toolkit" aria-labelledby="toolkit-title"><div class="pair-top"><h3 id="toolkit-title">Questions worth keeping</h3><Share target="toolkit" kind="analysis" title="Questions worth keeping" /></div><ul>{c.questions.map(question => <li>{question}</li>)}</ul></section>
@@ -92,6 +99,10 @@ const meta = 'Fictional role reversal. ' + c.summary;
 .lead-illustration img{display:block;width:100%;height:auto;border:2px solid var(--ink)}
 .lead-illustration figcaption{color:var(--muted);font:.8rem/1.4 var(--sans);margin-top:.35rem}
 .comparison-reflection{max-width:65ch}
+.challenge-layout>.comparison-row{min-width:0}
+@media(min-width:76rem){
+  .challenge-layout:has(>.reader-challenges[open]){display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,25%);gap:1rem;align-items:start}
+}
 @media(min-width:59rem){
   .comparison-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.42fr);grid-template-rows:auto 1fr;grid-template-areas:"fiction original analysis" "note note analysis";gap:.8rem 1rem}
   .comparison-grid .label{min-height:0}

@@ -1,0 +1,34 @@
+---
+import type { Challenge } from '../lib/reader-challenges';
+interface Props { point: string; items: Challenge[]; demo: boolean; formUrl: string | null; }
+const { point, items, demo, formUrl } = Astro.props;
+---
+{(items.length > 0 || formUrl) && (
+  <details class="reader-challenges" id={`challenges-${point}`} data-challenge-demo={demo ? '' : undefined}>
+    <summary>{items.length ? `Reader challenges (${items.length})` : 'Challenge this comparison'}</summary>
+    <section class="challenge-pane" aria-label="Reader challenges">
+      {demo && <p class="challenge-example">Example only, not a reader submission</p>}
+      {items.length > 0 && (
+        <ol class="challenge-list" tabindex="0" aria-label="Published challenges">
+          {items.map(item => <li id={`objection-${item.id}`}>
+            <blockquote>{item.disputed}</blockquote>
+            <p><strong>Challenge:</strong> {item.objection}</p>
+            {item.source && <p><a href={item.source} rel="noreferrer">Source for the challenge</a></p>}
+            <p><strong>Our response:</strong> {item.reply}</p>
+          </li>)}
+        </ol>
+      )}
+      {formUrl && <p class="challenge-submit"><a href={formUrl} rel="noreferrer">{items.length ? 'Challenge this comparison' : 'Open the Google Form'}</a></p>}
+    </section>
+  </details>
+)}
+<style>
+.reader-challenges{min-width:0;margin:.65rem 0 .85rem;font:.9rem/1.45 var(--sans)}
+.reader-challenges summary{cursor:pointer;width:fit-content;font-weight:750;padding:.4rem .65rem;border:1px solid var(--ink);background:var(--paper)}
+.challenge-pane{margin-top:.45rem;border:1px solid var(--ink);background:var(--paper);padding:.75rem;overflow-wrap:anywhere}
+.challenge-example{margin:0 0 .45rem;font-size:.8rem;font-weight:700}
+.challenge-list{max-height:min(22rem,60vh);overflow:auto;list-style:none;padding:0;margin:0}
+.challenge-list li+li{border-top:1px solid var(--border);margin-top:.7rem;padding-top:.7rem}
+.challenge-list blockquote{margin:.25rem 0;border-inline-start:3px solid var(--red);padding-inline-start:.55rem;font-family:var(--serif)}
+.challenge-list p,.challenge-submit{margin:.45rem 0 0}
+</style>
