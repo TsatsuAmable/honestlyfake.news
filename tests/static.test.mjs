@@ -23,7 +23,7 @@ test('mode controls both directory listings and direct article routes', () => {
 test('each visible story preserves disclosure, anchors and sharing', () => {
   for (const { slug, data } of cases.filter(({ data }) => visible(data))) {
     const story = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
-    assert.match(story, /<p class="label">Fiction<\/p>\s*<h1[^>]*id="headline"/);
+    assert.match(story, /<p class="label">In a parallel universe<\/p>\s*<h1[^>]*id="headline"/);
     assert.doesNotMatch(story, /data-share="disclaimer"/);
     if (data.aiDisclosure) assert.match(story, /How this was made/);
     if (preview) assert.match(story, /noindex,nofollow/);
