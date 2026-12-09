@@ -56,7 +56,7 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
 <style>
 .home{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;width:min(100% - 2rem,92rem);margin:0 auto;border-top:5px solid var(--red);padding-top:.9rem}
 .home-menu,.story-list{min-width:0}
-.home-menu .logo{display:inline-block;margin-bottom:.65rem;font-size:clamp(1.35rem,1.7vw,1.7rem)}
+.home-menu .logo{display:inline-block;margin-bottom:.65rem}
 .home-menu nav,.views,.facets{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .8rem}
 .home-menu nav{font-size:.85rem}
 .home-menu nav a{display:block;padding:.35rem 0}
@@ -91,8 +91,8 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
 @media(min-width:52rem){
   .listing-bar{align-items:flex-end}
   #case-query{display:block}
-  .home{grid-template-columns:15rem minmax(0,1fr);gap:1.6rem}
-  .home-menu .logo{font-size:clamp(1.35rem,1.5vw,1.45rem)}
+  .home{grid-template-columns:17.25rem minmax(0,1fr);gap:1.6rem}
+  .case-grid{grid-template-columns:repeat(auto-fill,minmax(min(15rem,100%),1fr))}
   .home-menu{padding-right:1rem;border-right:1px solid var(--border)}
   .home-menu nav,.views,.facets{display:grid;align-items:start;gap:.15rem}
   .facets{margin:.75rem 0}.facets label:not(:first-child){margin-top:.45rem}

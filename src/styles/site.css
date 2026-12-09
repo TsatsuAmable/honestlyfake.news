@@ -36,8 +36,7 @@
 .brand-sidebar .tag{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.1rem .25rem;font-size:.73rem;transform:rotate(-2deg)}
 .brand-sidebar .tag::before{left:1.1rem;top:-.37rem;border-left:2px solid var(--comic);border-top:2px solid var(--comic);border-bottom:0}
 
-/* Keep the text wordmark intact; page styles provide a responsive size. */
-.brand-sidebar .logo-link{white-space:nowrap;overflow-wrap:normal}
+/* Use the same masthead type scale on the phone and desktop browse pages. */
+.brand-sidebar .logo-link{font-size:1.35rem;white-space:nowrap;overflow-wrap:normal}
 
 .tag-setup,.tag-payoff{white-space:nowrap}
-@media(min-width:52rem){.brand-sidebar .tag{flex-direction:column;align-items:flex-start;gap:.2rem;font-size:.9rem;line-height:1.35;padding:.35rem .6rem}}
