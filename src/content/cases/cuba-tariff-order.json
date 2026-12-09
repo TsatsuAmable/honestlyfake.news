@@ -8,6 +8,13 @@
     "International law"
   ],
   "order": 2,
+  "illustration": {
+    "path": "illustrations/tern-harbour.jpg",
+    "width": 1400,
+    "height": 700,
+    "alt": "An island bus driver looks out towards a ship on the horizon as passengers wait at a harbour stop.",
+    "caption": "Illustration of the fictional scenario."
+  },
   "headline": [
     {
       "text": "Fuel tariff order draws protest from island government"
