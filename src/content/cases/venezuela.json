@@ -1,0 +1,175 @@
+{
+  "title": "Beijing praised for taking its foot off America’s neck.",
+  "standfirst": "Officials hail the easing of their own restrictions as a breakthrough for American self-reliance.",
+  "summary": "A fictional role reversal that examines who gets credit for good news, what a poll actually asked, and what the coverage leaves unsaid.",
+  "tags": [
+    "Venezuela",
+    "Polling",
+    "Foreign policy"
+  ],
+  "order": 1,
+  "headline": [
+    {
+      "text": "Beijing praised for "
+    },
+    {
+      "id": "rescue",
+      "text": "taking its foot off America’s neck"
+    },
+    {
+      "text": "."
+    }
+  ],
+  "paragraphs": [
+    [
+      {
+        "text": "BEIJING. A month after removing the US president, China eased some of the restrictions it had imposed on American oil. The oil, which had been awaiting permission to be oil, responded positively."
+      }
+    ],
+    [
+      {
+        "text": "When asked whether things could get better, Americans said yes. "
+      },
+      {
+        "id": "mandate",
+        "text": "Relief was promptly filed under approval."
+      }
+    ],
+    [
+      {
+        "text": "In a rare act of restraint, Beijing "
+      },
+      {
+        "id": "halo",
+        "text": "let Americans take some of the credit"
+      },
+      {
+        "text": " for looking forward to their own future."
+      }
+    ]
+  ],
+  "reveal": "Nothing in the Beijing brief happened. The swap puts China in the US’s role and the US in Venezuela’s. The poll below is real and concerns Venezuelan respondents. There was no US poll in the fictional brief.",
+  "source": {
+    "url": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows",
+    "title": "Venezuelans optimistic about future, poll shows",
+    "credit": "Jeronimo Gonzalez · Semafor · 13 February 2026",
+    "publication": "Semafor"
+  },
+  "reflection": "Did your judgment change when the names changed? What difference between the cases would make that change fair?",
+  "aiDisclosure": "AI helped draft the counterfactual, develop the analysis and build this page.",
+  "points": [
+    {
+      "id": "rescue",
+      "headline": "Beijing lifts its boot. Wins humanitarian award.",
+      "fictionQuote": "taking its foot off America’s neck",
+      "sourceUrl": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows#:~:text=liberalized%20key%20economic%20sectors",
+      "sourceQuote": "liberalized key economic sectors",
+      "note": "The boot is now eligible for a peace prize.",
+      "question": "Who gets credit for lifting a restriction they imposed?",
+      "context": "Semafor’s report on Venezuela describes changes after the US took Maduro into custody.",
+      "assumption": "If Washington eases a restriction, the relief counts in its favour without asking who imposed it.",
+      "take": "Taking away a restriction you imposed can help. Calling it a rescue leaves out who tightened the screws.",
+      "evidence": [
+        {
+          "text": "The US Government Accountability Office",
+          "url": "https://www.gao.gov/products/gao-21-239"
+        },
+        {
+          "text": " found that US sanctions likely contributed to Venezuela’s steeper economic decline. "
+        },
+        {
+          "text": "A January 2026 US Treasury licence",
+          "url": "https://ofac.treasury.gov/recent-actions/20260129"
+        },
+        {
+          "text": " allowed certain oil transactions previously barred. Neither source says sanctions caused the whole crisis."
+        }
+      ]
+    },
+    {
+      "id": "mandate",
+      "headline": "Hope counted as a standing ovation.",
+      "fictionQuote": "Relief was promptly filed under approval.",
+      "sourceUrl": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows#:~:text=overwhelmingly%20approved%20of%20recent%20changes",
+      "sourceQuote": "overwhelmingly approved of recent changes",
+      "note": "Apparently the pollsters could hear clapping.",
+      "question": "When did hope become a vote of approval?",
+      "context": "Semafor uses this wording to summarise a Venezuelan public-opinion survey.",
+      "assumption": "A better outlook for Venezuela amounts to approval of what the US did.",
+      "take": "The poll found hope. The story makes it sound like applause. The subgroup results show why you can’t treat those two questions as interchangeable.",
+      "evidence": [
+        {
+          "text": "Among Chavista respondents, 64% rated the country’s direction positively ("
+        },
+        {
+          "text": "figure 7",
+          "url": "https://www.atlanticcouncil.org/wp-content/uploads/2026/02/02.06.2026-ENG-VZLA-Gold-Glove-PPTX.v3.nd-1-public-2-18-AC-1.pdf#page=7"
+        },
+        {
+          "text": "), and 91% disapproved of what happened to Maduro ("
+        },
+        {
+          "text": "figure 5",
+          "url": "https://www.atlanticcouncil.org/wp-content/uploads/2026/02/02.06.2026-ENG-VZLA-Gold-Glove-PPTX.v3.nd-1-public-2-18-AC-1.pdf#page=5"
+        },
+        {
+          "text": "). Across all respondents, 55% approved of what happened to him. The subgroup figures answer different questions; the report does not show how each person answered both."
+        }
+      ]
+    },
+    {
+      "id": "halo",
+      "headline": "Good news. Credit already assigned.",
+      "fictionQuote": "let Americans take some of the credit",
+      "sourceUrl": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows#:~:text=captured%20the%20country%E2%80%99s%20leader",
+      "sourceQuote": "captured the country’s leader",
+      "note": "The good news hadn’t filed its own press release.",
+      "question": "What proves the US intervention caused the optimism?",
+      "context": "Semafor puts the US action and Venezuelans’ optimism in the same account.",
+      "assumption": "If good news follows US intervention, Washington gets the credit.",
+      "take": "Put the intervention next to the good news and it starts to look like the cause. The optimism question doesn’t tell us who deserves the credit.",
+      "evidence": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "survey’s optimism question",
+          "url": "https://www.atlanticcouncil.org/wp-content/uploads/2026/02/02.06.2026-ENG-VZLA-Gold-Glove-PPTX.v3.nd-1-public-2-18-AC-1.pdf#page=8"
+        },
+        {
+          "text": " asked about Venezuela’s future. It does not establish why people felt hopeful. The sequence alone cannot separate reactions to leadership change, sanctions relief or other expectations."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    "Who put the restriction there in the first place?",
+    "Did they approve of what happened, or did they think things would get better?",
+    "What shows that the intervention caused the optimism?"
+  ],
+  "interpretation": [
+    {
+      "label": "Interpretation, not a finding:",
+      "body": [
+        {
+          "text": "Our aim is to test how reporting can invite a judgment it never states. We read this briefing as inviting a favourable view of US intervention. A fair alternative is that it’s a short report on polling and near-term developments, not an argument that the intervention was justified. The survey does record real optimism and support for some US actions."
+        }
+      ]
+    },
+    {
+      "label": "Our standard:",
+      "body": [
+        {
+          "text": "We would apply the same test to any outside power. Public approval doesn’t settle legal authority; that is a separate question under principles such as those in the "
+        },
+        {
+          "text": "UN Charter",
+          "url": "https://www.un.org/en/about-us/un-charter/full-text"
+        },
+        {
+          "text": ". We don’t claim to know the reporter’s intent or how any particular reader understood the briefing."
+        }
+      ]
+    }
+  ]
+}
