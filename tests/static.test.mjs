@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { runInNewContext } from 'node:vm';
 
 const home = readFileSync('dist/index.html', 'utf8');
 const preview = process.env.HFN_PREVIEW === '1';
@@ -23,7 +24,7 @@ test('mode controls both directory listings and direct article routes', () => {
 test('each visible story preserves disclosure, anchors and sharing', () => {
   for (const { slug, data } of cases.filter(({ data }) => visible(data))) {
     const story = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
-    assert.match(story, /<p class="label">Fiction<\/p>\s*<h1[^>]*id="headline"/);
+    assert.match(story, /<p class="label">In a parallel universe<\/p>\s*<h1[^>]*id="headline"/);
     assert.doesNotMatch(story, /data-share="disclaimer"/);
     if (data.aiDisclosure) assert.match(story, /How this was made/);
     if (preview) assert.match(story, /noindex,nofollow/);
@@ -31,6 +32,60 @@ test('each visible story preserves disclosure, anchors and sharing', () => {
       for (const prefix of ['the-', 'share-', 'evidence-']) assert.ok(story.includes(`id="${prefix}${id}"`));
       assert.ok(story.includes(`href="#evidence-${id}"`));
       assert.ok(story.includes(`data-share="evidence-${id}"`));
+    }
+  }
+});
+
+test('stories with teaser art expose a large card and a real JPEG', () => {
+  for (const { slug, data } of cases.filter(({ data }) => visible(data) && data.shareImage)) {
+    const story = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
+    const url = story.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+    assert.ok(url, 'Missing og:image');
+    assert.ok(new URL(url).pathname.endsWith('/' + data.shareImage.path));
+    assert.match(story, /name="twitter:card" content="summary_large_image"/);
+    assert.match(story, /property="og:image:alt"/);
+    assert.match(story, /property="og:image:width" content="1200"/);
+    assert.match(story, /property="og:image:height" content="630"/);
+    const bytes = readFileSync(`dist/${data.shareImage.path}`);
+    assert.deepEqual([...bytes.subarray(0,3)], [255,216,255]);
+  }
+});
+
+test('plain share text leads with the article or card headline', () => {
+  const script = readFileSync('src/components/Sharing.astro', 'utf8').match(/<script is:inline>([\s\S]+)<\/script>/)?.[1];
+  assert.ok(script);
+  for (const { slug, data } of cases.filter(({ data }) => visible(data))) {
+    const story = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
+    const decode = value => value.replace(/&(amp|quot|apos|lt|gt|#39);/g, (_, key) => ({amp:'&',quot:'"',apos:"'",'#39':"'",lt:'<',gt:'>'})[key]);
+    const actualTitle = story.match(/<details[^>]*data-share(?:="")?(?=\s|>)[^>]*data-title="([^"]+)"/)?.[1];
+    assert.equal(actualTitle && decode(actualTitle), data.title, 'Whole-article share uses the story headline');
+    const defs = [{ share: '', title: data.title, kind: 'fiction' }, ...data.points.map(point => ({ share: 'evidence-' + point.id, title: point.question, kind: 'analysis' }))];
+    const native = [];
+    const menus = defs.map(dataset => {
+      const links = ['x','bluesky','whatsapp'].map(platform => ({ dataset: {platform} }));
+      const selectors = {};
+      const node = selector => selectors[selector] ??= { addEventListener: () => {} };
+      node('[data-native]').addEventListener = (_, callback) => { node('[data-native]').click = callback; };
+      return { dataset, links, addEventListener: () => {}, querySelector: node, querySelectorAll: () => links };
+    });
+    const location = new URL('https://honestlyfake.news/cases/' + slug + '/');
+    runInNewContext(script, {
+      URL, URLSearchParams, location,
+      document: { querySelectorAll: () => menus, getElementById: () => null, addEventListener: () => {} },
+      addEventListener: () => {}, navigator: { share: value => { native.push(value); } }
+    });
+    for (const menu of menus) {
+      const expectedUrl = location.href + (menu.dataset.share ? '#' + menu.dataset.share : '');
+      for(const link of menu.links) {
+        const params = new URL(link.href).searchParams;
+        assert.equal(params.get('text').split('\n')[0], menu.dataset.title);
+        assert.match(params.get('text'), /fictional/i);
+        if (link.dataset.platform === 'x') assert.equal(params.get('url'), expectedUrl);
+        else assert.deepEqual(params.get('text').match(/https?:\/\/[^\s]+/g), [expectedUrl]);
+      }
+      menu.querySelector('[data-native]').click();
+      assert.equal(native.at(-1).text.split('\n')[0], menu.dataset.title);
+      assert.equal(native.at(-1).url, expectedUrl);
     }
   }
 });

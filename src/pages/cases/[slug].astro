@@ -12,15 +12,15 @@ const { entry } = Astro.props as { entry: CollectionEntry<'cases'> };
 const c = entry.data;
 const meta = 'Fictional role reversal. ' + c.summary;
 ---
-<Site title={`HonestlyFake.news | Fiction: ${c.title}`} description={meta} type="article" aiDisclosure={c.aiDisclosure}>
+<Site title={`HonestlyFake.news | Fiction: ${c.title}`} description={meta} type="article" aiDisclosure={c.aiDisclosure} shareImage={c.shareImage}>
 <main><section class="opening" aria-labelledby="headline"><article>
-<p class="label">Fiction</p>
+<p class="label">In a parallel universe</p>
 <h1 id="headline"><Inline parts={c.headline} /></h1>
 <p class="standfirst">{c.standfirst}</p>
 {c.paragraphs.map(parts => <p><Inline parts={parts} /></p>)}
 </article></section>
 <div class="opening-actions">
-<Share />
+<Share title={c.title} />
 <details class="gate outer" id="compare"><summary>Read the fine print</summary>
 <section class="reveal" aria-labelledby="compare-title">
 <div class="intro"><p class="label">The fine print</p><div class="pair-top"><h2 id="compare-title">We changed the names.</h2><Share target="compare" title="We changed the names" /></div><p>{c.reveal}</p></div>

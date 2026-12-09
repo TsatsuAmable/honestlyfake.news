@@ -76,7 +76,7 @@
       "question": "Who gets credit for lifting a restriction they imposed?",
       "context": "Semafor’s report on Venezuela describes changes after the US took Maduro into custody.",
       "assumption": "If Washington eases a restriction, the relief counts in its favour without asking who imposed it.",
-      "take": "Easing restrictions can help. Calling it an opening without saying who closed it leaves out half the story. And letting oil be sold is not the same as letting the seller decide what to do with the proceeds.",
+      "take": "Easing restrictions can help. But calling it an opening leaves out who closed the market in the first place. And letting Venezuela sell its oil isn’t the same as letting it choose who buys it or decide how to spend the proceeds.",
       "evidence": [
         {
           "text": "The US Government Accountability Office",
@@ -86,11 +86,11 @@
           "text": " found that US sanctions likely contributed to Venezuela’s steeper economic decline. "
         },
         {
-          "text": "A January 2026 US Treasury licence",
-          "url": "https://ofac.treasury.gov/recent-actions/20260129"
+          "text": "The January 2026 US Treasury licence",
+          "url": "https://ofac.treasury.gov/media/934886/download?inline="
         },
         {
-          "text": " allowed certain oil transactions previously barred. Neither source says sanctions caused the whole crisis."
+          "text": " allowed specified oil transactions by established US entities, with exclusions for certain counterparties. That reopened some trades without restoring unrestricted choice of trading partners. This does not mean sanctions caused the whole crisis."
         },
         {
           "text": " Under "
@@ -224,5 +224,9 @@
     "status": "approved",
     "approvedBy": "Tsatsu Amable",
     "approvedAt": "2026-12-09T13:28:27.743Z"
+  },
+  "shareImage": {
+    "path": "social/venezuela-shipments-v2.jpg",
+    "alt": "In a parallel universe: US crude shipments resume under Chinese licensing plan. A fictional tanker report illustrated in the style of a newspaper."
   }
 }
