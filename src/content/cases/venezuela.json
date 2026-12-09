@@ -1,7 +1,7 @@
 {
-  "title": "Beijing praised for taking its foot off America’s neck.",
-  "standfirst": "Officials hail the easing of their own restrictions as a breakthrough for American self-reliance.",
-  "summary": "A fictional role reversal that examines who gets credit for good news, what a poll actually asked, and what the coverage leaves unsaid.",
+  "title": "Americans optimistic about future, poll shows",
+  "standfirst": "A new poll finds Americans upbeat as Beijing eases some oil restrictions and an interim government takes over in Washington.",
+  "summary": "A fictional China–US role reversal about optimism after the removal of a president, the easing of oil restrictions, and who gets to decide how the proceeds are spent.",
   "tags": [
     "Venezuela",
     "Polling",
@@ -10,45 +10,53 @@
   "order": 1,
   "headline": [
     {
-      "text": "Beijing praised for "
-    },
-    {
-      "id": "rescue",
-      "text": "taking its foot off America’s neck"
-    },
-    {
-      "text": "."
+      "text": "Americans optimistic about future, poll shows"
     }
   ],
   "paragraphs": [
     [
       {
-        "text": "BEIJING. A month after removing the US president, China eased some of the restrictions it had imposed on American oil. The oil, which had been awaiting permission to be oil, responded positively."
-      }
-    ],
-    [
-      {
-        "text": "When asked whether things could get better, Americans said yes. "
+        "text": "WASHINGTON. Nearly three in four Americans surveyed say the country is headed in the right direction after Beijing took the US president into custody and eased restrictions on American oil. Researchers said "
       },
       {
         "id": "mandate",
-        "text": "Relief was promptly filed under approval."
+        "text": "even supporters of the former president welcomed recent changes"
+      },
+      {
+        "text": "."
       }
     ],
     [
       {
-        "text": "In a rare act of restraint, Beijing "
+        "text": "The former president’s deputy now leads the interim government. Beijing has "
+      },
+      {
+        "id": "rescue",
+        "text": "reopened American oil exports to approved buyers"
+      },
+      {
+        "text": " under new licences that lift part of the restrictions China had imposed. Chinese energy companies welcomed the move but say they want further reforms before investing."
+      }
+    ],
+    [
+      {
+        "text": "Some payments for American oil will go into accounts held by Beijing. The money remains American property, but Chinese officials decide when it can be released and for what purpose."
+      }
+    ],
+    [
+      {
+        "text": "The interim government has begun releasing some political prisoners. Chinese officials pointed to the releases and the poll as "
       },
       {
         "id": "halo",
-        "text": "let Americans take some of the credit"
+        "text": "early signs that Beijing’s intervention is working"
       },
       {
-        "text": " for looking forward to their own future."
+        "text": "."
       }
     ]
   ],
-  "reveal": "Nothing in the Beijing brief happened. The swap puts China in the US’s role and the US in Venezuela’s. The poll below is real and concerns Venezuelan respondents. There was no US poll in the fictional brief.",
+  "reveal": "The opening report and its US poll are fictional. It puts China in Washington’s role and the United States in Venezuela’s. The structure comes from the Semafor brief below. The paragraph on who controls oil proceeds draws on separate US policy documents, not on the brief.",
   "source": {
     "url": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows",
     "title": "Venezuelans optimistic about future, poll shows",
@@ -60,15 +68,15 @@
   "points": [
     {
       "id": "rescue",
-      "headline": "Beijing lifts its boot. Wins humanitarian award.",
-      "fictionQuote": "taking its foot off America’s neck",
+      "headline": "Beijing gives Americans permission to sell American oil.",
+      "fictionQuote": "reopened American oil exports to approved buyers",
       "sourceUrl": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows#:~:text=liberalized%20key%20economic%20sectors",
       "sourceQuote": "liberalized key economic sectors",
-      "note": "The boot is now eligible for a peace prize.",
+      "note": "The country selling the oil is not the country issuing the permission slips.",
       "question": "Who gets credit for lifting a restriction they imposed?",
       "context": "Semafor’s report on Venezuela describes changes after the US took Maduro into custody.",
       "assumption": "If Washington eases a restriction, the relief counts in its favour without asking who imposed it.",
-      "take": "Taking away a restriction you imposed can help. Calling it a rescue leaves out who tightened the screws.",
+      "take": "Easing restrictions can help. Calling it an opening without saying who closed it leaves out half the story. And letting oil be sold is not the same as letting the seller decide what to do with the proceeds.",
       "evidence": [
         {
           "text": "The US Government Accountability Office",
@@ -83,13 +91,23 @@
         },
         {
           "text": " allowed certain oil transactions previously barred. Neither source says sanctions caused the whole crisis."
+        },
+        {
+          "text": " Under "
+        },
+        {
+          "text": "Executive Order 14373, sections 4–5",
+          "url": "https://www.whitehouse.gov/presidential-actions/2026/01/safeguarding-venezuelan-oil-revenue-for-the-good-of-the-american-and-venezuelan-people/"
+        },
+        {
+          "text": ", the specified funds remained Venezuelan property, but the US Secretary of State directed how they could be disbursed. That applies to those funds, not to all Venezuelan oil income."
         }
       ]
     },
     {
       "id": "mandate",
       "headline": "Hope counted as a standing ovation.",
-      "fictionQuote": "Relief was promptly filed under approval.",
+      "fictionQuote": "even supporters of the former president welcomed recent changes",
       "sourceUrl": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows#:~:text=overwhelmingly%20approved%20of%20recent%20changes",
       "sourceQuote": "overwhelmingly approved of recent changes",
       "note": "Apparently the pollsters could hear clapping.",
@@ -120,14 +138,14 @@
     {
       "id": "halo",
       "headline": "Good news. Credit already assigned.",
-      "fictionQuote": "let Americans take some of the credit",
-      "sourceUrl": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows#:~:text=captured%20the%20country%E2%80%99s%20leader",
-      "sourceQuote": "captured the country’s leader",
+      "fictionQuote": "early signs that Beijing’s intervention is working",
+      "sourceUrl": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows#:~:text=Optimism%20is%20surging%20in%20Venezuela%20a%20month%20after%20Washington%20captured%20the%20country%E2%80%99s%20leader",
+      "sourceQuote": "Optimism is surging in Venezuela a month after Washington captured the country’s leader",
       "note": "The good news hadn’t filed its own press release.",
       "question": "What proves the US intervention caused the optimism?",
-      "context": "Semafor puts the US action and Venezuelans’ optimism in the same account.",
+      "context": "Semafor’s opening ties Venezuelan optimism to the period after Washington’s action.",
       "assumption": "If good news follows US intervention, Washington gets the credit.",
-      "take": "Put the intervention next to the good news and it starts to look like the cause. The optimism question doesn’t tell us who deserves the credit.",
+      "take": "Both events can be real without one explaining the other. The survey didn’t establish whether respondents were reacting to Maduro’s removal, expected sanctions relief or something else.",
       "evidence": [
         {
           "text": "The "
