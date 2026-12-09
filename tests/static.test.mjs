@@ -138,7 +138,7 @@ test('release retains the published Venezuela article and its homepage listing',
   assert.ok(home.includes('/cases/venezuela/"'), 'Release homepage lost its published Venezuela story');
 });
 
-test('the labelled tanker illustration leads the Venezuela story', () => {
+test('the tanker illustration leads the Venezuela story with descriptive alt text', () => {
   const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
   const story = readFileSync('dist/cases/venezuela/index.html', 'utf8');
   const standfirst = story.indexOf('class="standfirst"');
@@ -149,7 +149,18 @@ test('the labelled tanker illustration leads the Venezuela story', () => {
   const opening = story.slice(figure, firstParagraph);
   assert.ok(opening.includes('src="' + base + 'illustrations/venezuela-clearance.jpg"'));
   assert.match(opening, /alt="Editorial cartoon[^"]+"/);
-  assert.match(opening, /<figcaption>Illustration of the fictional scenario\./);
   assert.doesNotMatch(story.slice(comparison), /venezuela-clearance\.jpg/);
   assert.deepEqual([...readFileSync('dist/illustrations/venezuela-clearance.jpg').subarray(0, 3)], [255, 216, 255]);
+});
+
+test('lead illustrations retain alt text without boilerplate or empty captions', () => {
+  for (const { slug, data } of cases.filter(({ data }) => visible(data) && data.illustration)) {
+    const html = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
+    const figure = html.match(/<figure class="lead-illustration"[^>]*>[\s\S]*?<\/figure>/)?.[0];
+    assert.ok(figure, slug);
+    assert.match(figure, /alt="[^"]+"/);
+    assert.doesNotMatch(figure, /Illustration of the fictional scenario\./);
+    if (!data.illustration.caption) assert.doesNotMatch(figure, /<figcaption/);
+    assert.match(html, /class="label">In a parallel universe<\/p>/);
+  }
 });

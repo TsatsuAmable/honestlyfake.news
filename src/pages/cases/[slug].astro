@@ -18,7 +18,7 @@ const meta = 'Fictional role reversal. ' + c.summary;
 <p class="label">In a parallel universe</p>
 <h1 id="headline"><Inline parts={c.headline} /></h1>
 <p class="standfirst">{c.standfirst}</p>
-{c.illustration && <figure class="lead-illustration"><img src={base + c.illustration.path} width={c.illustration.width} height={c.illustration.height} alt={c.illustration.alt} decoding="async" /><figcaption>{c.illustration.caption}</figcaption></figure>}
+{c.illustration && <figure class="lead-illustration"><img src={base + c.illustration.path} width={c.illustration.width} height={c.illustration.height} alt={c.illustration.alt} decoding="async" />{c.illustration.caption && <figcaption>{c.illustration.caption}</figcaption>}</figure>}
 {c.paragraphs.map(parts => <p><Inline parts={parts} /></p>)}
 </article></section>
 <div class="opening-actions">
