@@ -73,7 +73,7 @@
     "publication": "Semafor"
   },
   "reflection": "Did your judgment change when we swapped the roles? What difference between the cases would make that change fair?",
-  "aiDisclosure": "AI helped draft the counterfactual, develop and check the analysis, and build this page.",
+  "aiDisclosure": "AI helped draft the counterfactual, develop and check the analysis, create the illustration, and build this page.",
   "points": [
     {
       "id": "rescue",
@@ -128,7 +128,14 @@
         {
           "text": ", January crude output fell to 780,000 barrels a day from 990,000 in December, while exports accelerated in the last week of January. Those are different measures, and a partial rebound is possible. The report also notes Venezuela’s own legislature opened parts of the oil sector to private operators; Washington was not the only actor."
         }
-      ]
+      ],
+      "illustration": {
+        "path": "illustrations/venezuela-clearance.jpg",
+        "width": 1400,
+        "height": 700,
+        "alt": "Editorial cartoon of an American oil tanker waiting at a gate controlled from a Chinese checkpoint.",
+        "caption": "Illustration of the fictional scenario. An American tanker waits for Chinese clearance."
+      }
     },
     {
       "id": "custody",

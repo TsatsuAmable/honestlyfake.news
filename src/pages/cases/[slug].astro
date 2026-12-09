@@ -27,13 +27,15 @@ const meta = 'Fictional role reversal. ' + c.summary;
 <div class="source"><p><strong>The original:</strong> <a href={c.source.url}>{c.source.title}</a></p><p class="note">{c.source.credit}</p><p><a href={c.source.url}>Read the full original at {c.source.publication} ↗</a></p></div></div>
 <p class="note quote-guide">Tap a quote to find it in its story. Publisher links open in a new tab.</p>
 <section class="comparison-section" id="investigate" aria-labelledby="investigate-title">
-<div class="intro"><div class="pair-top"><h2 id="investigate-title">What the story leaves out</h2><Share target="investigate" kind="analysis" title="What the story leaves out"/></div><p>Compare the wording, then check the analysis and its sources. Share any comparison or analysis on its own.</p></div>
+<div class="intro"><div class="pair-top"><h2 id="investigate-title">What the original leaves out</h2><Share target="investigate" kind="analysis" title="What the original leaves out"/></div><p>The fictional brief makes the framing easier to spot. Our analysis examines what the original coverage says or suggests, then checks it against the evidence.</p></div>
 {c.points.map((p,i) => <article id={`share-${p.id}`} class="pair comparison-row">
 <div class="pair-top comparison-heading"><h3><span>{i+1}.</span> {p.headline}</h3><Share target={`share-${p.id}`} title={p.headline}/></div>
 <div class="comic-duo comparison-grid">
 <div class="panel fictional"><p class="label">Honestly fake</p><p><a class="quote-link" href={`#the-${p.id}`} aria-label={p.fictionQuote + ' — highlight this in our story'}><mark class="match">{p.fictionQuote}</mark></a></p></div>
 <div class="panel original-panel"><p class="label">Technically true</p><p><q><a class="quote-link" href={p.sourceUrl} target="_blank" rel="noopener noreferrer"><mark class="match">{p.sourceQuote}</mark></a></q></p></div>
-<aside class="bubble comparison-note"><p><strong>Margin note</strong> {p.note}</p><p class="card-jump"><a href={`#evidence-${p.id}`}>Go to our analysis <span aria-hidden="true">↗</span></a></p></aside>
+<div class="comparison-aside"><aside class="bubble comparison-note"><p><strong>Margin note</strong> {p.note}</p><p class="card-jump comparison-jump"><a href={`#evidence-${p.id}`}>Go to our analysis <span aria-hidden="true">↗</span></a></p></aside>
+{p.illustration && <figure class="comparison-illustration"><img src={import.meta.env.BASE_URL.replace(/\/?$/, '/') + p.illustration.path} width={p.illustration.width} height={p.illustration.height} alt={p.illustration.alt} loading="lazy" decoding="async" /><figcaption>{p.illustration.caption}</figcaption></figure>}
+</div>
 <section class="panel analysis-panel" id={`evidence-${p.id}`} aria-labelledby={`analysis-question-${p.id}`}>
 <p class="label">Our analysis</p>
 <div class="pair-top"><h4 id={`analysis-question-${p.id}`}>{p.question}</h4><Share target={`evidence-${p.id}`} kind="analysis" title={p.question} /></div>
@@ -41,7 +43,7 @@ const meta = 'Fictional role reversal. ' + c.summary;
 <p class="assumption"><strong>The assumption:</strong> {p.assumption}</p>
 <p><strong>Our take:</strong> {p.take}</p>
 <details class="analysis-sources"><summary>The evidence</summary><p class="receipt"><Inline parts={p.evidence} /></p></details>
-<p class="card-jump"><a href={`#share-${p.id}`}>Back to the comparison <span aria-hidden="true">↑</span></a></p>
+<p class="card-jump comparison-jump"><a href={`#share-${p.id}`}>Back to the comparison <span aria-hidden="true">↑</span></a></p>
 </section>
 </div>
 </article>)}
@@ -77,7 +79,11 @@ const meta = 'Fictional role reversal. ' + c.summary;
 .comparison-grid .original-panel{grid-area:original}
 .comparison-grid .fictional,.comparison-grid .original-panel{align-self:stretch}
 .comparison-grid .label{min-height:2.5em}
-.comparison-grid .comparison-note{grid-area:note;margin:.2rem 0;max-width:100%}
+.comparison-grid .comparison-aside{grid-area:note;min-width:0}
+.comparison-grid .comparison-note{margin:.2rem 0;max-width:100%}
+.comparison-illustration{margin:.7rem 0 0}
+.comparison-illustration img{display:block;width:100%;height:auto;border:1px solid var(--ink)}
+.comparison-illustration figcaption{color:var(--muted);font:.8rem/1.4 var(--sans);margin-top:.35rem}
 .comparison-grid .analysis-panel{grid-area:analysis;background:var(--cream);border-top:4px solid var(--red);font: .93rem/1.55 var(--sans)}
 .analysis-panel>p.label{min-height:0;margin-bottom:.5rem}
 .analysis-panel .pair-top{align-items:flex-start}
@@ -90,6 +96,7 @@ const meta = 'Fictional role reversal. ' + c.summary;
 @media(min-width:59rem){
   .comparison-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.42fr);grid-template-rows:auto 1fr;grid-template-areas:"fiction original analysis" "note note analysis";gap:.8rem 1rem}
   .comparison-grid .label{min-height:0}
+  .comparison-grid .comparison-jump{display:none}
 }
 @media(max-width:38rem){
   .story-layout .intro .pair-top,.comparison-heading{align-items:flex-start}

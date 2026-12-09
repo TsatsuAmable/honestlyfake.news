@@ -144,3 +144,19 @@ test('the Venezuela rewrite keeps the fictional charge, role swap and source com
   assert.match(html, /which has suffered in recent years from political repression and economic mismanagement\./);
   assert.ok(story.data.points.some(point => point.id === 'custody'));
 });
+
+test('comparison identifies the subject of the critique and preserves small-screen jumps', () => {
+  for (const { slug, data } of cases.filter(({ data }) => visible(data))) {
+    const html=readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
+    assert.match(html, />What the original leaves out<\/h2>/);
+    for (const point of data.points) {
+      assert.match(html, new RegExp('class="card-jump comparison-jump"><a href="#evidence-' + point.id));
+      assert.match(html, new RegExp('class="card-jump comparison-jump"><a href="#share-' + point.id));
+      if (point.illustration) {
+        const base=(process.env.SITE_BASE || '/').replace(/\/?$/, '/');
+        assert.ok(html.includes('src="' + base + point.illustration.path + '"'));
+        assert.deepEqual([...readFileSync('dist/' + point.illustration.path).subarray(0,3)], [255,216,255]);
+      }
+    }
+  }
+});
