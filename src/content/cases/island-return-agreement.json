@@ -1,0 +1,91 @@
+{
+  "title": "Island accord settles sovereignty and renews base lease",
+  "standfirst": "The agreement opens a path to resettlement on the outer islands. Families are waiting to learn whether it includes theirs.",
+  "summary": "A fictional island treaty puts a firm lease beside a conditional return.",
+  "tags": [
+    "Sovereignty",
+    "Displacement",
+    "Security"
+  ],
+  "order": 5,
+  "editorial": {
+    "status": "draft"
+  },
+  "aiDisclosure": "AI assisted with drafting and source analysis. This draft is pending editorial review.",
+  "headline": [
+    {
+      "text": "Island accord settles sovereignty and renews base lease"
+    }
+  ],
+  "paragraphs": [
+    [
+      {
+        "text": "PORT ALDEN. When Mara Vale called the resettlement office on Friday, the clerk asked for the name of the island where her mother was born. Vale spelled it twice. The clerk said it was the one island the office could not take applications for."
+      }
+    ],
+    [
+      {
+        "text": "Under an agreement signed on Thursday, Merrow will recognise Calden’s sovereignty over the Wren islands. Merrow will continue to operate its base on East Wren under a 99-year lease. Calden may establish a resettlement programme on the outer islands."
+      }
+    ],
+    [
+      {
+        "text": "The two governments said the agreement was "
+      },
+      {
+        "text": "for the benefit of both countries",
+        "id": "benefit"
+      },
+      {
+        "text": ". A trust fund is planned for displaced islanders and their descendants. Officials did not announce when applications to return would open."
+      }
+    ],
+    [
+      {
+        "text": "Vale asked whether she should leave her mother’s island as her first choice. The clerk said there was no form yet."
+      }
+    ]
+  ],
+  "reveal": "Merrow, Calden, the Wren islands and the family are fictional. The source is the UK–Mauritius announcement accompanying the May 2025 Chagos agreement. The fiction looks at the difference between an enforceable arrangement for governments and what the agreement offered displaced families. It is not an account of current treaty implementation.",
+  "source": {
+    "url": "https://www.gov.uk/government/news/joint-communique-uk-mauritius-strategic-partnership-framework",
+    "title": "Joint Communique: UK-Mauritius Strategic Partnership Framework",
+    "credit": "Foreign, Commonwealth & Development Office · 22 May 2025",
+    "publication": "GOV.UK"
+  },
+  "reflection": "Read the source in its own words. Does the evidence support the impression the announcement leaves?",
+  "points": [
+    {
+      "id": "benefit",
+      "headline": "Both sides agreed. There were two chairs.",
+      "fictionQuote": "for the benefit of both countries",
+      "sourceUrl": "https://www.gov.uk/government/news/joint-communique-uk-mauritius-strategic-partnership-framework#:~:text=for%20the%20benefit%20of%20both%20nations",
+      "sourceQuote": "for the benefit of both nations",
+      "note": "The base gets a term. The families get a possibility.",
+      "question": "What did the agreement secure for the people who were displaced?",
+      "context": "The joint communiqué describes the benefit to both countries. It does not say that all Chagossians approved; we are testing what a bilateral success story leaves outside the frame.",
+      "assumption": "A settlement between states also settles the interests of the people who were displaced.",
+      "take": "Recognition of Mauritian sovereignty, the trust fund and a path to return to some islands are material gains. They are not interchangeable with a guaranteed return, and the deal treats the base and civilian resettlement differently.",
+      "evidence": [
+        {
+          "text": "The signed treaty text",
+          "url": "https://www.gov.uk/government/publications/ukmauritius-agreement-concerning-the-chagos-archipelago-including-diego-garcia-cs-mauritius-no12025"
+        },
+        {
+          "text": " sets a 99-year initial term. Article 6 allows Mauritius to implement resettlement on islands other than Diego Garcia; Article 11 provides for a trust fund. "
+        },
+        {
+          "text": "The UK’s later statement to Parliament",
+          "url": "https://questions-statements.parliament.uk/written-statements/detail/2025-12-15/HLWS1167"
+        },
+        {
+          "text": " describes a Chagossian Contact Group with a role in decisions on UK support. That role matters, but is not the same as being a party to the treaty or having a guaranteed route home."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    "Who signed, and who has to live with the settlement?",
+    "What is guaranteed, and what is only permitted?"
+  ]
+}
