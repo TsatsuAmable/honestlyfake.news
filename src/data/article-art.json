@@ -1,0 +1,32 @@
+{
+  "border-tariff-denominator": {
+    "path": "illustrations/ruler-and-delivery-truck.jpg",
+    "width": 1400,
+    "height": 700,
+    "alt": "A clerk holds a folding ruler that spans the horizon above a tiny truck carrying an oven."
+  },
+  "cuba-tariff-order": {
+    "path": "illustrations/bus-and-rubber-stamp.jpg",
+    "width": 1400,
+    "height": 700,
+    "alt": "A bus driver waits at a fuel pump whose nozzle has been replaced by a giant rubber stamp."
+  },
+  "wine-duties": {
+    "path": "illustrations/wine-and-calendar-conveyor.jpg",
+    "width": 1400,
+    "height": 700,
+    "alt": "A bottle reaches a waiting worker on a conveyor belt made of calendar pages."
+  },
+  "island-return-agreement": {
+    "path": "illustrations/suitcase-and-ticket-machine.jpg",
+    "width": 1400,
+    "height": 700,
+    "alt": "A woman with a suitcase waits beside a ticket machine spilling a roll of blank paper."
+  },
+  "venezuela": {
+    "path": "illustrations/oil-and-locked-till.jpg",
+    "width": 1400,
+    "height": 700,
+    "alt": "A dockworker receives a receipt from a giant till while someone else holds the key."
+  }
+}
