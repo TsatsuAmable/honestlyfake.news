@@ -40,7 +40,7 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
       {stories.map(({ id, data }) => {
         const date = publishedAt(data);
         return <li class="case-card" data-case data-regions={JSON.stringify(data.regions ?? [])} data-themes={JSON.stringify(data.tags)}>
-          <p class="label">Fictional brief {date && <> · <time datetime={date}>{formatDate.format(new Date(date))}</time></>}</p>
+          {date && <p class="label"><time datetime={date}>{formatDate.format(new Date(date))}</time></p>}
           <h2><a href={base + 'cases/' + encodeURIComponent(id) + '/'}>{data.title}</a></h2>
           <p>{data.standfirst}</p>
           <ul class="topics" aria-label="Topics">{data.tags.map(tag => <li>{tag}</li>)}</ul>
