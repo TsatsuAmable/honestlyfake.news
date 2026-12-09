@@ -1,0 +1,110 @@
+{
+  "title": "Chinese wine producers welcome end of Australian duties",
+  "standfirst": "Canberra’s decision clears the way for bottled wine to return to Australian distributors.",
+  "summary": "A fictional trade dispatch about what disappears when coverage starts at the end of a dispute.",
+  "tags": [
+    "Trade",
+    "Tariffs",
+    "Wine"
+  ],
+  "order": 3,
+  "headline": [
+    {
+      "text": "Chinese wine producers welcome end of Australian duties"
+    }
+  ],
+  "editorial": {
+    "status": "draft"
+  },
+  "aiDisclosure": "AI assisted with the fictional brief and the source analysis. This draft is pending editorial review.",
+  "paragraphs": [
+    [
+      {
+        "text": "ADELAIDE. Australian importers are preparing to resume orders for Chinese bottled wine after Canberra announced that duties on the product would end on Friday."
+      }
+    ],
+    [
+      {
+        "text": "Officials in Beijing "
+      },
+      {
+        "id": "bargain",
+        "text": "welcomed the decision to reopen the Australian market"
+      },
+      {
+        "text": ", saying the return of shipments would benefit producers and Australian customers."
+      }
+    ],
+    [
+      {
+        "text": "Australia’s trade ministry confirmed the effective date on Thursday. Distributors said they would speak to suppliers in the coming days about price and availability."
+      }
+    ]
+  ],
+  "reveal": "Australia and China exchange roles in this fictional account. No Australian tariff decision or Chinese statement described above took place. The two markets are not economically interchangeable. The swap tests what a report makes visible when it starts with the government lifting the duties and the recipient’s welcome, rather than showing the dispute each side helped resolve.",
+  "source": {
+    "url": "https://english.news.cn/20240328/cc6638809d904378b04aea9adf140322/c.html",
+    "title": "Australia welcomes China's tariff lifting on Australian wine",
+    "credit": "Xinhua · 28 March 2024",
+    "publication": "Xinhua"
+  },
+  "reflection": "How would the story read if it began with the dispute, not the welcome?",
+  "points": [
+    {
+      "id": "bargain",
+      "headline": "The agreement, now available without the other party.",
+      "fictionQuote": "welcomed the decision to reopen the Australian market",
+      "sourceQuote": "the Australian side welcomes this outcome",
+      "sourceUrl": "https://english.news.cn/20240328/cc6638809d904378b04aea9adf140322/c.html#:~:text=the%20Australian%20side%20welcomes%20this%20outcome",
+      "note": "Canberra made it into the story. Its side of the bargain didn’t.",
+      "question": "Was this only a tariff decision or also a negotiated settlement?",
+      "context": "Xinhua accurately reports the lift and the Australian government’s welcome. It draws both the welcome and the earlier trade figure from the same Australian release.",
+      "assumption": "The government lifting the duty supplies the action; the other government supplies the applause.",
+      "take": "There was genuine relief, and the story does not claim that Beijing acted unilaterally. But it leaves out the concrete action Australia took, even though the same release says it was ending its WTO case. Including that changes the picture from announcement and gratitude to dispute and settlement.",
+      "evidence": [
+        {
+          "text": "Australia’s March 28 release",
+          "url": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/resolution-wine-dispute-china"
+        },
+        {
+          "text": " says it would discontinue its WTO proceedings once the duties were removed. "
+        },
+        {
+          "text": "The WTO docket",
+          "url": "https://www.wto.org/english/tratop_e/dispu_e/cases_e/ds602_e.htm"
+        },
+        {
+          "text": " records Australia’s 2021 complaint, the joint request to suspend panel work in October 2023 and the March 29 notification of a mutually agreed solution. A settlement is not a ruling that the original duties were unlawful. "
+        },
+        {
+          "text": "China’s Commerce Ministry notice",
+          "url": "https://cn.chinadaily.com.cn/a/202403/28/WS66056176a3109f7860dd7639.html"
+        },
+        {
+          "text": " gives changes in the domestic wine market as its rationale for lifting the tariffs. That can coexist with a negotiated settlement; the record does not settle which consideration mattered most."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    "What did the other side do besides welcome the result?",
+    "Did a ruling settle the dispute, or did the parties reach an agreement?"
+  ],
+  "interpretation": [
+    {
+      "label": "A fair reading",
+      "body": [
+        {
+          "text": "A short dispatch may reasonably lead with the announcement and reaction. The lead is accurate. "
+        },
+        {
+          "text": "ABC’s same-day report",
+          "url": "https://www.abc.net.au/news/2024-03-28/china-government-officially-abolishes-heavy-tariffs-on-wine/103644884"
+        },
+        {
+          "text": " shows that the WTO context was reportable; that does not establish Xinhua’s intent or a broader pattern."
+        }
+      ]
+    }
+  ]
+}
