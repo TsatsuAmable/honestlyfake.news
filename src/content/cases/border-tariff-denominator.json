@@ -1,6 +1,6 @@
 {
-  "title": "Harrow adds border levy to Linden imports",
-  "standfirst": "A kitchen-equipment supplier learned of the change when its customs broker sent back a revised bill.",
+  "title": "Canada adds border levy to US imports",
+  "standfirst": "A shipment of commercial ovens waited in a warehouse while its buyer priced the new border charge.",
   "summary": "A fictional border-tariff announcement puts an economy-wide measure beside a national drug statistic.",
   "tags": [
     "Trade",
@@ -14,27 +14,27 @@
   "aiDisclosure": "AI assisted with drafting and source analysis. This draft is pending editorial review.",
   "headline": [
     {
-      "text": "Harrow adds border levy to Linden imports"
+      "text": "Canada adds border levy to US imports"
     }
   ],
   "paragraphs": [
     [
       {
-        "text": "GREYBRIDGE. A delivery of commercial ovens bound for Harrow was held in a Linden warehouse on Monday after the importer asked its supplier to wait for a new customs estimate. The ovens were already on a truck."
+        "text": "BUFFALO. A delivery of commercial ovens bound for Ontario was held in a Buffalo warehouse on Monday after the importer asked its supplier to wait for a new customs estimate. The ovens were already on a truck."
       }
     ],
     [
       {
-        "text": "Harrow’s government announced the levy over the weekend, saying it wanted Linden to do more to stop synthetic opioids entering the country. Energy shipments will be charged at a lower rate."
+        "text": "Ottawa announced the levy over the weekend, saying it wanted Washington to do more to stop synthetic opioids entering Canada. Energy shipments would be charged at a lower rate."
       }
     ],
     [
       {
-        "text": "Officials cited seizures at all of Harrow’s borders",
+        "text": "Officials cited seizures at all of Canada’s borders",
         "id": "denominator"
       },
       {
-        "text": " in announcing the measure. A separate line in the briefing said encounters with immigration officers at the Linden crossing had risen. It did not give a drug seizure total for that crossing."
+        "text": " in announcing the measure. The briefing also alleged that drug production was growing in the United States and said immigration encounters had risen at the shared border."
       }
     ],
     [
@@ -43,7 +43,7 @@
       }
     ]
   ],
-  "reveal": "The countries, supplier and shipment are invented. The real source is a February 2025 White House fact sheet announcing tariffs, including on Canada. The dispatch keeps the source’s choice of denominator and changes the setting, not the evidentiary question.",
+  "reveal": "The Canadian levy announced in this brief, the supplier and the shipment are invented. The real source is a February 2025 White House fact sheet announcing US tariffs, including on Canada. The reversal is about what the announced figures show, not a claim that the two countries have identical trade or drug markets.",
   "source": {
     "url": "https://www.whitehouse.gov/fact-sheets/2025/02/fact-sheet-president-donald-j-trump-imposes-tariffs-on-imports-from-canada-mexico-and-china/",
     "title": "Fact Sheet: President Donald J. Trump Imposes Tariffs on Imports from Canada, Mexico and China",
@@ -55,12 +55,12 @@
     {
       "id": "denominator",
       "headline": "The whole border is now a local statistic.",
-      "fictionQuote": "Officials cited seizures at all of Harrow’s borders",
+      "fictionQuote": "Officials cited seizures at all of Canada’s borders",
       "sourceUrl": "https://www.whitehouse.gov/fact-sheets/2025/02/fact-sheet-president-donald-j-trump-imposes-tariffs-on-imports-from-canada-mexico-and-china/#:~:text=more%20than%2021%2C000%20pounds%20of%20fentanyl%20at%20our%20borders",
       "sourceQuote": "more than 21,000 pounds of fentanyl at our borders",
       "note": "Canada is in the headline. The number is for all the borders.",
       "question": "How much of the cited total was seized at the Canadian border?",
-      "context": "The White House separately mentioned rising northern-border encounters. Immigration encounters and drug seizures measure different things.",
+      "context": "The White House made separate allegations about drug production and international distribution in Canada, and pointed to rising northern-border immigration encounters. Neither provides the missing geographic breakdown of the seizure total.",
       "assumption": "A big national total tells you how much came through the border targeted by the tariff.",
       "take": "The opioid crisis was real, and a smaller seizure total does not make trafficking harmless. But a nationwide number cannot establish the scale of the Canadian route or show that a broad import levy will reduce flows there.",
       "evidence": [
