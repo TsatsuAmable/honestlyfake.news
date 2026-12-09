@@ -1,0 +1,171 @@
+{
+  "id": "cuba-fuel-pilot",
+  "methodVersion": "0.1-pilot",
+  "runDate": "2026-12-09",
+  "stream": "purposive calibration; not a prevalence estimate",
+  "topic": "Cuba fuel supply and external restrictions",
+  "dateWindow": {
+    "fromInclusive": "2026-02-09",
+    "toExclusive": "2026-02-16",
+    "basis": "UTC calendar dates"
+  },
+  "search": {
+    "engine": "Web search",
+    "queries": [
+      "site:reuters.com Cuba oil fuel February 2026 after:2026-02-08 before:2026-02-16",
+      "site:apnews.com Cuba oil fuel February 2026 after:2026-02-08 before:2026-02-16",
+      "site:aljazeera.com Cuba oil fuel February 2026 after:2026-02-08 before:2026-02-16"
+    ],
+    "perOutletCap": 5,
+    "rankMeaning": "Returned order within each outlet in the blended response, not outlet archive rank",
+    "screeningRule": "First five returned URLs per query, then check published date independently. Include straight reporting with a material claim about fuel supply, agency or external restrictions; exclude opinion, liveblogs, duplicate wire syndication, and reports without accessible text. Review accessible eligible articles oldest first, then outlet order then URL; require passage, primary evidence, strongest alternative and materiality before draft; no finding acceptable. At most one draft."
+  },
+  "coverage": [
+    "English-language web results only; ranked and incomplete, not a census.",
+    "The search returned URLs outside the date window even with date filters. Screen dates before assessment.",
+    "The February 9 airline report fell below the fixed Al Jazeera cap; it was not reinstated."
+  ],
+  "overrides": [],
+  "rows": [
+    {
+      "title": "Russia to send crude oil and fuel to Cuba soon, Izvestia reports",
+      "url": "https://www.reuters.com/business/energy/russia-deliver-crude-oil-fuel-cuba-soon-izvestia-newspaper-reports-2026-02-12/",
+      "outlet": "reuters.com",
+      "rank": 1,
+      "publicationDate": "2026-02-12",
+      "decision": "eligible",
+      "result": "no-supported-finding",
+      "reason": "No supported finding on the brief screening: the prospective shipment is attributed in the headline and the Kremlin's limited confirmation is included."
+    },
+    {
+      "title": "Trash piles up in Havana as US oil chokehold halts garbage trucks",
+      "url": "https://www.reuters.com/sustainability/climate-energy/cubas-havana-piles-with-trash-us-chokehold-halts-garbage-trucks-2026-02-16/",
+      "outlet": "reuters.com",
+      "rank": 2,
+      "publicationDate": "2026-02-16",
+      "decision": "out of window",
+      "result": "excluded",
+      "reason": "Publication date outside the frozen window."
+    },
+    {
+      "title": "President Sheinbaum defends Mexico's right to supply oil to Cuba",
+      "url": "https://www.reuters.com/business/energy/president-sheinbaum-defends-mexicos-right-supply-oil-cuba-2026-03-30/",
+      "outlet": "reuters.com",
+      "rank": 3,
+      "publicationDate": "2026-03-30",
+      "decision": "out of window",
+      "result": "excluded",
+      "reason": "Publication date outside the frozen window."
+    },
+    {
+      "title": "Museum hopes to resume search for Viking ship in Cuba if blockade eases",
+      "url": "https://www.reuters.com/world/americas/museum-hopes-resume-search-viking-ship-cuba-if-blockade-eases-2026-12-08/",
+      "outlet": "reuters.com",
+      "rank": 4,
+      "publicationDate": "2026-12-08",
+      "decision": "out of window",
+      "result": "excluded",
+      "reason": "Publication date outside the frozen window."
+    },
+    {
+      "title": "Asia's refiners battle for profits as high fuel prices can't offset costs",
+      "url": "https://www.reuters.com/commentary/reuters-open-interest/asias-refiners-battle-profits-high-fuel-prices-cant-offset-costs-2026-12-07/",
+      "outlet": "reuters.com",
+      "rank": 5,
+      "publicationDate": "2026-12-07",
+      "decision": "out of window",
+      "result": "excluded",
+      "reason": "Publication date outside the frozen window."
+    },
+    {
+      "title": "Cuban drivers face monthslong wait for gasoline in a government app designed to reduce lines",
+      "url": "https://apnews.com/article/22a2a6377a83fc0fecb346e175c3bc81",
+      "outlet": "apnews.com",
+      "rank": 1,
+      "publicationDate": "2026-02-16",
+      "decision": "out of window",
+      "result": "excluded",
+      "reason": "Publication date outside the frozen window."
+    },
+    {
+      "title": "Cuba's health care system pushed to the brink by US fuel blockade, Cuban minister says",
+      "url": "https://apnews.com/article/33ad8447dc4b442ea9b614eb91392be5",
+      "outlet": "apnews.com",
+      "rank": 2,
+      "publicationDate": "2026-02-20",
+      "decision": "out of window",
+      "result": "excluded",
+      "reason": "Publication date outside the frozen window."
+    },
+    {
+      "title": "Water shortages worsen across Cuba as oil supplies dwindle",
+      "url": "https://apnews.com/article/4cffcda6aa913ef5e4540b91b1568e3b",
+      "outlet": "apnews.com",
+      "rank": 3,
+      "publicationDate": "2026-05-28",
+      "decision": "out of window",
+      "result": "excluded",
+      "reason": "Publication date outside the frozen window."
+    },
+    {
+      "title": "Canadian pilot flying with dog drops leaflets over Havana calling for free elections",
+      "url": "https://apnews.com/article/8991c5f12875641005808e54c48c29de",
+      "outlet": "apnews.com",
+      "rank": 4,
+      "publicationDate": null,
+      "decision": "out of window",
+      "result": "excluded",
+      "reason": "The report concerns a December 4, 2026 event, outside the window."
+    },
+    {
+      "title": "From blackouts to food shortages: How US blockade is crippling life in Cuba",
+      "url": "https://www.aljazeera.com/economy/2026/2/8/from-blackouts-to-food-shortages-how-us-blockade-is-crippling-life-in-cuba",
+      "outlet": "aljazeera.com",
+      "rank": 1,
+      "publicationDate": "2026-02-08",
+      "decision": "out of window",
+      "result": "excluded",
+      "reason": "Publication date outside the frozen window."
+    },
+    {
+      "title": "Fire at Havana oil refinery as Cuba’s fuel crisis deepens",
+      "url": "https://www.aljazeera.com/news/2026/2/14/fire-at-havana-oil-refinery-as-cubas-fuel-crisis-deepens",
+      "outlet": "aljazeera.com",
+      "rank": 2,
+      "publicationDate": "2026-02-14",
+      "decision": "eligible",
+      "result": "no-supported-finding",
+      "reason": "No supported finding on the brief screening: the article distinguishes the refinery fire from the supply crisis and explicitly says the cause is under investigation."
+    },
+    {
+      "title": "‘A year of resistance’: Cuba’s private sector faces Trump’s oil blockade",
+      "url": "https://www.aljazeera.com/economy/2026/5/9/a-year-of-resistance-cubas-private-sector-faces-trumps-oil-blockade",
+      "outlet": "aljazeera.com",
+      "rank": 3,
+      "publicationDate": "2026-05-09",
+      "decision": "out of window",
+      "result": "excluded",
+      "reason": "Publication date outside the frozen window."
+    },
+    {
+      "title": "Cuban official decries ‘massive punishment’ by US oil blockade",
+      "url": "https://www.aljazeera.com/news/2026/2/13/cuban-official-decries-massive-punishment-by-us-oil-blockade",
+      "outlet": "aljazeera.com",
+      "rank": 4,
+      "publicationDate": "2026-02-13",
+      "decision": "eligible",
+      "result": "draft-finding",
+      "reason": "One draft finding on legal framing, pending editorial review; no finding on the overall legality of the US measures."
+    },
+    {
+      "title": "Trump U-turn: Is Venezuelan oil really available to Cuba again?",
+      "url": "https://www.aljazeera.com/economy/2026/2/26/trump-u-turn-is-venezuela-oil-really-available-to-cuba-again",
+      "outlet": "aljazeera.com",
+      "rank": 5,
+      "publicationDate": "2026-02-26",
+      "decision": "out of window",
+      "result": "excluded",
+      "reason": "Publication date outside the frozen window."
+    }
+  ]
+}

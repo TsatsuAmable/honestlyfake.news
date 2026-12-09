@@ -34,3 +34,18 @@ test('each visible story preserves disclosure, anchors and sharing', () => {
     }
   }
 });
+
+test('public methods explain selection and critique and link a reproducible pilot record', () => {
+  const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
+  assert.ok(home.includes('href="' + base + 'methods/"'));
+  const html = readFileSync('dist/methods/index.html', 'utf8');
+  for (const id of ['selection','critique','cuba-pilot']) assert.ok(html.includes('id="' + id + '"'), id);
+  const url = base + 'methods/cuba-fuel-pilot.json';
+  assert.ok(html.includes('href="' + url + '"'));
+  const run = JSON.parse(readFileSync('dist/methods/cuba-fuel-pilot.json', 'utf8'));
+  assert.equal(run.rows.length, 14);
+  assert.equal(run.rows.filter(row => row.decision === 'eligible').length, 3);
+  assert.equal(run.rows.filter(row => row.result === 'draft-finding').length, 1);
+  assert.ok(!('draft' in run));
+  assert.ok(!existsSync('dist/cases/cuba-fuel/index.html'));
+});
