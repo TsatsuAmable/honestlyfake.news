@@ -9,6 +9,10 @@ const prose = z.array(z.object({ text: z.string(), url: https.optional() })).min
 const cases = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/cases' }),
   schema: z.object({
+    editorial: z.discriminatedUnion('status', [
+      z.object({ status: z.literal('draft') }).strict(),
+      z.object({ status: z.literal('approved'), approvedBy: text, approvedAt: z.string().datetime({ offset: true }) }).strict(),
+    ]),
     title: text, standfirst: text, summary: text, tags: z.array(text).min(1), order: z.number(),
     headline: opening, paragraphs: z.array(opening).min(1), reveal: text, reflection: text,
     source: z.object({ url: https, title: text, credit: text, publication: text }),

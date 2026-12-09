@@ -1,25 +1,36 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-const home = readFileSync('dist/index.html','utf8');
-const story = readFileSync('dist/cases/venezuela/index.html','utf8');
-test('home indexes the real pilot and links to its page', () => {
-  assert.match(home,/href="[^"]*\/cases\/venezuela\/"/);
-  assert.match(home,/Americans optimistic about future, poll shows/);
-  assert.match(home,/<h1[^>]*>Fake news<\/h1>/);
-  assert.doesNotMatch(home,/Same story\.|Different names\.|>Venezuela<|Semafor|role reversal/i);
+const home = readFileSync('dist/index.html', 'utf8');
+const preview = process.env.HFN_PREVIEW === '1';
+const dir = 'src/content/cases';
+const cases = readdirSync(dir).filter(f => f.endsWith('.json')).map(f => ({
+  slug: f.slice(0, -5), data: JSON.parse(readFileSync(`${dir}/${f}`, 'utf8'))
+}));
+const visible = data => preview || data.editorial.status === 'approved';
+
+test('homepage keeps the reveal inside the story', () => {
+  assert.match(home, /<h1[^>]*>Fake news<\/h1>/);
+  assert.doesNotMatch(home, /Same story\.|Different names\.|>Venezuela<|Semafor|role reversal/i);
 });
-test('each matched point has a quote, cross-link and share target', () => {
-  for(const id of ['rescue','mandate','halo']) {
-    for(const anchor of ['the-', 'share-', 'evidence-']) assert.ok(story.includes('id="'+anchor+id+'"'));
-    assert.ok(story.includes('href="#evidence-'+id+'"'));
-    assert.ok(story.includes('data-share="evidence-'+id+'"'));
+test('mode controls both directory listings and direct article routes', () => {
+  for (const { slug, data } of cases) {
+    assert.equal(home.includes(`/cases/${slug}/"`), visible(data), `Homepage: ${slug}`);
+    assert.equal(existsSync(`dist/cases/${slug}/index.html`), visible(data), `Direct route: ${slug}`);
   }
 });
-test('reader disclosures survive the template, without sharing the footer', () => {
-  assert.match(story,/Fictional role reversal/);
-  assert.match(story,/How this was made/);
-  assert.doesNotMatch(story,/data-share="disclaimer"/);
-  assert.match(story,/noindex,nofollow/);
+test('each visible story preserves disclosure, anchors and sharing', () => {
+  for (const { slug, data } of cases.filter(({ data }) => visible(data))) {
+    const story = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
+    assert.match(story, /<p class="label">Fiction<\/p>\s*<h1[^>]*id="headline"/);
+    assert.doesNotMatch(story, /data-share="disclaimer"/);
+    if (data.aiDisclosure) assert.match(story, /How this was made/);
+    if (preview) assert.match(story, /noindex,nofollow/);
+    for (const { id } of data.points) {
+      for (const prefix of ['the-', 'share-', 'evidence-']) assert.ok(story.includes(`id="${prefix}${id}"`));
+      assert.ok(story.includes(`href="#evidence-${id}"`));
+      assert.ok(story.includes(`data-share="evidence-${id}"`));
+    }
+  }
 });

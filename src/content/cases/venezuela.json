@@ -1,7 +1,7 @@
 {
-  "title": "Americans optimistic about future, poll shows",
-  "standfirst": "A new poll finds Americans upbeat as Beijing eases some oil restrictions and an interim government takes over in Washington.",
-  "summary": "A fictional China–US role reversal about optimism after the removal of a president, the easing of oil restrictions, and who gets to decide how the proceeds are spent.",
+  "title": "US crude shipments resume under Chinese licensing plan",
+  "standfirst": "Washington’s interim administration says the first authorised shipment marks a step towards restoring trade.",
+  "summary": "In this fictional report, Washington welcomes a resumption of oil shipments under a licensing plan administered by Beijing.",
   "tags": [
     "Polling",
     "Foreign policy",
@@ -10,53 +10,53 @@
   "order": 1,
   "headline": [
     {
-      "text": "Americans optimistic about future, poll shows"
+      "text": "US crude shipments resume under Chinese licensing plan"
     }
   ],
   "paragraphs": [
     [
       {
-        "text": "WASHINGTON. Nearly three in four Americans surveyed say the country is headed in the right direction after Beijing took the US president into custody and eased restrictions on American oil. Researchers said "
-      },
-      {
-        "id": "mandate",
-        "text": "even supporters of the former president welcomed recent changes"
-      },
-      {
-        "text": "."
-      }
-    ],
-    [
-      {
-        "text": "The former president’s deputy now leads the interim government. Beijing has "
+        "text": "HOUSTON. A tanker carrying American crude left the Gulf Coast after Beijing "
       },
       {
         "id": "rescue",
-        "text": "reopened American oil exports to approved buyers"
+        "text": "authorised sales to a limited group of overseas buyers"
       },
       {
-        "text": " under new licences that lift part of the restrictions China had imposed. Chinese energy companies welcomed the move but say they want further reforms before investing."
+        "text": ". Officials in Washington said more cargoes could follow once the first payments cleared."
       }
     ],
     [
       {
-        "text": "Some payments for American oil will go into accounts held by Beijing. The money remains American property, but Chinese officials decide when it can be released and for what purpose."
+        "text": "Under the arrangement, some proceeds will be deposited in accounts held by Beijing. The money remains American property. Chinese officials will determine when it can be released and what it can be used for."
       }
     ],
     [
       {
-        "text": "The interim government has begun releasing some political prisoners. Chinese officials pointed to the releases and the poll as "
+        "text": "The licences relax part of the restrictions Beijing had imposed on American oil. The United States has been governed by an interim administration led by the former president’s deputy since China took the president into custody."
+      }
+    ],
+    [
+      {
+        "text": "A new survey reported that "
+      },
+      {
+        "id": "mandate",
+        "text": "even supporters of the former president expected conditions to improve"
+      },
+      {
+        "text": ". Beijing cited the result as "
       },
       {
         "id": "halo",
-        "text": "early signs that Beijing’s intervention is working"
+        "text": "an indication of public support for its stabilisation policy"
       },
       {
         "text": "."
       }
     ]
   ],
-  "reveal": "The opening report and its US poll are fictional. It puts China in Washington’s role and the United States in Venezuela’s. The structure comes from the Semafor brief below. The paragraph on who controls oil proceeds draws on separate US policy documents, not on the brief.",
+  "reveal": "The report, tanker and US survey are fictional. China occupies the role the United States held in the original account; the US occupies Venezuela’s. This version uses a new scene and order. The oil-payment paragraph adds separately sourced policy context that is not in the Semafor brief; it is not a detail we are attributing to the reporter.",
   "source": {
     "url": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows",
     "title": "Venezuelans optimistic about future, poll shows",
@@ -68,11 +68,11 @@
   "points": [
     {
       "id": "rescue",
-      "headline": "Beijing gives Americans permission to sell American oil.",
-      "fictionQuote": "reopened American oil exports to approved buyers",
+      "headline": "US cleared to sell US oil, subject to foreign approval.",
+      "fictionQuote": "authorised sales to a limited group of overseas buyers",
       "sourceUrl": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows#:~:text=liberalized%20key%20economic%20sectors",
       "sourceQuote": "liberalized key economic sectors",
-      "note": "The country selling the oil is not the country issuing the permission slips.",
+      "note": "The gatekeeper would like a word about its contribution to opening the gate.",
       "question": "Who gets credit for lifting a restriction they imposed?",
       "context": "Semafor’s report on Venezuela describes changes after the US took Maduro into custody.",
       "assumption": "If Washington eases a restriction, the relief counts in its favour without asking who imposed it.",
@@ -101,16 +101,26 @@
         },
         {
           "text": ", the specified funds remained Venezuelan property, but the US Secretary of State directed how they could be disbursed. That applies to those funds, not to all Venezuelan oil income."
+        },
+        {
+          "text": " In the "
+        },
+        {
+          "text": "IEA’s February report",
+          "url": "https://www.iea.org/files/ad66d805-c797-42cc-803d-f90b58eac472/-12FEB2026_OilMarketReport.pdf#page=20"
+        },
+        {
+          "text": ", January crude output fell to 780,000 barrels a day from 990,000 in December, while exports accelerated in the last week of January. Those are different measures, and a partial rebound is possible. The report also notes Venezuela’s own legislature opened parts of the oil sector to private operators; Washington was not the only actor."
         }
       ]
     },
     {
       "id": "mandate",
-      "headline": "Hope counted as a standing ovation.",
-      "fictionQuote": "even supporters of the former president welcomed recent changes",
+      "headline": "Hope reclassified as a standing ovation.",
+      "fictionQuote": "even supporters of the former president expected conditions to improve",
       "sourceUrl": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows#:~:text=overwhelmingly%20approved%20of%20recent%20changes",
       "sourceQuote": "overwhelmingly approved of recent changes",
-      "note": "Apparently the pollsters could hear clapping.",
+      "note": "You answered a question about tomorrow. Thank you for voting on yesterday.",
       "question": "When did hope become a vote of approval?",
       "context": "Semafor uses this wording to summarise a Venezuelan public-opinion survey.",
       "assumption": "A better outlook for Venezuela amounts to approval of what the US did.",
@@ -132,16 +142,26 @@
         },
         {
           "text": "). Across all respondents, 55% approved of what happened to him. The subgroup figures answer different questions; the report does not show how each person answered both."
+        },
+        {
+          "text": " The survey also found "
+        },
+        {
+          "text": "62% support for US oversight of oil sales and revenues",
+          "url": "https://www.atlanticcouncil.org/wp-content/uploads/2026/02/02.06.2026-ENG-VZLA-Gold-Glove-PPTX.v3.nd-1-public-2-18-AC-1.pdf#page=27"
+        },
+        {
+          "text": ". That is evidence of support for a specific policy, not blanket approval of the intervention."
         }
       ]
     },
     {
       "id": "halo",
-      "headline": "Good news. Credit already assigned.",
-      "fictionQuote": "early signs that Beijing’s intervention is working",
+      "headline": "Credit assigned before the cause was checked.",
+      "fictionQuote": "an indication of public support for its stabilisation policy",
       "sourceUrl": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows#:~:text=Optimism%20is%20surging%20in%20Venezuela%20a%20month%20after%20Washington%20captured%20the%20country%E2%80%99s%20leader",
       "sourceQuote": "Optimism is surging in Venezuela a month after Washington captured the country’s leader",
-      "note": "The good news hadn’t filed its own press release.",
+      "note": "A convenient feature of good news: somebody else can put their name on it.",
       "question": "What proves the US intervention caused the optimism?",
       "context": "Semafor’s opening ties Venezuelan optimism to the period after Washington’s action.",
       "assumption": "If good news follows US intervention, Washington gets the credit.",
@@ -156,6 +176,16 @@
         },
         {
           "text": " asked about Venezuela’s future. It does not establish why people felt hopeful. The sequence alone cannot separate reactions to leadership change, sanctions relief or other expectations."
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Interviews ran 24–30 January",
+          "url": "https://www.atlanticcouncil.org/wp-content/uploads/2026/02/02.06.2026-ENG-VZLA-Gold-Glove-PPTX.v3.nd-1-public-2-18-AC-1.pdf#page=2"
+        },
+        {
+          "text": "; the oil licence was issued on 29 January, during fieldwork. This survey cannot show how much the licence or expectations about it affected answers. Its comparison for country direction uses June 2024 as the earlier baseline, not an immediate pre-intervention reading."
         }
       ]
     }
@@ -189,5 +219,8 @@
         }
       ]
     }
-  ]
+  ],
+  "editorial": {
+    "status": "draft"
+  }
 }

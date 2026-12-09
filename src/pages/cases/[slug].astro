@@ -6,7 +6,7 @@ import Sharing from '../../components/Sharing.astro';
 import Inline from '../../components/Inline.astro';
 
 export async function getStaticPaths() {
-  return (await getCollection('cases')).map(entry => ({ params: { slug: entry.id }, props: { entry } }));
+  return (await getCollection('cases', ({ data }) => process.env.HFN_PREVIEW === '1' || data.editorial.status === 'approved')).map(entry => ({ params: { slug: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props as { entry: CollectionEntry<'cases'> };
 const c = entry.data;
@@ -14,6 +14,7 @@ const meta = 'Fictional role reversal. ' + c.summary;
 ---
 <Site title={`HonestlyFake.news | Fiction: ${c.title}`} description={meta} type="article" aiDisclosure={c.aiDisclosure}>
 <main><section class="opening" aria-labelledby="headline"><article>
+<p class="label">Fiction</p>
 <h1 id="headline"><Inline parts={c.headline} /></h1>
 <p class="standfirst">{c.standfirst}</p>
 {c.paragraphs.map(parts => <p><Inline parts={parts} /></p>)}

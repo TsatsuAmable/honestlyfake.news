@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Site from '../layouts/Site.astro';
-const cases=(await getCollection('cases')).sort((a,b)=>a.data.order-b.data.order||a.id.localeCompare(b.id));
+const cases=(await getCollection('cases', ({ data }) => process.env.HFN_PREVIEW === '1' || data.editorial.status === 'approved')).sort((a,b)=>a.data.order-b.data.order||a.id.localeCompare(b.id));
 const base=import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <Site title="HonestlyFake.news" description="Fictional news briefs from HonestlyFake.news.">
@@ -9,6 +9,7 @@ const base=import.meta.env.BASE_URL.replace(/\/?$/, '/');
 <section class="hero"><h1 id="case-heading">Fake news</h1></section>
 <section class="catalog" id="browse" aria-labelledby="case-heading">
 <div class="catalog-head"><div id="case-filter" hidden><label for="case-query">Find a story</label><input id="case-query" type="search" placeholder="Search titles or topics" aria-controls="case-list"/><p id="case-status" role="status"></p></div></div>
+{cases.length === 0 && <p>No stories published yet.</p>}
 <ul class="case-grid" id="case-list">{cases.map(({id,data}, i)=><li class:list={['case-card',{featured:i===0}]} data-case><p class="label">{i===0?'Featured · ':''}Fictional brief</p><h3><a href={base+'cases/'+encodeURIComponent(id)+'/'}>{data.title}</a></h3><p>{data.standfirst}</p><ul class="topics" aria-label="Topics">{data.tags.map(tag=><li>{tag}</li>)}</ul></li>)}</ul>
 </section>
 </main></Site>
