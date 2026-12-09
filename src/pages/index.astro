@@ -16,28 +16,28 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
   <aside class="home-menu">
     <a class="logo logo-link" href={base}>honestlyfake<b>.news</b></a>
     <nav aria-label="Browse stories">
-      <div class="views" hidden id="home-views">
+      <div class="views" id="home-views">
         <a href={base} data-view="latest">Latest</a>
-        <a href={base + '?view=all'} data-view="all">All stories</a>
+        <a href={base + 'archive/'} data-view="all">All stories</a>
       </div>
-      <div id="home-filters" class="facets" hidden>
+      <form id="home-filters" class="facets" action={base + 'archive/'}>
         <label for="story-region">Regions</label>
-        <select id="story-region"><option value="">All regions</option>{regions.map(region => <option>{region}</option>)}</select>
+        <select id="story-region" name="region"><option value="">All regions</option>{regions.map(region => <option>{region}</option>)}</select>
         <label for="story-theme">Themes</label>
-        <select id="story-theme"><option value="">All themes</option>{themes.map(theme => <option>{theme}</option>)}</select>
-      </div>
+        <select id="story-theme" name="theme"><option value="">All themes</option>{themes.map(theme => <option>{theme}</option>)}</select>
+      <button class="browse-submit">Apply filters</button></form>
       <a href={base + 'methods/'}>How we choose stories</a>
     </nav>
   </aside>
   <main class="story-list" id="browse" aria-labelledby="case-heading">
     <div class="listing-bar">
       <h1 id="case-heading">News from a parallel universe near you</h1>
-      <div id="case-filter" hidden><label class="visually-hidden" for="case-query">Find a story</label><input id="case-query" type="search" placeholder="Search stories" aria-controls="case-list" /></div>
+      <form id="case-filter" action={base + 'archive/'}><label class="visually-hidden" for="case-query">Find a story</label><input id="case-query" type="search" name="q" placeholder="Search stories" /><button class="visually-hidden search-submit">Search</button></form>
     </div>
     <p id="case-status" role="status"></p>
     {stories.length === 0 && <p>No stories published yet.</p>}
     <ul class="case-grid" id="case-list">
-      {stories.map(({ id, data }) => {
+      {stories.slice(0, 6).map(({ id, data }) => {
         const date = publishedAt(data);
         return <li class="case-card" data-case data-regions={JSON.stringify(data.regions ?? [])} data-themes={JSON.stringify(data.tags)}>
           {date && <p class="label"><time datetime={date}>{formatDate.format(new Date(date))}</time></p>}
@@ -47,52 +47,10 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
         </li>;
       })}
     </ul>
-    {stories.length > 6 && <a id="home-archive" href={base + '?view=all'}>Browse all stories →</a>}
+    {stories.length > 6 && <a id="home-archive" href={base + 'archive/'}>Browse all stories →</a>}
   </main>
 </div>
 </Site>
-<script is:inline>
-(() => {
-  const byId = id => document.getElementById(id);
-  const search = byId('case-query'), region = byId('story-region'), theme = byId('story-theme');
-  const cards = [...document.querySelectorAll('[data-case]')].map(el => ({
-    el, regions: JSON.parse(el.dataset.regions), themes: JSON.parse(el.dataset.themes),
-    text: (el.textContent + ' ' + JSON.parse(el.dataset.regions).join(' ')).toLowerCase()
-  }));
-  const views = [...document.querySelectorAll('[data-view]')];
-  const archive = byId('home-archive'), status = byId('case-status');
-  const params = new URL(location.href).searchParams;
-  const all = params.get('view') === 'all';
-  const pick = (field, key) => { const saved = params.get(key); if ([...field.options].some(o => o.value === saved)) field.value = saved; };
-  pick(region, 'region'); pick(theme, 'theme');
-  search.value = params.get('q') || '';
-  let isInitial = true;
-  function render() {
-    const tokens = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const filtering = !!(tokens.length || region.value || theme.value);
-    let count = 0;
-    for (const card of cards) {
-      const matched = (!region.value || card.regions.includes(region.value))
-        && (!theme.value || card.themes.includes(theme.value)) && tokens.every(word => card.text.includes(word));
-      card.el.hidden = !matched || (!all && !filtering && count >= 6);
-      if (matched) count++;
-    }
-    status.textContent = filtering ? (count ? count + (count === 1 ? ' story found.' : ' stories found.') : 'No matching stories.') : '';
-    if (archive) archive.hidden = all || filtering;
-    if (!isInitial) {
-      for (const [key, value] of [['q', search.value.trim()], ['region', region.value], ['theme', theme.value]]) {
-        if (value) params.set(key, value); else params.delete(key);
-      }
-      const url = new URL(location.href); url.search = params.toString(); history.replaceState(null, '', url);
-    }
-  }
-  views.forEach(link => { if ((link.dataset.view === 'all') === all) link.setAttribute('aria-current', 'page'); });
-  search.addEventListener('input', render);
-  for (const field of [region, theme]) field.addEventListener('change', render);
-  render(); isInitial = false;
-  for (const id of ['home-views', 'home-filters', 'case-filter']) byId(id).hidden = false;
-})();
-</script>
 <style>
 .home{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;width:min(100% - 2rem,78rem);margin:0 auto;border-top:5px solid var(--red);padding-top:.9rem}
 .home-menu,.story-list{min-width:0}
@@ -124,4 +82,5 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
   .home-menu nav,.views,.facets{display:grid;align-items:start;gap:.15rem}
   .facets{margin:.75rem 0}.facets label:not(:first-child){margin-top:.45rem}
 }
+.browse-submit{font:inherit;justify-self:start}.search-submit:focus{position:static;width:auto;height:auto;clip-path:none}
 </style>
