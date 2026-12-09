@@ -18,12 +18,12 @@ const cases = defineCollection({
     source: z.object({ url: https, title: text, credit: text, publication: text }),
     points: z.array(z.object({
       id, headline: text, fictionQuote: text, sourceUrl: https, sourceQuote: text, note: text,
-      question: text, context: text, assumption: text, take: text, evidence: prose,
-      illustration: z.object({ path: z.string().regex(/^illustrations\/[a-z0-9-]+\.jpg$/), width: z.number().int().positive(), height: z.number().int().positive(), alt: text, caption: text }).optional()
+      question: text, context: text, assumption: text, take: text, evidence: prose
     })).min(1),
     questions: z.array(text).min(1),
     interpretation: z.array(z.object({ label: text, body: prose })).optional(),
     aiDisclosure: text.optional(),
+    illustration: z.object({ path: z.string().regex(/^illustrations\/[a-z0-9-]+\.jpg$/), width: z.number().int().positive(), height: z.number().int().positive(), alt: text, caption: text }).optional(),
     shareImage: z.object({ path: z.string().regex(/^social\/[a-z0-9-]+\.jpg$/), alt: text }).optional(),
   }).superRefine((entry, ctx) => {
     const refs = [...entry.headline, ...entry.paragraphs.flat()].filter(part => part.id);
