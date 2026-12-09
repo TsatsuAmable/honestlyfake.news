@@ -104,3 +104,22 @@ test('public methods explain selection and critique and link a reproducible pilo
   assert.ok(!('draft' in run));
   assert.ok(!existsSync('dist/cases/cuba-fuel/index.html'));
 });
+
+test('comparison rows keep matched quotes and related evidence together', () => {
+  for (const { slug, data } of cases.filter(({ data }) => visible(data))) {
+    const html = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
+    const gate = html.match(/<details[^>]*id="compare"[^>]*>/)?.[0];
+    assert.ok(gate && !/\sopen(?=[\s=>])/.test(gate), 'reveal is closed initially');
+    for (const { id } of data.points) {
+      const start = html.indexOf(`id="share-${id}"`);
+      assert.ok(start >= 0);
+      const row = html.slice(start, html.indexOf('</article>', start));
+      for (const label of ['Honestly fake','Technically true','Our analysis']) assert.ok(row.includes(label), label);
+      assert.doesNotMatch(row, /class="marker"|Margin note\s+\d/);
+      assert.match(row, /<h3><span>\d+\.<\/span>/);
+      assert.match(row, new RegExp('id="evidence-' + id + '"'));
+      assert.ok(row.includes(`href="#the-${id}"`));
+      assert.ok(row.includes(`data-share="evidence-${id}"`));
+    }
+  }
+});
