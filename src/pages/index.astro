@@ -6,7 +6,7 @@ const base=import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <Site title="HonestlyFake.news" description="Fictional news briefs from HonestlyFake.news.">
 <main class="home">
-<section class="hero"><h1 id="case-heading">Fake news</h1></section>
+<section class="hero"><h1 id="case-heading">News from a parallel universe near you</h1></section>
 <section class="catalog" id="browse" aria-labelledby="case-heading">
 <div class="catalog-head"><div id="case-filter" hidden><label for="case-query">Find a story</label><input id="case-query" type="search" placeholder="Search titles or topics" aria-controls="case-list"/><p id="case-status" role="status"></p></div></div>
 {cases.length === 0 && <p>No stories published yet.</p>}

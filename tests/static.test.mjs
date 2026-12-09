@@ -12,7 +12,7 @@ const cases = readdirSync(dir).filter(f => f.endsWith('.json')).map(f => ({
 const visible = data => preview || data.editorial.status === 'approved';
 
 test('homepage keeps the reveal inside the story', () => {
-  assert.match(home, /<h1[^>]*>Fake news<\/h1>/);
+  assert.match(home, /<h1[^>]*>News from a parallel universe near you<\/h1>/);
   assert.doesNotMatch(home, /Same story\.|Different names\.|>Venezuela<|Semafor|role reversal/i);
 });
 test('mode controls both directory listings and direct article routes', () => {
