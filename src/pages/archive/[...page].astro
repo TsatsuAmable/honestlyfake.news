@@ -16,14 +16,14 @@ const dateLabel = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZo
 <div id="top" class="archive" data-archive={archive}>
   <aside>
     <div class="brand-sidebar"><a class="logo logo-link" href={base}>honestlyfake<b>.news</b></a><BrandTagline /></div>
-    <nav aria-label="Browse stories"><a href={base}>Latest</a><a href={archive} aria-current="page">All stories</a><a href={base + 'methods/'}>How we choose stories</a></nav>
-    <div class="facets">
+    <nav aria-label="Browse stories"><a href={base}>Latest</a><a class="desktop-nav-link" href={archive} aria-current="page">All stories</a><a class="desktop-nav-link" href={base + 'methods/'}>How we choose stories</a></nav>
+    <details id="archive-filters"><summary>Filters</summary><div class="facets">
       <label for="arc-region">Regions</label>
       <select id="arc-region" form="arc-search" name="region"><option value="">All regions</option>{options('regions').map(r => <option>{r}</option>)}</select>
       <label for="arc-theme">Themes</label>
       <select id="arc-theme" form="arc-search" name="theme"><option value="">All themes</option>{options('themes').map(r => <option>{r}</option>)}</select>
-      <a href={archive}>Clear filters</a>
-    </div>
+      <div class="filter-actions"><button form="arc-search">Apply filters</button> <a href={archive}>Clear</a></div>
+    </div></details>
   </aside>
   <main>
     <div class="toolbar">
@@ -65,5 +65,22 @@ h1{margin:0;font:700 1.6rem/1.15 var(--serif)}form label{display:block}
 #arc-results :global(p){margin:.25rem 0}
 #arc-results :global(time){font-size:.8rem;color:var(--muted)}
 #arc-pages{display:flex;gap:1rem;align-items:center;margin-top:1rem;font-size:.85rem}
+#archive-filters summary{min-height:44px;font-size:.88rem;font-weight:750;line-height:44px;cursor:pointer}
+@media(max-width:51.999rem){
+  .archive{gap:.6rem;padding-top:.65rem}
+  aside{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .6rem;align-items:start}
+  aside .brand-sidebar{grid-column:1/-1}
+  aside .brand-sidebar :global(.brand-voice){margin:.25rem 0 0}
+  aside nav{margin:0;min-height:44px}
+  aside .desktop-nav-link{display:none}
+  #archive-filters{grid-column:2;justify-self:end}
+  #archive-filters[open]{grid-column:1/-1;justify-self:stretch}
+  #archive-filters .facets{display:grid;grid-template-columns:auto minmax(0,1fr);margin:0 0 .5rem}
+  #archive-filters .filter-actions{grid-column:2}
+  .toolbar{gap:.35rem .8rem;padding-bottom:.5rem}
+  .toolbar form{display:flex;flex:1 0 100%;gap:.35rem}
+  .toolbar form label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .toolbar input{flex:1;min-width:0}
+}
 @media(min-width:52rem){.archive{grid-template-columns:12rem minmax(0,1fr);gap:1.6rem}aside{border-right:1px solid var(--border);padding-right:1rem}aside nav,.facets{display:grid}.facets{margin-top:1rem}}
 </style>
