@@ -164,3 +164,14 @@ test('lead illustrations retain alt text without boilerplate or empty captions',
     assert.match(html, /class="label">In a parallel universe<\/p>/);
   }
 });
+
+test('the feedback pilot demo is scoped to one card and never ships in release', () => {
+  const html = readFileSync('dist/cases/venezuela/index.html', 'utf8');
+  const count = [...html.matchAll(/data-challenge-demo(?=[\s=>])/g)].length;
+  assert.equal(count, preview ? 1 : 0);
+  if (preview) {
+    assert.match(html, /id="challenges-rescue"[^>]*><summary[^>]*>Reader challenges \(1\)<\/summary>/);
+    assert.match(html, /Example only, not a reader submission/);
+    assert.doesNotMatch(html, /id="challenges-mandate"/);
+  }
+});
