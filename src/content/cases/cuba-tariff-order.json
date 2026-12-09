@@ -1,7 +1,7 @@
 {
-  "title": "Fuel tariff order draws protest from island government",
-  "standfirst": "Officials say the measure has hindered fuel imports and put pressure on public services.",
-  "summary": "A fictional dispute over fuel imports and an international legal citation.",
+  "title": "China threatens tariffs on countries that supply Britain with fuel",
+  "standfirst": "Bus operators in the South West are drawing up backup timetables as suppliers review deliveries.",
+  "summary": "In a fictional dispatch, Beijing threatens tariffs on countries supplying Britain with oil. A bus operator in Plymouth is waiting to hear whether its next fuel delivery will arrive.",
   "tags": [
     "Trade",
     "Fuel",
@@ -16,24 +16,24 @@
   },
   "headline": [
     {
-      "text": "Fuel tariff order draws protest from island government"
+      "text": "China threatens tariffs on countries that supply Britain with fuel"
     }
   ],
   "editorial": {
     "status": "approved",
     "approvedBy": "Tsatsu Amable",
-    "approvedAt": "2026-12-09T19:19:23.888Z"
+    "approvedAt": "2026-12-09T22:02:54.000Z"
   },
-  "aiDisclosure": "AI assisted with the fictional brief and the source analysis.",
+  "aiDisclosure": "AI assisted with the fictional brief, illustration and source analysis.",
   "paragraphs": [
     [
       {
-        "text": "PORT VENN. The government of Tern said on Friday that restrictions on its access to imported fuel were endangering bus and hospital services. The restrictions follow an order allowing the state of Norhaven to levy tariffs on goods from countries supplying oil to the island."
+        "text": "PLYMOUTH. A bus operator in the South West began drawing up a reduced Monday timetable after its supplier said it could no longer confirm when the next diesel delivery would arrive. The company said it had enough fuel to run its weekend services as planned."
       }
     ],
     [
       {
-        "text": "Tern’s deputy foreign minister described the measure as punishment of the population. Norhaven said it had acted in response to national security concerns."
+        "text": "The warning came after Beijing issued an order allowing additional tariffs on goods from countries that supply Britain with oil. Chinese officials cited national security and did not name a country that would face duties. The Foreign Office said the threat was punishing British households for a dispute they had no part in."
       }
     ],
     [
@@ -44,11 +44,11 @@
     ],
     [
       {
-        "text": "Tern has called for talks and asked oil suppliers to maintain deliveries. Norhaven has not announced which countries, if any, would face duties under the order."
+        "text": "London asked suppliers to honour existing contracts and called for talks. The bus operator said it would decide on Monday’s timetable when its depot opened on Sunday morning."
       }
     ]
   ],
-  "reveal": "Tern and Norhaven are fictional stand-ins for Cuba and the United States. We use fictional countries rather than pretend two actual countries are interchangeable. The tariff mechanism and placement of the treaty citation are the comparison; the fictional brief does not assert that the Convention applies.",
+  "reveal": "The order against Britain, the official statements and the bus operator’s warning in our opening are fictional. In the real story, it was Washington that authorised possible tariffs on countries supplying Cuba with oil. Britain and China are not equivalents of Cuba and the US. The comparison is narrower: does a treaty citation tell you whether the rule applies, or just make an accusation sound more authoritative?",
   "source": {
     "url": "https://www.aljazeera.com/news/2026/2/13/cuban-official-decries-massive-punishment-by-us-oil-blockade",
     "title": "Cuban official decries ‘massive punishment’ by US oil blockade",
