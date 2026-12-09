@@ -1,7 +1,7 @@
 {
-  "title": "Your island return application is not yet an application",
-  "standfirst": "A fictional service notice translates the difference between a long lease and a possible return.",
-  "summary": "Satire using bureaucratic translation to examine the framing of the source below.",
+  "title": "The year at the bottom of the page",
+  "standfirst": "Evelyn has written down the names of three islands. She wants to know which one she can take her mother to.",
+  "summary": "A Chagossian family reads the signed treaty for the date that matters to them.",
   "tags": [
     "Sovereignty",
     "Displacement",
@@ -20,43 +20,58 @@
   "aiDisclosure": "AI assisted with the satire and source analysis.",
   "headline": [
     {
-      "text": "Your island return application is not yet an application"
+      "text": "The year at the bottom of the page"
     }
   ],
   "paragraphs": [
     [
       {
-        "text": "SERVICE UPDATE. Thank you for enquiring about access to the islands. Please choose the option that best describes your circumstances."
+        "text": "CRAWLEY. Evelyn Joseph brought her mother’s papers to the advice desk in a blue plastic folder. She had a copy of a birth certificate and two spellings of the place where her mother used to live. She had also brought a calendar, with the school holidays marked in pencil."
       }
     ],
     [
       {
-        "text": "Base access: initial term, 99 years. Family return: a programme may be set up for islands other than Diego Garcia.",
+        "text": "The adviser asked what Evelyn wanted to find out. ‘If it happens,’ she said, ‘can I take her back while she’s still well enough to travel?’ Her mother was in the waiting room, guarding the folder’s broken zip with both hands."
+      }
+    ],
+    [
+      {
+        "text": "The adviser spread the pages of the signed treaty out on the desk. If it entered into force, the base arrangements on Diego Garcia would have an initial term of 99 years. He put his finger on the number so Evelyn could find it later."
+      }
+    ],
+    [
+      {
+        "text": "‘And our year?’ she asked. The adviser turned to the article about families. If the treaty entered into force, Mauritius could set up a resettlement programme on islands other than Diego Garcia. The article set no date for return and gave her no permission she could use that afternoon.",
         "id": "benefit"
       }
     ],
     [
       {
-        "text": "If your family home is on Diego Garcia, please do not select Outer Islands. If it is elsewhere, no date appears in this agreement for you to move back."
+        "text": "Evelyn took out a second slip of paper. Her mother wanted her to check whether it would still be possible to visit as a visitor, if living there wasn’t possible. The adviser wrote the question down separately. It wasn’t the same as being allowed to move back, he said, and he didn’t want to give her the wrong answer."
+      }
+    ],
+    [
+      {
+        "text": "In the waiting room her mother asked what they had found out. Evelyn slid the calendar back into the folder. ‘They’ve put years on one thing,’ she said. ‘Not on ours.’"
       }
     ]
   ],
-  "reveal": "This service notice is fictional. It is not a form anyone sent to a displaced Chagossian. The historical UK–Mauritius communiqué describes a new era in relations. The signed treaty sets out different kinds of commitments: a fixed initial term for the base, a trust fund, and discretion over resettlement elsewhere. The joke is about that difference, not about the families living with it.",
+  "reveal": "Evelyn, her mother and the advice desk conversation are invented. The UK–Mauritius communiqué and the signed treaty are real.",
   "source": {
     "url": "https://www.gov.uk/government/news/joint-communique-uk-mauritius-strategic-partnership-framework",
     "title": "Joint Communique: UK-Mauritius Strategic Partnership Framework",
     "credit": "Foreign, Commonwealth & Development Office · 22 May 2025",
     "publication": "GOV.UK"
   },
-  "reflection": "Read the source in its own words. Does the evidence support the impression the announcement leaves?",
+  "reflection": "The base has an initial term. The provision for families permits a programme without promising a return.",
   "points": [
     {
       "id": "benefit",
-      "headline": "One form has a date. One has a permission.",
-      "fictionQuote": "Base access: initial term, 99 years. Family return: a programme may be set up for islands other than Diego Garcia.",
+      "headline": "What did the agreement give a fixed term?",
+      "fictionQuote": "‘And our year?’ she asked. The adviser turned to the article about families. If the treaty entered into force, Mauritius could set up a resettlement programme on islands other than Diego Garcia. The article set no date for return and gave her no permission she could use that afternoon.",
       "sourceUrl": "https://www.gov.uk/government/news/joint-communique-uk-mauritius-strategic-partnership-framework#:~:text=enter%20a%20new%20era",
       "sourceQuote": "enter a new era",
-      "note": "The base gets a term in the signed text. The families get a possibility.",
+      "note": "The initial term is in the treaty. A return date for the families is not.",
       "question": "What would the agreement secure for the people who were displaced?",
       "context": "The joint communiqué casts the signing as a new era in UK–Mauritius relations. It does not say all Chagossians approved. We are testing what a bilateral success story leaves outside the frame.",
       "assumption": "A settlement between states also settles the interests of the people who were displaced.",

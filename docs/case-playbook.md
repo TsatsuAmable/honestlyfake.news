@@ -4,15 +4,19 @@
 
 Record the selection rule, why the story qualifies, how you searched for evidence against your reading, and any blind spots. For each source record publisher, author, date, URL and the particular passage or table checked. Prefer original records and independent corroboration. If an essential claim is not checkable, narrow it or leave the case as a draft. Keep source notes with the draft or review record; do not publish private material or copy an entire article.
 
+Choose the device after identifying the mechanism. Actor inversion can isolate tribal double standards when material differences can be held fixed. Use scale contrast for a missing denominator, chronology for a missing action, bureaucratic translation when unequal obligations hide behind polite language, and genre parody when the format lends a claim more certainty than the evidence. The device is a tool, not the subject of the story. Don't use a swap simply because the last piece did.
+
+Cold-read only the headline, standfirst and brief, without the source or comparison. A reader should know who wants what, what stops them, and what they have to do next. If the absurdity only makes sense after the reveal, rewrite the scene. The deck belongs to the story, not to the joke or our explanation of it.
+
 ## The case file
 
 | Field | What belongs here |
 | --- | --- |
-| title, headline, standfirst | A dispassionate wire-service headline and deck, in independent wording. Change the scene and article structure; preserve the implied argument. No jokes or editorial asides in the brief. Join the headline parts to get exactly the title. |
-| summary, tags, order | A short fiction-aware abstract for discovery and metadata, topic labels, and a display order (lower appears first). Don't give away the analysis in the deck. |
+| title, headline, standfirst | A clear headline and a deck that names the predicament, in independent wording. Don’t explain the device or preannounce the verdict. Join the headline parts to get exactly the title. |
+| summary, tags, order | A short fiction-aware abstract for discovery and metadata, topic labels, and the legacy order field. Keep the analysis out of the deck. |
 | paragraphs | Original fictional prose as arrays of text parts. Wrap the exact text to annotate in a part with an id, such as `{"id":"mandate","text":"Relief was promptly filed under approval."}`. Keep spaces in adjacent parts. |
-| reveal, source, reflection | Say what was fictional, who was swapped and what was kept fixed. Link to the actual article and credit it. An optional judgment prompt can be stated here without leading the reader to the verdict. |
-| points[].id, headline, fictionQuote, sourceQuote, sourceUrl, note | Stable per-point slug; witty comparison heading; exact matched fictional and original snippets; deep link to the original if usable; a short margin note in our voice. A text-fragment URL must still open the publisher page when highlighting is unsupported. |
+| reveal, source, reflection | State clearly what was invented, then link and credit the original. No mandatory account of who was swapped, how the device works, or a generic command to read the source. Use reflection for a brief, case-specific observation or question. |
+| points[].id, headline, fictionQuote, sourceQuote, sourceUrl, note | Stable per-point slug; witty comparison heading; exact matched invented and original passages, using a full sentence if context needs it; deep link to the original if usable; a short margin note in our voice. A text-fragment URL must still open the publisher page when highlighting is unsupported. |
 | points[].question, context, assumption, take, evidence | Open with a pointed question. Give enough case context for a reader arriving via a share link. Name the unstated inference, separate our take from the evidence, and link the source that actually supports it. Include material limits, the strongest competing reading, and base rates or denominators when relevant. |
 | interpretation, questions | Optional editorial reading, plainly labeled and including a fair objection. Finish with short questions useful beyond this case. |
 | editorial | New stories start as `{ "status": "draft" }`. Only the maintainer may record approval after reviewing the exact version, with the approver and date. Revise a signed-off case in a PR and ask for approval again if material changes are made. |
@@ -23,12 +27,12 @@ Quoted source text should be no longer than needed to examine the wording, with 
 
 ## House style
 
-Warm paper, dark ink, yellow for invented passages and blue for original excerpts. Keep the comic bubble in the masthead and margin notes. Keep the comparison genuinely side by side even on a small phone. Prefer short highlights over microscopic text. The fictional brief reads like a dispassionate wire report, not a revolutionary editorial. The comparison is where the sting goes: roast the framing or the claim to credit, never the people affected. Drop the snark in the evidence cards. The homepage must not reveal which real story or actors were swapped. No faux case numbers, academic throat-clearing, or unmarked quote/comment hybrids. Use the same compact Share control everywhere except the site footer. Public share text should preserve the fiction or analysis context.
+Warm paper, dark ink, yellow for invented passages and blue for original excerpts. Keep the comic bubble in the masthead and margin notes. Keep the comparison genuinely side by side even on a small phone. Prefer short highlights over microscopic text. Write the fictional brief as a standalone story, in the form that fits it. Let the unfairness or absurdity emerge through actions and consequences; avoid authorial lectures and telegraphing the joke. The comparison can sharpen the point: aim at the framing, not the people affected. Keep the evidence cards plain and fair. Don’t spoil the source connection on the homepage. No faux case numbers, academic throat-clearing, or unmarked quote/comment hybrids. Use the same compact Share control everywhere except the site footer. Public share text should preserve the fiction or analysis context.
 
 ## Release gates
 
 1. Check every quote in its source; inspect the primary data and document counterevidence.
-2. Verify the actor swap doesn't remove a material difference; explain differences in the analysis when they matter.
+2. Cold-read the brief alone. Check that the device exposes the specific framing problem without changing a material fact. Where you use an actor swap or analogy, explain significant differences in the analysis.
 3. Build and test. Verify each card might make sense if shared on its own. Try deep links and no-JS article reading.
 4. Hand the draft, source notes, and proposed sharing copy to the owner for review. Only publish with explicit authorization. No tracking, live feedback, scheduler or automated publishing is enabled by this template.
 
