@@ -8,6 +8,13 @@
     "Wine"
   ],
   "order": 3,
+  "illustration": {
+    "path": "illustrations/wine-on-the-docks.jpg",
+    "width": 1400,
+    "height": 700,
+    "alt": "A dock worker holds a bottle of wine to the light beside an open crate.",
+    "caption": "Illustration of the fictional scenario."
+  },
   "headline": [
     {
       "text": "Chinese wine producers welcome end of Australian duties"
