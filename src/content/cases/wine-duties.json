@@ -14,9 +14,11 @@
     }
   ],
   "editorial": {
-    "status": "draft"
+    "status": "approved",
+    "approvedBy": "Tsatsu Amable",
+    "approvedAt": "2026-12-09T19:19:23.888Z"
   },
-  "aiDisclosure": "AI assisted with the fictional brief and the source analysis. This draft is pending editorial review.",
+  "aiDisclosure": "AI assisted with the fictional brief and the source analysis.",
   "paragraphs": [
     [
       {
