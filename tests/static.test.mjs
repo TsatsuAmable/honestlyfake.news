@@ -149,6 +149,8 @@ test('comparison rows keep matched quotes and related evidence together', () => 
       assert.match(row, /<h3><span>\d+\.<\/span>/);
       assert.match(row, new RegExp('id="evidence-' + id + '"'));
       assert.ok(row.includes(`href="#the-${id}"`));
+      assert.match(row, /class="quote-direction" aria-hidden="true">↑<\/span>/);
+      assert.match(row, /class="quote-direction" aria-hidden="true">↗<\/span>/);
       assert.ok(row.includes(`data-share="evidence-${id}"`));
     }
   }
@@ -158,7 +160,8 @@ test('comparison reveal uses a descriptive label and groups the source with the 
   for (const { slug, data } of cases.filter(({ data }) => visible(data))) {
     const html = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
     assert.match(html, /id="compare"><summary>Compare the stories<\/summary>/);
-    assert.doesNotMatch(html, /fine print|Compare the wording|Share any comparison or analysis/i);
+    assert.doesNotMatch(html, /fine print|Compare the wording|Share any comparison or analysis|We changed the names|Tap a quote to find it|Read the source in its own words|Select Compare the stories to see/i);
+    assert.match(html, /id="compare-title">The original reporting<\/h2>/);
     assert.match(html, /class="reveal-lead"[\s\S]*?id="compare-title"[\s\S]*?class="source"[\s\S]*?id="investigate"/);
   }
 });
