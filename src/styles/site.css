@@ -38,3 +38,6 @@
 
 /* Keep the text wordmark intact; page styles provide a responsive size. */
 .brand-sidebar .logo-link{white-space:nowrap;overflow-wrap:normal}
+
+.tag-setup,.tag-payoff{white-space:nowrap}
+@media(min-width:52rem){.brand-sidebar .tag{flex-direction:column;align-items:flex-start;gap:.2rem;font-size:.9rem;line-height:1.35;padding:.35rem .6rem}}
