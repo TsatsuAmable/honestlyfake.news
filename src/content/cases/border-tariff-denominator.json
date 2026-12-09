@@ -1,0 +1,88 @@
+{
+  "title": "Canada adds border levy to US imports",
+  "standfirst": "A shipment of commercial ovens waited in a warehouse while its buyer priced the new border charge.",
+  "summary": "A fictional border-tariff announcement puts an economy-wide measure beside a national drug statistic.",
+  "tags": [
+    "Trade",
+    "Borders",
+    "Statistics"
+  ],
+  "order": 4,
+  "editorial": {
+    "status": "draft"
+  },
+  "aiDisclosure": "AI assisted with drafting and source analysis. This draft is pending editorial review.",
+  "headline": [
+    {
+      "text": "Canada adds border levy to US imports"
+    }
+  ],
+  "paragraphs": [
+    [
+      {
+        "text": "BUFFALO. A delivery of commercial ovens bound for Ontario was held in a Buffalo warehouse on Monday after the importer asked its supplier to wait for a new customs estimate. The ovens were already on a truck."
+      }
+    ],
+    [
+      {
+        "text": "Ottawa announced the levy over the weekend, saying it wanted Washington to do more to stop synthetic opioids entering Canada. Energy shipments would be charged at a lower rate."
+      }
+    ],
+    [
+      {
+        "text": "Officials cited seizures at all of Canada’s borders",
+        "id": "denominator"
+      },
+      {
+        "text": " in announcing the measure. The briefing also alleged that drug production was growing in the United States and said immigration encounters had risen at the shared border."
+      }
+    ],
+    [
+      {
+        "text": "The supplier said it could leave the ovens on the truck until Wednesday, when the driver was next booked to cross. The importer asked for a new quote without the installation."
+      }
+    ]
+  ],
+  "reveal": "The Canadian levy announced in this brief, the supplier and the shipment are invented. The real source is a February 2025 White House fact sheet announcing US tariffs, including on Canada. The reversal is about what the announced figures show, not a claim that the two countries have identical trade or drug markets.",
+  "source": {
+    "url": "https://www.whitehouse.gov/fact-sheets/2025/02/fact-sheet-president-donald-j-trump-imposes-tariffs-on-imports-from-canada-mexico-and-china/",
+    "title": "Fact Sheet: President Donald J. Trump Imposes Tariffs on Imports from Canada, Mexico and China",
+    "credit": "The White House · 1 February 2025",
+    "publication": "The White House"
+  },
+  "reflection": "Read the source in its own words. Does the evidence support the impression the announcement leaves?",
+  "points": [
+    {
+      "id": "denominator",
+      "headline": "The whole border is now a local statistic.",
+      "fictionQuote": "Officials cited seizures at all of Canada’s borders",
+      "sourceUrl": "https://www.whitehouse.gov/fact-sheets/2025/02/fact-sheet-president-donald-j-trump-imposes-tariffs-on-imports-from-canada-mexico-and-china/#:~:text=more%20than%2021%2C000%20pounds%20of%20fentanyl%20at%20our%20borders",
+      "sourceQuote": "more than 21,000 pounds of fentanyl at our borders",
+      "note": "Canada is in the headline. The number is for all the borders.",
+      "question": "How much of the cited total was seized at the Canadian border?",
+      "context": "The White House made separate allegations about drug production and international distribution in Canada, and pointed to rising northern-border immigration encounters. Neither provides the missing geographic breakdown of the seizure total.",
+      "assumption": "A big national total tells you how much came through the border targeted by the tariff.",
+      "take": "The opioid crisis was real, and a smaller seizure total does not make trafficking harmless. But a nationwide number cannot establish the scale of the Canadian route or show that a broad import levy will reduce flows there.",
+      "evidence": [
+        {
+          "text": "Canada’s energy minister, citing US border enforcement data",
+          "url": "https://www.canada.ca/en/natural-resources-canada/news/2025/02/speaking-remarks.html"
+        },
+        {
+          "text": ", reported 43 pounds at the Canada–US border the previous year, about 0.2% of US border seizures. That comparison is of seized weight, not total traffic or country of manufacture. "
+        },
+        {
+          "text": "Canada’s fentanyl commissioner",
+          "url": "https://www.canada.ca/en/privy-council/services/publications/canada-fentanyl-czar-interim-report-june-2025.html"
+        },
+        {
+          "text": " likewise found a small recorded northern share over a longer period. An enforcement disparity or emerging route could alter risk, but the national number does not resolve either."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    "Does the statistic describe the place being blamed?",
+    "What would show that this particular policy reduces the harm?"
+  ]
+}

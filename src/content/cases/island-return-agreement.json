@@ -1,0 +1,95 @@
+{
+  "title": "UK signs island accord; Mauritius would keep base for 99 years",
+  "standfirst": "The deal would allow resettlement on the outer islands. Families are waiting to learn what that means for them.",
+  "summary": "A fictional island treaty puts a firm lease beside a conditional return.",
+  "tags": [
+    "Sovereignty",
+    "Displacement",
+    "Security"
+  ],
+  "order": 5,
+  "editorial": {
+    "status": "draft"
+  },
+  "aiDisclosure": "AI assisted with drafting and source analysis. This draft is pending editorial review.",
+  "headline": [
+    {
+      "text": "UK signs island accord; Mauritius would keep base for 99 years"
+    }
+  ],
+  "paragraphs": [
+    [
+      {
+        "text": "FALMOUTH. When Mara Vale called the islands office on Friday, the clerk asked where her mother was born. Vale spelled the name twice. The clerk said it was the one island not covered by the return provision."
+      }
+    ],
+    [
+      {
+        "text": "Under the agreement signed on Thursday, Mauritius would transfer sovereignty over the Wren Islands, off the Cornish coast, to the United Kingdom. If the deal takes effect, Mauritius would retain its base on East Wren for 99 years. The UK could set up a resettlement programme on the outer islands."
+      }
+    ],
+    [
+      {
+        "text": "The two governments said the signing "
+      },
+      {
+        "text": "opened a new chapter in their relations",
+        "id": "benefit"
+      },
+      {
+        "text": ". The agreement provides for a trust fund for displaced islanders and their descendants. Neither government gave a date for a resettlement programme."
+      }
+    ],
+    [
+      {
+        "text": "Vale asked whether she could register her interest in any of the islands. The clerk said there was no form yet."
+      }
+    ]
+  ],
+  "reveal": "The Wren Islands, Mara Vale and the events in Cornwall are fictional. The story reverses the roles in the historical UK–Mauritius announcement of May 2025 about the Chagos agreement. It is not a report on the treaty’s implementation or a claim that Cornwall and Chagos share the same history.",
+  "source": {
+    "url": "https://www.gov.uk/government/news/joint-communique-uk-mauritius-strategic-partnership-framework",
+    "title": "Joint Communique: UK-Mauritius Strategic Partnership Framework",
+    "credit": "Foreign, Commonwealth & Development Office · 22 May 2025",
+    "publication": "GOV.UK"
+  },
+  "reflection": "Read the source in its own words. Does the evidence support the impression the announcement leaves?",
+  "points": [
+    {
+      "id": "benefit",
+      "headline": "Both sides agreed. There were two chairs.",
+      "fictionQuote": "opened a new chapter in their relations",
+      "sourceUrl": "https://www.gov.uk/government/news/joint-communique-uk-mauritius-strategic-partnership-framework#:~:text=enter%20a%20new%20era",
+      "sourceQuote": "enter a new era",
+      "note": "The base gets a term in the signed text. The families get a possibility.",
+      "question": "What would the agreement secure for the people who were displaced?",
+      "context": "The joint communiqué casts the signing as a new era in UK–Mauritius relations. It does not say all Chagossians approved. We are testing what a bilateral success story leaves outside the frame.",
+      "assumption": "A settlement between states also settles the interests of the people who were displaced.",
+      "take": "The recognition of Mauritian sovereignty, trust fund and possible return to some islands are substantive terms, not simply rhetoric. But the signed terms give the base a defined period and leave outer-island resettlement to Mauritius; they do not guarantee a family can go home.",
+      "evidence": [
+        {
+          "text": "The signed treaty text",
+          "url": "https://www.gov.uk/government/publications/ukmauritius-agreement-concerning-the-chagos-archipelago-including-diego-garcia-cs-mauritius-no12025"
+        },
+        {
+          "text": " provides for an initial 99-year term for the base if the agreement enters into force. Article 6 allows Mauritius to implement resettlement on islands other than Diego Garcia; Article 11 provides for a trust fund. "
+        },
+        {
+          "text": "The UK’s later statement to Parliament",
+          "url": "https://questions-statements.parliament.uk/written-statements/detail/2025-12-15/HLWS1167"
+        },
+        {
+          "text": " describes a Chagossian Contact Group with a role in decisions on UK support. That role matters, but is not the same as being a party to the treaty or having a guaranteed route home."
+        },
+        {
+          "text": " The Court of Appeal noted in November 2026, at paragraph 18, that the treaty remained unratified at the date of its judgment.",
+          "url": "https://www.judiciary.uk/wp-content/uploads/2026/11/Mandarin-judgment-approved.pdf#page=7"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    "Who signed, and who has to live with the settlement?",
+    "What is guaranteed, and what is only permitted?"
+  ]
+}
