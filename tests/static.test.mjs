@@ -22,12 +22,25 @@ test('the homepage has a neutral, newest-first directory with regions and themes
   assert.doesNotMatch(home, /class="case-card featured"/);
   const approved = cases.filter(({ data }) => data.editorial.status === 'approved').sort((a, b) => Date.parse(b.data.editorial.approvedAt) - Date.parse(a.data.editorial.approvedAt) || a.slug.localeCompare(b.slug));
   assert.ok(approved.length > 1);
-  const positions = approved.map(({ slug }) => home.indexOf('/cases/' + slug + '/"'));
+  const positions = approved.slice(0, 6).map(({ slug }) => home.indexOf('/cases/' + slug + '/"'));
   assert.ok(positions.every((pos, i) => pos >= 0 && (i === 0 || pos > positions[i - 1])));
+});
+const archiveRecords = JSON.parse(readFileSync('dist/archive/catalog.json', 'utf8'));
+test('the rendered archive index finds Chagos beyond the fictional headline', () => {
+  const archive = readFileSync('dist/archive/index.html', 'utf8');
+  const indexed = JSON.parse(readFileSync('dist/archive/search-index.json', 'utf8'));
+  assert.match(archive, /All stories/);
+  assert.deepEqual(indexed.map(entry => entry.id), archiveRecords.map(entry => entry.id));
+  const island = indexed.find(entry => entry.id === 'island-return-agreement');
+  assert.ok(island);
+  assert.doesNotMatch(island.title, /Chagos/i);
+  assert.match(island.body, /Chagos/i);
+  assert.ok(indexed.every(entry => entry.href.startsWith((process.env.SITE_BASE || '/').replace(/\/?$/, '/') + 'cases/')));
+  assert.ok([...home.matchAll(/data-case(?=[\s=>])/g)].length <= 6);
 });
 test('mode controls both directory listings and direct article routes', () => {
   for (const { slug, data } of cases) {
-    assert.equal(home.includes(`/cases/${slug}/"`), visible(data), `Homepage: ${slug}`);
+    assert.equal(archiveRecords.some(record => record.id === slug), visible(data), `Archive visibility: ${slug}`);
     assert.equal(existsSync(`dist/cases/${slug}/index.html`), visible(data), `Direct route: ${slug}`);
   }
 });
@@ -143,9 +156,9 @@ test('comparison reveal uses a descriptive label and groups the source with the 
   }
 });
 
-test('release retains the published Venezuela article and its homepage listing', { skip: preview }, () => {
+test('release retains the published Venezuela article and its archive listing', { skip: preview }, () => {
   assert.ok(existsSync('dist/cases/venezuela/index.html'), 'Release would remove the published Venezuela article. Keep the approved version until its replacement is approved.');
-  assert.ok(home.includes('/cases/venezuela/"'), 'Release homepage lost its published Venezuela story');
+  assert.ok(archiveRecords.some(story => story.id === 'venezuela'), 'Release archive lost its published Venezuela story');
 });
 
 test('the tanker illustration leads the Venezuela story with descriptive alt text', () => {

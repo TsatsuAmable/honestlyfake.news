@@ -1,0 +1,68 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Site from '../../layouts/Site.astro';
+import { getStoryCatalog } from '../../lib/story-catalog';
+export const getStaticPaths = (async ({ paginate }) => paginate(await getStoryCatalog(), { pageSize: 20 })) satisfies GetStaticPaths;
+const { page } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const archive = base + 'archive/';
+const withBase = (url: string) => url.startsWith(base) ? url : base + url.replace(/^\/+/, '');
+const catalog = await getStoryCatalog();
+const options = (key: 'regions' | 'themes') => [...new Set(catalog.flatMap(story => story[key]))].sort((a,b) => a.localeCompare(b));
+const dateLabel = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
+---
+<Site title="All stories · HonestlyFake.news" description="Browse and search the HonestlyFake.news story archive." hideMasthead>
+<div id="top" class="archive" data-archive={archive}>
+  <aside>
+    <a class="logo logo-link" href={base}>honestlyfake<b>.news</b></a>
+    <nav aria-label="Browse stories"><a href={base}>Latest</a><a href={archive} aria-current="page">All stories</a><a href={base + 'methods/'}>How we choose stories</a></nav>
+    <div class="facets">
+      <label for="arc-region">Regions</label>
+      <select id="arc-region" form="arc-search" name="region"><option value="">All regions</option>{options('regions').map(r => <option>{r}</option>)}</select>
+      <label for="arc-theme">Themes</label>
+      <select id="arc-theme" form="arc-search" name="theme"><option value="">All themes</option>{options('themes').map(r => <option>{r}</option>)}</select>
+      <a href={archive}>Clear filters</a>
+    </div>
+  </aside>
+  <main>
+    <div class="toolbar">
+      <h1>All stories</h1>
+      <form action={archive} id="arc-search">
+        <label for="arc-q">Search the archive</label>
+        <input id="arc-q" name="q" type="search" placeholder="Headline, topic or place" maxlength="160" />
+        <button>Search</button>
+      </form>
+    </div>
+    <noscript><p>Search and filters need JavaScript. You can still browse all stories below.</p></noscript>
+    <p id="arc-status" role="status"></p>
+    <ul id="arc-results">
+      {page.data.map(story => <li><h2><a href={story.href}>{story.title}</a></h2><p>{story.summary}</p>{story.date && <time datetime={story.date}>{dateLabel.format(new Date(story.date))}</time>}</li>)}
+    </ul>
+    <nav id="arc-pages" aria-label="Archive pages">
+      {page.url.prev && <a rel="prev" href={withBase(page.url.prev)}>← Previous</a>}
+      <span>Page {page.currentPage} of {page.lastPage}</span>
+      {page.url.next && <a rel="next" href={withBase(page.url.next)}>Next →</a>}
+    </nav>
+  </main>
+</div>
+</Site>
+<script src="../../scripts/archive.js"></script>
+<style>
+.archive{width:min(100% - 2rem,78rem);margin:auto;padding-top:.9rem;border-top:5px solid var(--red);display:grid;gap:1.4rem}
+aside,main{min-width:0}main{width:100%;margin:0}
+aside .logo{font-size:1.7rem}
+aside nav,.facets{display:flex;flex-wrap:wrap;gap:.35rem .8rem;margin-top:.55rem;align-items:center;font-size:.88rem}
+.facets label,form label{font-size:.78rem;font-weight:750}
+select,input,button{max-width:100%;min-height:44px;padding:.35rem .55rem;border:1px solid var(--border);background:var(--cream);color:var(--ink);font:inherit}
+.toolbar{display:flex;flex-wrap:wrap;gap:.65rem 1rem;justify-content:space-between;align-items:end;padding-bottom:.65rem;border-bottom:2px solid var(--ink)}
+h1{margin:0;font:700 1.6rem/1.15 var(--serif)}form label{display:block}
+#arc-status:empty{display:none}
+#arc-results{list-style:none;margin:0;padding:0}
+#arc-results :global(li){padding:.9rem 0;border-bottom:1px solid var(--border)}
+#arc-results :global(h2){font:700 1.35rem/1.15 var(--serif);letter-spacing:-.02em;margin:0}
+#arc-results :global(h2 a){color:var(--ink)}
+#arc-results :global(p){margin:.25rem 0}
+#arc-results :global(time){font-size:.8rem;color:var(--muted)}
+#arc-pages{display:flex;gap:1rem;align-items:center;margin-top:1rem;font-size:.85rem}
+@media(min-width:52rem){.archive{grid-template-columns:12rem minmax(0,1fr);gap:1.6rem}aside{border-right:1px solid var(--border);padding-right:1rem}aside nav,.facets{display:grid}.facets{margin-top:1rem}}
+</style>
