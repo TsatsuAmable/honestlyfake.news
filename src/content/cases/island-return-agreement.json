@@ -9,9 +9,11 @@
   ],
   "order": 5,
   "editorial": {
-    "status": "draft"
+    "status": "approved",
+    "approvedBy": "Tsatsu Amable",
+    "approvedAt": "2026-12-09T22:02:54.000Z"
   },
-  "aiDisclosure": "AI assisted with drafting and source analysis. This draft is pending editorial review.",
+  "aiDisclosure": "AI assisted with drafting and source analysis.",
   "headline": [
     {
       "text": "UK signs island accord; Mauritius would keep base for 99 years"
