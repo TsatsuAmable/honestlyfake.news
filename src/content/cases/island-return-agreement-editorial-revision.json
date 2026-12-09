@@ -1,0 +1,88 @@
+{
+  "title": "Your island return application is not yet an application",
+  "standfirst": "A fictional service notice translates the difference between a long lease and a possible return.",
+  "summary": "Satire using bureaucratic translation to examine the framing of the source below.",
+  "tags": [
+    "Sovereignty",
+    "Displacement",
+    "Security"
+  ],
+  "regions": [
+    "Africa",
+    "Europe"
+  ],
+  "order": 5,
+  "editorial": {
+    "status": "draft"
+  },
+  "aiDisclosure": "AI assisted with the satire and source analysis.",
+  "headline": [
+    {
+      "text": "Your island return application is not yet an application"
+    }
+  ],
+  "paragraphs": [
+    [
+      {
+        "text": "SERVICE UPDATE. Thank you for enquiring about access to the islands. Please choose the option that best describes your circumstances."
+      }
+    ],
+    [
+      {
+        "text": "Base access: initial term, 99 years. Family return: a programme may be set up for islands other than Diego Garcia.",
+        "id": "benefit"
+      }
+    ],
+    [
+      {
+        "text": "If your family home is on Diego Garcia, please do not select Outer Islands. If it is elsewhere, no date appears in this agreement for you to move back."
+      }
+    ]
+  ],
+  "reveal": "This service notice is fictional. It is not a form anyone sent to a displaced Chagossian. The historical UK–Mauritius communiqué describes a new era in relations. The signed treaty sets out different kinds of commitments: a fixed initial term for the base, a trust fund, and discretion over resettlement elsewhere. The joke is about that difference, not about the families living with it.",
+  "source": {
+    "url": "https://www.gov.uk/government/news/joint-communique-uk-mauritius-strategic-partnership-framework",
+    "title": "Joint Communique: UK-Mauritius Strategic Partnership Framework",
+    "credit": "Foreign, Commonwealth & Development Office · 22 May 2025",
+    "publication": "GOV.UK"
+  },
+  "reflection": "Read the source in its own words. Does the evidence support the impression the announcement leaves?",
+  "points": [
+    {
+      "id": "benefit",
+      "headline": "One form has a date. One has a permission.",
+      "fictionQuote": "Base access: initial term, 99 years. Family return: a programme may be set up for islands other than Diego Garcia.",
+      "sourceUrl": "https://www.gov.uk/government/news/joint-communique-uk-mauritius-strategic-partnership-framework#:~:text=enter%20a%20new%20era",
+      "sourceQuote": "enter a new era",
+      "note": "The base gets a term in the signed text. The families get a possibility.",
+      "question": "What would the agreement secure for the people who were displaced?",
+      "context": "The joint communiqué casts the signing as a new era in UK–Mauritius relations. It does not say all Chagossians approved. We are testing what a bilateral success story leaves outside the frame.",
+      "assumption": "A settlement between states also settles the interests of the people who were displaced.",
+      "take": "The recognition of Mauritian sovereignty, trust fund and possible return to some islands are substantive terms, not simply rhetoric. But the signed terms give the base a defined period and leave outer-island resettlement to Mauritius; they do not guarantee a family can go home.",
+      "evidence": [
+        {
+          "text": "The signed treaty text",
+          "url": "https://www.gov.uk/government/publications/ukmauritius-agreement-concerning-the-chagos-archipelago-including-diego-garcia-cs-mauritius-no12025"
+        },
+        {
+          "text": " provides for an initial 99-year term for the base if the agreement enters into force. Article 6 allows Mauritius to implement resettlement on islands other than Diego Garcia; Article 11 provides for a trust fund. "
+        },
+        {
+          "text": "The UK’s later statement to Parliament",
+          "url": "https://questions-statements.parliament.uk/written-statements/detail/2025-12-15/HLWS1167"
+        },
+        {
+          "text": " describes a Chagossian Contact Group with a role in decisions on UK support. That role matters, but is not the same as being a party to the treaty or having a guaranteed route home."
+        },
+        {
+          "text": " The Court of Appeal noted in November 2026, at paragraph 18, that the treaty remained unratified at the date of its judgment.",
+          "url": "https://www.judiciary.uk/wp-content/uploads/2026/11/Mandarin-judgment-approved.pdf#page=7"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    "Who signed, and who has to live with the settlement?",
+    "What is guaranteed, and what is only permitted?"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "title": "The border statistic comes with a map of the wrong size",
+  "standfirst": "A fictional fact sheet puts one figure in large type. The answer to ‘where?’ is on the next page.",
+  "summary": "Satire using scale contrast to examine the framing of the source below.",
+  "tags": [
+    "Trade",
+    "Borders",
+    "Statistics"
+  ],
+  "regions": [
+    "North America"
+  ],
+  "order": 4,
+  "editorial": {
+    "status": "draft"
+  },
+  "aiDisclosure": "AI assisted with the satire and source analysis.",
+  "headline": [
+    {
+      "text": "The border statistic comes with a map of the wrong size"
+    }
+  ],
+  "paragraphs": [
+    [
+      {
+        "text": "FACT SHEET. Headline figure: more than 21,000 pounds of fentanyl seized across US borders in the fiscal year cited by the White House. Subject of this page: Canada. The heading and the number are both ready for publication."
+      }
+    ],
+    [
+      {
+        "text": "The national figure can be printed in full beside the northern border, provided the other borders are not printed beside it.",
+        "id": "denominator"
+      }
+    ],
+    [
+      {
+        "text": "A smaller figure, 43 pounds, has been supplied for the northern border by Canada’s energy minister. It has been moved under the fold to avoid competing with the national total."
+      }
+    ]
+  ],
+  "reveal": "The fact sheet above is a parody, not a White House statement. The real White House fact sheet announces duties on Canada, Mexico and China. It gives a US-wide seizure figure alongside separate country-specific allegations. The parody tests how easily that figure can be read as evidence about the Canadian route, not whether trafficking there exists. The numbers in the parody come from public records; the fictional press-office decisions do not.",
+  "source": {
+    "url": "https://www.whitehouse.gov/fact-sheets/2025/02/fact-sheet-president-donald-j-trump-imposes-tariffs-on-imports-from-canada-mexico-and-china/",
+    "title": "Fact Sheet: President Donald J. Trump Imposes Tariffs on Imports from Canada, Mexico and China",
+    "credit": "The White House · 1 February 2025",
+    "publication": "The White House"
+  },
+  "reflection": "Read the source in its own words. Does the evidence support the impression the announcement leaves?",
+  "points": [
+    {
+      "id": "denominator",
+      "headline": "The number is national. The policy isn’t.",
+      "fictionQuote": "The national figure can be printed in full beside the northern border, provided the other borders are not printed beside it.",
+      "sourceUrl": "https://www.whitehouse.gov/fact-sheets/2025/02/fact-sheet-president-donald-j-trump-imposes-tariffs-on-imports-from-canada-mexico-and-china/#:~:text=more%20than%2021%2C000%20pounds%20of%20fentanyl%20at%20our%20borders",
+      "sourceQuote": "more than 21,000 pounds of fentanyl at our borders",
+      "note": "Canada is in the headline. The number is for all the borders.",
+      "question": "How much of the cited total was seized at the Canadian border?",
+      "context": "The White House made separate allegations about drug production and international distribution in Canada, and pointed to rising northern-border immigration encounters. Neither provides the missing geographic breakdown of the seizure total. The fact sheet separately refers to seizures as a fraction of smuggling across the southern border. It does not give the northern share.",
+      "assumption": "A big national total tells you how much came through the border targeted by the tariff.",
+      "take": "The opioid crisis was real, and a smaller seizure total does not make trafficking harmless. But a nationwide number cannot establish the scale of the Canadian route or show that a broad import levy will reduce flows there.",
+      "evidence": [
+        {
+          "text": "Canada’s energy minister, citing US border enforcement data",
+          "url": "https://www.canada.ca/en/natural-resources-canada/news/2025/02/speaking-remarks.html"
+        },
+        {
+          "text": ", reported 43 pounds at the Canada–US border the previous year, about 0.2% of US border seizures. That comparison is of seized weight, not total traffic or country of manufacture. "
+        },
+        {
+          "text": "Canada’s fentanyl commissioner",
+          "url": "https://www.canada.ca/en/privy-council/services/publications/canada-fentanyl-czar-interim-report-june-2025.html"
+        },
+        {
+          "text": " likewise found a small recorded northern share over a longer period. An enforcement disparity or emerging route could alter risk, but the national number does not resolve either."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    "Does the statistic describe the place being blamed?",
+    "What would show that this particular policy reduces the harm?"
+  ]
+}
