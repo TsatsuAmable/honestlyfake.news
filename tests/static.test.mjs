@@ -128,7 +128,7 @@ test('comparison reveal uses a descriptive label and groups the source with the 
   for (const { slug, data } of cases.filter(({ data }) => visible(data))) {
     const html = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
     assert.match(html, /id="compare"><summary>Compare the stories<\/summary>/);
-    assert.doesNotMatch(html, /fine print/i);
+    assert.doesNotMatch(html, /fine print|Compare the wording|Share any comparison or analysis/i);
     assert.match(html, /class="reveal-lead"[\s\S]*?id="compare-title"[\s\S]*?class="source"[\s\S]*?id="investigate"/);
   }
 });
@@ -138,15 +138,18 @@ test('release retains the published Venezuela article and its homepage listing',
   assert.ok(home.includes('/cases/venezuela/"'), 'Release homepage lost its published Venezuela story');
 });
 
-test('the Venezuela oil comparison includes the labelled tanker illustration', () => {
+test('the labelled tanker illustration leads the Venezuela story', () => {
   const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
   const story = readFileSync('dist/cases/venezuela/index.html', 'utf8');
-  const start = story.indexOf('id="share-rescue"');
-  const end = story.indexOf('</article>', start);
-  assert.ok(start >= 0 && end > start);
-  const row = story.slice(start, end);
-  assert.ok(row.includes('src="' + base + 'illustrations/venezuela-clearance.jpg"'));
-  assert.match(row, /alt="Editorial cartoon[^"]+"/);
-  assert.match(row, /<figcaption>Illustration of the fictional scenario\./);
+  const standfirst = story.indexOf('class="standfirst"');
+  const figure = story.indexOf('class="lead-illustration"');
+  const firstParagraph = story.indexOf('HOUSTON.');
+  const comparison = story.indexOf('id="compare"');
+  assert.ok(standfirst >= 0 && standfirst < figure && figure < firstParagraph && firstParagraph < comparison);
+  const opening = story.slice(figure, firstParagraph);
+  assert.ok(opening.includes('src="' + base + 'illustrations/venezuela-clearance.jpg"'));
+  assert.match(opening, /alt="Editorial cartoon[^"]+"/);
+  assert.match(opening, /<figcaption>Illustration of the fictional scenario\./);
+  assert.doesNotMatch(story.slice(comparison), /venezuela-clearance\.jpg/);
   assert.deepEqual([...readFileSync('dist/illustrations/venezuela-clearance.jpg').subarray(0, 3)], [255, 216, 255]);
 });
