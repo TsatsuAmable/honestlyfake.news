@@ -4,6 +4,7 @@ import Site from '../../layouts/Site.astro';
 import Share from '../../components/Share.astro';
 import Sharing from '../../components/Sharing.astro';
 import Inline from '../../components/Inline.astro';
+import illustrationVariants from '../../data/illustration-variants.json';
 import ReaderChallenges from '../../components/ReaderChallenges.astro';
 import { challengesFor, validateChallengeTargets } from '../../lib/reader-challenges';
 
@@ -16,6 +17,9 @@ export async function getStaticPaths() {
 const { entry } = Astro.props as { entry: CollectionEntry<'cases'> };
 const c = entry.data;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const illustration = c.illustration;
+const illustrationWidths = illustration ? (illustrationVariants as Record<string, number[]>)[illustration.path] : undefined;
+const illustrationSrcset = illustration && illustrationWidths?.map(width => base + illustration.path.replace(/\.jpg$/, '-' + width + '.webp') + ' ' + width + 'w').join(', ');
 const meta = 'Fictional role reversal. ' + c.summary;
 ---
 <Site title={`HonestlyFake.news | Fiction: ${c.title}`} description={meta} type="article" aiDisclosure={c.aiDisclosure} shareImage={c.shareImage}>
@@ -23,7 +27,7 @@ const meta = 'Fictional role reversal. ' + c.summary;
 <p class="label">In a parallel universe</p>
 <h1 id="headline"><Inline parts={c.headline} /></h1>
 <p class="standfirst">{c.standfirst}</p>
-{c.illustration && <figure class="lead-illustration"><img src={base + c.illustration.path} width={c.illustration.width} height={c.illustration.height} alt={c.illustration.alt} decoding="async" />{c.illustration.caption && <figcaption>{c.illustration.caption}</figcaption>}</figure>}
+{illustration && <figure class="lead-illustration"><picture>{illustrationSrcset && <source type="image/webp" srcset={illustrationSrcset} sizes="(max-width: 48rem) calc(100vw - 2rem), 46rem" />}<img src={base + illustration.path} width={illustration.width} height={illustration.height} alt={illustration.alt} decoding="async" fetchpriority="high" /></picture>{illustration.caption && <figcaption>{illustration.caption}</figcaption>}</figure>}
 {c.paragraphs.map(parts => <p><Inline parts={parts} /></p>)}
 </article></section>
 <div class="opening-actions">

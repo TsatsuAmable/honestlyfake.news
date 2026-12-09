@@ -205,3 +205,21 @@ test('the feedback pilot demo is scoped to one card and never ships in release',
     assert.doesNotMatch(html, /id="challenges-mandate"/);
   }
 });
+
+const illustrationVariants = JSON.parse(readFileSync('src/data/illustration-variants.json', 'utf8'));
+test('illustrations offer smaller WebP files while preserving JPEG fallback', () => {
+  for (const { slug, data } of cases.filter(({ data }) => visible(data) && illustrationVariants[data.illustration?.path])) {
+    const story = readFileSync('dist/cases/' + slug + '/index.html', 'utf8');
+    const jpg = data.illustration.path;
+    const fallback = readFileSync('dist/' + jpg);
+    assert.match(story, /<source[^>]+type="image\/webp"/);
+    assert.ok(story.includes(jpg + '"'));
+    for (const width of illustrationVariants[jpg]) {
+      const variant = jpg.replace(/\.jpg$/, '-' + width + '.webp');
+      assert.ok(story.includes(variant + ' ' + width + 'w'));
+      const webp = readFileSync('dist/' + variant);
+      assert.equal(webp.toString('ascii', 8, 12), 'WEBP');
+      assert.ok(webp.length < fallback.length * (width === 640 ? 0.25 : 0.65));
+    }
+  }
+});
