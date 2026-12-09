@@ -1,7 +1,23 @@
 <script is:inline>
 (() => {
 
+  const shareMenus = [...document.querySelectorAll("details[data-share]")];
+  function closeShareMenus(except) {
+    for (const menu of shareMenus) if (menu !== except && menu.open) menu.open = false;
+  }
+  for (const menu of shareMenus) {
+    menu.addEventListener("toggle", () => { if (menu.open) closeShareMenus(menu); });
+  }
+  document.addEventListener("click", event => {
+    if (event.target instanceof Element && !event.target.closest("details[data-share]")) closeShareMenus();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    const open = shareMenus.find(menu => menu.open);
+    if (open) { closeShareMenus(); open.querySelector("summary")?.focus(); }
+  });
   function revealPoint() {
+    closeShareMenus();
     const id = location.hash.slice(1);
     const target = document.getElementById(id);
     if (!target || !([...document.querySelectorAll("[data-share]")].some(el=>el.dataset.share===id))) return;
@@ -11,7 +27,7 @@
   revealPoint();
   addEventListener("hashchange", revealPoint);
   if (!["http:","https:"].includes(location.protocol) || /^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
-  for (const tools of document.querySelectorAll("[data-share]")) {
+  for (const tools of shareMenus) {
     const actions=tools.querySelector(".share-actions"), status=tools.querySelector(".share-status");
     const manual=tools.querySelector(".share-manual"), native=tools.querySelector("[data-native]");
     const url = new URL(location.href); url.search=""; url.hash=tools.dataset.share;
