@@ -21,10 +21,10 @@ const meta = 'Fictional role reversal. ' + c.summary;
 </article></section>
 <div class="opening-actions">
 <Share title={c.title} />
-<details class="gate outer" id="compare"><summary>Read the fine print</summary>
+<details class="gate outer" id="compare"><summary>Compare the stories</summary>
 <section class="reveal" aria-labelledby="compare-title">
-<div class="intro"><p class="label">The fine print</p><div class="pair-top"><h2 id="compare-title">We changed the names.</h2><Share target="compare" title="We changed the names" /></div><p>{c.reveal}</p></div>
-<div class="source"><p><strong>The original:</strong> <a href={c.source.url}>{c.source.title}</a></p><p class="note">{c.source.credit}</p><p><a href={c.source.url}>Read the full original at {c.source.publication} ↗</a></p></div>
+<div class="reveal-lead"><div class="intro"><div class="pair-top"><h2 id="compare-title">We changed the names.</h2><Share target="compare" title="We changed the names" /></div><p>{c.reveal}</p></div>
+<div class="source"><p><strong>The original:</strong> <a href={c.source.url}>{c.source.title}</a></p><p class="note">{c.source.credit}</p><p><a href={c.source.url}>Read the full original at {c.source.publication} ↗</a></p></div></div>
 <p class="note quote-guide">Tap a quote to find it in its story. Publisher links open in a new tab.</p>
 <section class="comparison-section" id="investigate" aria-labelledby="investigate-title">
 <div class="intro"><div class="pair-top"><h2 id="investigate-title">What the story leaves out</h2><Share target="investigate" kind="analysis" title="What the story leaves out"/></div><p>Compare the wording, then check the analysis and its sources. Share any comparison or analysis on its own.</p></div>
@@ -53,8 +53,19 @@ const meta = 'Fictional role reversal. ' + c.summary;
 </Site>
 
 <style is:global>
-.story-layout .opening{margin-inline:0 auto;text-align:start}
-.story-layout .opening h1{max-width:21ch;font-size:clamp(2.35rem,6.7vw,5.2rem)}
+.story-layout .opening{max-width:52rem;margin-inline:0 auto;text-align:start}
+.story-layout .opening article>p:not(.label){max-width:66ch}
+.story-layout .reveal-lead{display:grid;gap:1rem;align-items:start}
+.story-layout .reveal-lead>.intro,.story-layout .reveal-lead>.source,.story-layout .comparison-section>.intro{max-width:none;min-width:0}
+.story-layout .reveal-lead>.intro h2{font-size:clamp(2rem,4.75vw,3.25rem)}
+.story-layout .reveal-lead>.source{margin:0}
+.story-layout .reveal-lead>.intro>p,.story-layout .comparison-section>.intro>p{max-width:73ch}
+@media(min-width:59rem){
+  .story-layout .reveal-lead{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.42fr)}
+  .story-layout .reveal-lead>.intro{grid-column:1 / span 2}
+  .story-layout .reveal-lead>.source{grid-column:3}
+}
+.story-layout .opening h1{max-width:24ch;font-size:clamp(2.35rem,6.7vw,5.2rem)}
 .story-layout .opening-actions{--start:0px}
 .story-layout .outer>summary{margin-inline-start:0}
 .story-layout .intro .pair-top,.comparison-heading{justify-content:flex-start;align-items:center;gap:.65rem}

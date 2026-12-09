@@ -123,3 +123,12 @@ test('comparison rows keep matched quotes and related evidence together', () => 
     }
   }
 });
+
+test('comparison reveal uses a descriptive label and groups the source with the introduction', () => {
+  for (const { slug, data } of cases.filter(({ data }) => visible(data))) {
+    const html = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
+    assert.match(html, /id="compare"><summary>Compare the stories<\/summary>/);
+    assert.doesNotMatch(html, /fine print/i);
+    assert.match(html, /class="reveal-lead"[\s\S]*?id="compare-title"[\s\S]*?class="source"[\s\S]*?id="investigate"/);
+  }
+});
