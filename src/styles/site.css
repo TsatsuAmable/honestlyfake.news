@@ -40,3 +40,10 @@
 .brand-sidebar .logo-link{font-size:1.35rem;white-space:nowrap;overflow-wrap:normal}
 
 .tag-setup,.tag-payoff{white-space:nowrap}
+
+@media(min-width:60rem){
+  .site-footer-inner{width:min(100% - 3rem,76rem)}
+  .site-footer .brand-notes{gap:.75rem 2.5rem}
+  .site-footer .disclaimer>.disclaimer-list{columns:2;column-gap:2.5rem}
+  .site-footer .disclaimer>.disclaimer-list li{break-inside:avoid}
+}
