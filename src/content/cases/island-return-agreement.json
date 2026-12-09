@@ -1,55 +1,47 @@
 {
-  "title": "UK signs island accord; Mauritius would keep base for 99 years",
-  "standfirst": "The deal would allow resettlement on the outer islands. Families are waiting to learn what that means for them.",
-  "summary": "A fictional island treaty puts a firm lease beside a conditional return.",
+  "title": "Your island return application is not yet an application",
+  "standfirst": "A fictional service notice translates the difference between a long lease and a possible return.",
+  "summary": "Satire using bureaucratic translation to examine the framing of the source below.",
   "tags": [
     "Sovereignty",
     "Displacement",
     "Security"
   ],
-  "regions": ["Africa","Europe"],
+  "regions": [
+    "Africa",
+    "Europe"
+  ],
   "order": 5,
   "editorial": {
     "status": "approved",
     "approvedBy": "Tsatsu Amable",
-    "approvedAt": "2026-12-09T22:02:54.000Z"
+    "approvedAt": "2026-12-09T22:51:10.000Z"
   },
-  "aiDisclosure": "AI assisted with drafting and source analysis.",
+  "aiDisclosure": "AI assisted with the satire and source analysis.",
   "headline": [
     {
-      "text": "UK signs island accord; Mauritius would keep base for 99 years"
+      "text": "Your island return application is not yet an application"
     }
   ],
   "paragraphs": [
     [
       {
-        "text": "FALMOUTH. When Mara Vale called the islands office on Friday, the clerk asked where her mother was born. Vale spelled the name twice. The clerk said it was the one island not covered by the return provision."
+        "text": "SERVICE UPDATE. Thank you for enquiring about access to the islands. Please choose the option that best describes your circumstances."
       }
     ],
     [
       {
-        "text": "Under the agreement signed on Thursday, Mauritius would transfer sovereignty over the Wren Islands, off the Cornish coast, to the United Kingdom. If the deal takes effect, Mauritius would retain its base on East Wren for 99 years. The UK could set up a resettlement programme on the outer islands."
-      }
-    ],
-    [
-      {
-        "text": "The two governments said the signing "
-      },
-      {
-        "text": "opened a new chapter in their relations",
+        "text": "Base access: initial term, 99 years. Family return: a programme may be set up for islands other than Diego Garcia.",
         "id": "benefit"
-      },
-      {
-        "text": ". The agreement provides for a trust fund for displaced islanders and their descendants. Neither government gave a date for a resettlement programme."
       }
     ],
     [
       {
-        "text": "Vale asked whether she could register her interest in any of the islands. The clerk said there was no form yet."
+        "text": "If your family home is on Diego Garcia, please do not select Outer Islands. If it is elsewhere, no date appears in this agreement for you to move back."
       }
     ]
   ],
-  "reveal": "The Wren Islands, Mara Vale and the events in Cornwall are fictional. The story reverses the roles in the historical UK–Mauritius announcement of May 2025 about the Chagos agreement. It is not a report on the treaty’s implementation or a claim that Cornwall and Chagos share the same history.",
+  "reveal": "This service notice is fictional. It is not a form anyone sent to a displaced Chagossian. The historical UK–Mauritius communiqué describes a new era in relations. The signed treaty sets out different kinds of commitments: a fixed initial term for the base, a trust fund, and discretion over resettlement elsewhere. The joke is about that difference, not about the families living with it.",
   "source": {
     "url": "https://www.gov.uk/government/news/joint-communique-uk-mauritius-strategic-partnership-framework",
     "title": "Joint Communique: UK-Mauritius Strategic Partnership Framework",
@@ -60,8 +52,8 @@
   "points": [
     {
       "id": "benefit",
-      "headline": "Both sides agreed. There were two chairs.",
-      "fictionQuote": "opened a new chapter in their relations",
+      "headline": "One form has a date. One has a permission.",
+      "fictionQuote": "Base access: initial term, 99 years. Family return: a programme may be set up for islands other than Diego Garcia.",
       "sourceUrl": "https://www.gov.uk/government/news/joint-communique-uk-mauritius-strategic-partnership-framework#:~:text=enter%20a%20new%20era",
       "sourceQuote": "enter a new era",
       "note": "The base gets a term in the signed text. The families get a possibility.",
