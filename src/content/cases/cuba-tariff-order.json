@@ -1,7 +1,7 @@
 {
-  "title": "Legal affairs desk confirms a treaty has been located",
-  "standfirst": "In a fictional newsroom, the citation is ready to go. The applicability check is still with legal.",
-  "summary": "Satire using legal-dispatch genre parody to examine the framing of the source below.",
+  "title": "Monday’s bus will run as far as the fuel lasts",
+  "standfirst": "A clinic clerk has to tell patients whether the bus will collect them, long before anyone can tell her when the next tank of diesel will arrive.",
+  "summary": "A clinic clerk in Havana makes Monday’s timetable while a fuel shipment remains uncertain.",
   "tags": [
     "Trade",
     "Fuel",
@@ -20,7 +20,7 @@
   },
   "headline": [
     {
-      "text": "Legal affairs desk confirms a treaty has been located"
+      "text": "Monday’s bus will run as far as the fuel lasts"
     }
   ],
   "editorial": {
@@ -32,37 +32,52 @@
   "paragraphs": [
     [
       {
-        "text": "CORRECTION DESK. A legal rule has been located in time for publication. The desk can confirm that the rule exists and that the accusation has been correctly attributed."
+        "text": "HAVANA. There were eighteen names on the Monday list. Mariela Cruz drew a dot beside each of the six who needed the clinic bus. One of them had already rung to ask if he should wait by the corner shop or by his front door. She told him she would call back before four."
       }
     ],
     [
       {
-        "text": "The citation is complete. Applicability remains to be established.",
+        "text": "The driver came in with his fuel book and a piece of paper that showed how much was left in the depot. He could do the full route once, he said. If he did, there would be nothing set aside for Tuesday. The supplier had not confirmed the next delivery."
+      }
+    ],
+    [
+      {
+        "text": "On her lunch break Mariela opened a report about US pressure on Cuba’s oil supplies. A Cuban official called it collective punishment. The next paragraph quoted the Geneva Convention. She copied the link to her brother, who had trained as a lawyer before he went to work in the hotel."
+      }
+    ],
+    [
+      {
+        "text": "Her brother called while the kettle was on. ‘Does the rule cover this?’ she asked. ‘The article tells you the rule and what the official says happened,’ he said. ‘It doesn’t tell you whether the rule applies here.’",
         "id": "citation"
       }
     ],
     [
       {
-        "text": "The copy is ready to move. The people being reported on are still waiting for fuel."
+        "text": "Mariela went back into the yard. The driver showed her where he could cut across town and make two stops instead of six. The first man on the list could get to one of them, but he would need somebody to walk with him. She phoned his daughter and asked what time her shift started."
+      }
+    ],
+    [
+      {
+        "text": "At four Mariela pinned the new route to the noticeboard. At the bottom, where she usually wrote the time of the return journey, she left enough space to write a second line in the morning."
       }
     ]
   ],
-  "reveal": "The correction desk and its statements are invented. In the real Al Jazeera report on Cuba’s fuel crisis, the accusation is attributed to a Cuban official. The article then quotes a real convention. The satire targets the leap from a genuine citation to an implied legal conclusion, not the reality of shortages or the official’s right to make the accusation.",
+  "reveal": "Mariela, her family, the clinic and its bus route are invented. The Al Jazeera report, the US executive order and the Geneva Convention are real.",
   "source": {
     "url": "https://www.aljazeera.com/news/2026/2/13/cuban-official-decries-massive-punishment-by-us-oil-blockade",
     "title": "Cuban official decries ‘massive punishment’ by US oil blockade",
     "credit": "Al Jazeera Staff · 13 February 2026",
     "publication": "Al Jazeera"
   },
-  "reflection": "What did the citation establish that the official’s statement did not?",
+  "reflection": "The shortage matters whether or not this particular treaty rule applies. The legal claim is a separate question.",
   "points": [
     {
       "id": "citation",
-      "headline": "A rule is not a ruling.",
-      "fictionQuote": "The citation is complete. Applicability remains to be established.",
+      "headline": "What did the citation settle?",
+      "fictionQuote": "Her brother called while the kettle was on. ‘Does the rule cover this?’ she asked. ‘The article tells you the rule and what the official says happened,’ he said. ‘It doesn’t tell you whether the rule applies here.’",
       "sourceQuote": "collective penalties and likewise all measures of intimidation or of terrorism are prohibited",
       "sourceUrl": "https://www.aljazeera.com/news/2026/2/13/cuban-official-decries-massive-punishment-by-us-oil-blockade#:~:text=collective%20penalties%20and%20likewise",
-      "note": "A real rule can give a claim an air of legal certainty before anyone shows that the rule fits.",
+      "note": "The rule is real. The article does not show that this is a case the rule covers.",
       "question": "Does the cited rule cover this case?",
       "context": "The report attributes the accusation to a Cuban official, then quotes the Convention in the reporter’s voice.",
       "assumption": "If the treaty prohibits a form of punishment, that settles whether the policy described violates the treaty.",

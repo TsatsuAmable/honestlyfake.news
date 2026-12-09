@@ -1,7 +1,7 @@
 {
-  "title": "The border statistic comes with a map of the wrong size",
-  "standfirst": "A fictional fact sheet puts one figure in large type. The answer to ‘where?’ is on the next page.",
-  "summary": "Satire using scale contrast to examine the framing of the source below.",
+  "title": "The price of opening on Friday",
+  "standfirst": "A restaurant outside Buffalo has two ovens on a truck and ten people booked for their first shift.",
+  "summary": "A restaurant opening runs into an import charge, and a statistic turns out to cover more ground than the truck.",
   "tags": [
     "Trade",
     "Borders",
@@ -19,43 +19,58 @@
   "aiDisclosure": "AI assisted with the satire and source analysis.",
   "headline": [
     {
-      "text": "The border statistic comes with a map of the wrong size"
+      "text": "The price of opening on Friday"
     }
   ],
   "paragraphs": [
     [
       {
-        "text": "FACT SHEET. Headline figure: more than 21,000 pounds of fentanyl seized across US borders in the fiscal year cited by the White House. Subject of this page: Canada. The heading and the number are both ready for publication."
+        "text": "BUFFALO. On Tuesday morning, Rosa Méndez put a screwdriver through the last stubborn hole in the menu board. Underneath, in a different pen, she wrote FRIDAY, 5 P.M. It was what she had put in the message to her sister, who had arranged to bring their father down for the opening."
       }
     ],
     [
       {
-        "text": "The national figure can be printed in full beside the northern border, provided the other borders are not printed beside it.",
+        "text": "The ovens were across the river in Ontario, strapped to a pallet. Her customs broker rang at eleven. He could get them through, but he needed approval for a revised estimate. The new line was labelled ‘border levy’. It came to more than the money Rosa had put aside for Friday’s wages."
+      }
+    ],
+    [
+      {
+        "text": "She asked the broker what the ovens had to do with fentanyl. ‘The charge is on the import,’ he said. ‘Not on what they find on the truck.’ He gave her the link to the government’s fact sheet. The number near the top was more than 21,000 pounds."
+      }
+    ],
+    [
+      {
+        "text": "She called the number at the bottom of the page. The person who answered explained that the seizure figure covered all US borders, but the charge on her ovens depended on where they were made. On a separate Canadian government page, she found a figure of 43 pounds for the northern border, attributed to US enforcement.",
         "id": "denominator"
       }
     ],
     [
       {
-        "text": "A smaller figure, 43 pounds, has been supplied for the northern border by Canada’s energy minister. It has been moved under the fold to avoid competing with the national total."
+        "text": "‘And if it’s not my truck?’ she asked. The woman repeated that it was a charge on the import. Rosa thanked her, because the woman had answered the question she was allowed to answer."
+      }
+    ],
+    [
+      {
+        "text": "The driver could hold the pallet until Thursday. Rosa texted the staff that training would go ahead without the ovens. Then she took the screwdriver back out of the drawer and turned the menu board round so it faced the wall."
       }
     ]
   ],
-  "reveal": "The fact sheet above is a parody, not a White House statement. The real White House fact sheet announces duties on Canada, Mexico and China. It gives a US-wide seizure figure alongside separate country-specific allegations. The parody tests how easily that figure can be read as evidence about the Canadian route, not whether trafficking there exists. The numbers in the parody come from public records; the fictional press-office decisions do not.",
+  "reveal": "Rosa, the restaurant and the calls are invented. The seizure figures and the February 2025 US tariff announcement are real; the figures describe recorded seizures, not total trafficking.",
   "source": {
     "url": "https://www.whitehouse.gov/fact-sheets/2025/02/fact-sheet-president-donald-j-trump-imposes-tariffs-on-imports-from-canada-mexico-and-china/",
     "title": "Fact Sheet: President Donald J. Trump Imposes Tariffs on Imports from Canada, Mexico and China",
     "credit": "The White House · 1 February 2025",
     "publication": "The White House"
   },
-  "reflection": "Read the source in its own words. Does the evidence support the impression the announcement leaves?",
+  "reflection": "The import bill names a country. The seizure figure names a much larger area.",
   "points": [
     {
       "id": "denominator",
-      "headline": "The number is national. The policy isn’t.",
-      "fictionQuote": "The national figure can be printed in full beside the northern border, provided the other borders are not printed beside it.",
+      "headline": "Which border did the number describe?",
+      "fictionQuote": "She called the number at the bottom of the page. The person who answered explained that the seizure figure covered all US borders, but the charge on her ovens depended on where they were made. On a separate Canadian government page, she found a figure of 43 pounds for the northern border, attributed to US enforcement.",
       "sourceUrl": "https://www.whitehouse.gov/fact-sheets/2025/02/fact-sheet-president-donald-j-trump-imposes-tariffs-on-imports-from-canada-mexico-and-china/#:~:text=more%20than%2021%2C000%20pounds%20of%20fentanyl%20at%20our%20borders",
       "sourceQuote": "more than 21,000 pounds of fentanyl at our borders",
-      "note": "Canada is in the headline. The number is for all the borders.",
+      "note": "The charge is local to the import. The number in the fact sheet is not.",
       "question": "How much of the cited total was seized at the Canadian border?",
       "context": "The White House made separate allegations about drug production and international distribution in Canada, and pointed to rising northern-border immigration encounters. Neither provides the missing geographic breakdown of the seizure total. The fact sheet separately refers to seizures as a fraction of smuggling across the southern border. It does not give the northern share.",
       "assumption": "A big national total tells you how much came through the border targeted by the tariff.",
