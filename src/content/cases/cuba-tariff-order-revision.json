@@ -1,0 +1,115 @@
+{
+  "title": "China threatens tariffs on countries that supply Britain with fuel",
+  "standfirst": "Bus operators in the South West are drawing up backup timetables as suppliers review deliveries.",
+  "summary": "In a fictional dispatch, Beijing threatens tariffs on countries supplying Britain with oil. A bus operator in Plymouth is waiting to hear whether its next fuel delivery will arrive.",
+  "tags": [
+    "Trade",
+    "Fuel",
+    "International law"
+  ],
+  "order": 2.1,
+  "illustration": {
+    "path": "illustrations/tern-harbour.jpg",
+    "width": 1400,
+    "height": 700,
+    "alt": "An island bus driver looks out towards a ship on the horizon as passengers wait at a harbour stop."
+  },
+  "headline": [
+    {
+      "text": "China threatens tariffs on countries that supply Britain with fuel"
+    }
+  ],
+  "editorial": {
+    "status": "draft"
+  },
+  "aiDisclosure": "AI assisted with the fictional brief, illustration and source analysis. This revision is pending editorial review.",
+  "paragraphs": [
+    [
+      {
+        "text": "PLYMOUTH. A bus operator in the South West began drawing up a reduced Monday timetable after its supplier said it could no longer confirm when the next diesel delivery would arrive. The company said it had enough fuel to run its weekend services as planned."
+      }
+    ],
+    [
+      {
+        "text": "The warning came after Beijing issued an order allowing additional tariffs on goods from countries that supply Britain with oil. Chinese officials cited national security and did not name a country that would face duties. The Foreign Office said the threat was punishing British households for a dispute they had no part in."
+      }
+    ],
+    [
+      {
+        "id": "citation",
+        "text": "The Fourth Geneva Convention prohibits collective penalties against protected persons."
+      }
+    ],
+    [
+      {
+        "text": "London asked suppliers to honour existing contracts and called for talks. The bus operator said it would decide on Monday’s timetable when its depot opened on Sunday morning."
+      }
+    ]
+  ],
+  "reveal": "The order against Britain, the official statements and the bus operator’s warning in our opening are fictional. In the real story, it was Washington that authorised possible tariffs on countries supplying Cuba with oil. Britain and China are not equivalents of Cuba and the US. The comparison is narrower: does a treaty citation tell you whether the rule applies, or just make an accusation sound more authoritative?",
+  "source": {
+    "url": "https://www.aljazeera.com/news/2026/2/13/cuban-official-decries-massive-punishment-by-us-oil-blockade",
+    "title": "Cuban official decries ‘massive punishment’ by US oil blockade",
+    "credit": "Al Jazeera Staff · 13 February 2026",
+    "publication": "Al Jazeera"
+  },
+  "reflection": "What did the citation establish that the official’s statement did not?",
+  "points": [
+    {
+      "id": "citation",
+      "headline": "The citation arrived. Jurisdiction is still in transit.",
+      "fictionQuote": "The Fourth Geneva Convention prohibits collective penalties against protected persons.",
+      "sourceQuote": "collective penalties and likewise all measures of intimidation or of terrorism are prohibited",
+      "sourceUrl": "https://www.aljazeera.com/news/2026/2/13/cuban-official-decries-massive-punishment-by-us-oil-blockade#:~:text=collective%20penalties%20and%20likewise",
+      "note": "A real rule can give a claim an air of legal certainty before anyone shows that the rule fits.",
+      "question": "Does the cited rule cover this case?",
+      "context": "The report attributes the accusation to a Cuban official, then quotes the Convention in the reporter’s voice.",
+      "assumption": "If the treaty prohibits a form of punishment, that settles whether the policy described violates the treaty.",
+      "take": "The report does not explicitly find a breach. But its citation does not establish the relevant conflict or occupation or show who qualifies as a protected person under that rule. That matters to the legal inference, not to whether shortages harm people.",
+      "evidence": [
+        {
+          "text": "The January 29 executive order",
+          "url": "https://www.whitehouse.gov/presidential-actions/2026/01/addressing-threats-to-the-united-states-by-the-government-of-cuba/"
+        },
+        {
+          "text": " allows additional duties on imports from countries that supply oil to Cuba, subject to determinations under the order. It does not itself establish that troops or ships prohibited every delivery. "
+        },
+        {
+          "text": "Article 2",
+          "url": "https://ihl-databases.icrc.org/en/ihl-treaties/gciv-1949/article-2"
+        },
+        {
+          "text": " describes when the Convention applies; "
+        },
+        {
+          "text": "Article 4",
+          "url": "https://ihl-databases.icrc.org/en/ihl-treaties/gciv-1949/article-4"
+        },
+        {
+          "text": " describes protected persons; "
+        },
+        {
+          "text": "Article 33",
+          "url": "https://ihl-databases.icrc.org/en/ihl-treaties/gciv-1949/article-33"
+        },
+        {
+          "text": " sets out the prohibition. This analysis does not decide whether other legal rules apply or whether the measures are lawful."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    "Who is making the accusation: a source, the reporter, or a court?",
+    "What conditions have to hold before the cited rule applies?"
+  ],
+  "interpretation": [
+    {
+      "label": "A fair reading",
+      "body": [
+        {
+          "text": "The treaty reference may have been intended as background. The accusation is clearly attributed, and its factual and moral substance is not answered by testing that citation alone."
+        }
+      ]
+    }
+  ]
+}
