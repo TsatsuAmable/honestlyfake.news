@@ -33,7 +33,7 @@
     const url = new URL(location.href); url.search=""; url.hash=tools.dataset.share;
     const point=tools.dataset.share;
     const title = point ? tools.dataset.title+" | HonestlyFake.news" : document.title;
-    const context=tools.dataset.kind==="analysis" ? "Source notes and analysis for an HonestlyFake.news fictional role reversal." : "A fictional role reversal with real sources, by HonestlyFake.news.";
+    const context=tools.dataset.kind==="analysis" ? "Source notes and analysis for an Honestly Fake News fictional role reversal." : "A fictional role reversal with real sources, by Honestly Fake News.";
     const description=point ? tools.dataset.title+" · "+context : context;
     const data={title, text:description, url:url.href};
     const destinations={

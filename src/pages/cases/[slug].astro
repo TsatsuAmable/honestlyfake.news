@@ -12,7 +12,7 @@ const { entry } = Astro.props as { entry: CollectionEntry<'cases'> };
 const c = entry.data;
 const meta = 'Fictional role reversal. ' + c.summary;
 ---
-<Site title={`HonestlyFake.news | Fiction: ${c.title}`} description={meta} type="article" aiDisclosure={c.aiDisclosure}>
+<Site title={`HonestlyFake.news | Fiction: ${c.title}`} description={meta} type="article" aiDisclosure={c.aiDisclosure} shareImage={c.shareImage}>
 <main><section class="opening" aria-labelledby="headline"><article>
 <p class="label">Fiction</p>
 <h1 id="headline"><Inline parts={c.headline} /></h1>

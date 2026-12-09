@@ -34,3 +34,18 @@ test('each visible story preserves disclosure, anchors and sharing', () => {
     }
   }
 });
+
+test('stories with teaser art expose a large card and a real JPEG', () => {
+  for (const { slug, data } of cases.filter(({ data }) => visible(data) && data.shareImage)) {
+    const story = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
+    const url = story.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+    assert.ok(url, 'Missing og:image');
+    assert.ok(new URL(url).pathname.endsWith('/' + data.shareImage.path));
+    assert.match(story, /name="twitter:card" content="summary_large_image"/);
+    assert.match(story, /property="og:image:alt"/);
+    assert.match(story, /property="og:image:width" content="1200"/);
+    assert.match(story, /property="og:image:height" content="630"/);
+    const bytes = readFileSync(`dist/${data.shareImage.path}`);
+    assert.deepEqual([...bytes.subarray(0,3)], [255,216,255]);
+  }
+});
