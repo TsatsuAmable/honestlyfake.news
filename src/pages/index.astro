@@ -1,26 +1,127 @@
 ---
 import { getCollection } from 'astro:content';
 import Site from '../layouts/Site.astro';
-const cases=(await getCollection('cases', ({ data }) => process.env.HFN_PREVIEW === '1' || data.editorial.status === 'approved')).sort((a,b)=>a.data.order-b.data.order||a.id.localeCompare(b.id));
-const base=import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const preview = process.env.HFN_PREVIEW === '1';
+const publishedAt = (data: any) => data.editorial.status === 'approved' ? data.editorial.approvedAt : '';
+const stories = (await getCollection('cases', ({ data }) => preview || data.editorial.status === 'approved'))
+  .sort((a, b) => Date.parse(publishedAt(b.data) || '1970-01-01') - Date.parse(publishedAt(a.data) || '1970-01-01') || a.id.localeCompare(b.id));
+const options = (items: string[]) => [...new Set(items)].sort((a, b) => a.localeCompare(b));
+const regions = options(stories.flatMap(({ data }) => data.regions ?? []));
+const themes = options(stories.flatMap(({ data }) => data.tags));
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
 ---
-<Site title="HonestlyFake.news" description="Fictional news briefs from HonestlyFake.news.">
-<main class="home">
-<section class="hero"><h1 id="case-heading">News from a parallel universe near you</h1></section>
-<section class="catalog" id="browse" aria-labelledby="case-heading">
-<div class="catalog-head"><div id="case-filter" hidden><label for="case-query">Find a story</label><input id="case-query" type="search" placeholder="Search titles or topics" aria-controls="case-list"/><p id="case-status" role="status"></p></div></div>
-{cases.length === 0 && <p>No stories published yet.</p>}
-<ul class="case-grid" id="case-list">{cases.map(({id,data}, i)=><li class:list={['case-card',{featured:i===0}]} data-case><p class="label">{i===0?'Featured · ':''}Fictional brief</p><h3><a href={base+'cases/'+encodeURIComponent(id)+'/'}>{data.title}</a></h3><p>{data.standfirst}</p><ul class="topics" aria-label="Topics">{data.tags.map(tag=><li>{tag}</li>)}</ul></li>)}</ul>
-</section>
-</main></Site>
+<Site title="HonestlyFake.news" description="Fictional news briefs from HonestlyFake.news." hideMasthead>
+<div class="home" id="top">
+  <aside class="home-menu">
+    <a class="logo logo-link" href={base}>honestlyfake<b>.news</b></a>
+    <nav aria-label="Browse stories">
+      <div class="views" hidden id="home-views">
+        <a href={base} data-view="latest">Latest</a>
+        <a href={base + '?view=all'} data-view="all">All stories</a>
+      </div>
+      <div id="home-filters" class="facets" hidden>
+        <label for="story-region">Regions</label>
+        <select id="story-region"><option value="">All regions</option>{regions.map(region => <option>{region}</option>)}</select>
+        <label for="story-theme">Themes</label>
+        <select id="story-theme"><option value="">All themes</option>{themes.map(theme => <option>{theme}</option>)}</select>
+      </div>
+      <a href={base + 'methods/'}>How we choose stories</a>
+    </nav>
+  </aside>
+  <main class="story-list" id="browse" aria-labelledby="case-heading">
+    <div class="listing-bar">
+      <h1 id="case-heading">News from a parallel universe near you</h1>
+      <div id="case-filter" hidden><label class="visually-hidden" for="case-query">Find a story</label><input id="case-query" type="search" placeholder="Search stories" aria-controls="case-list" /></div>
+    </div>
+    <p id="case-status" role="status"></p>
+    {stories.length === 0 && <p>No stories published yet.</p>}
+    <ul class="case-grid" id="case-list">
+      {stories.map(({ id, data }) => {
+        const date = publishedAt(data);
+        return <li class="case-card" data-case data-regions={JSON.stringify(data.regions ?? [])} data-themes={JSON.stringify(data.tags)}>
+          {date && <p class="label"><time datetime={date}>{formatDate.format(new Date(date))}</time></p>}
+          <h2><a href={base + 'cases/' + encodeURIComponent(id) + '/'}>{data.title}</a></h2>
+          <p>{data.standfirst}</p>
+          <ul class="topics" aria-label="Topics">{data.tags.map(tag => <li>{tag}</li>)}</ul>
+        </li>;
+      })}
+    </ul>
+    {stories.length > 6 && <a id="home-archive" href={base + '?view=all'}>Browse all stories →</a>}
+  </main>
+</div>
+</Site>
 <script is:inline>
 (() => {
-const filter=document.querySelector('#case-filter'), field=document.querySelector('#case-query'), status=document.querySelector('#case-status'), cards=[...document.querySelectorAll('[data-case]')];
-if(!filter||!field||!status||!cards.length)return;
-const update=()=>{const words=field.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let count=0;for(const card of cards){card.hidden=!words.every(w=>card.textContent.toLowerCase().includes(w));if(!card.hidden)count++;}status.textContent=words.length?(count?count+' '+(count===1?'story':'stories')+' found.':'No stories match that search.') : '';};
-field.addEventListener('input',update);update();filter.hidden=false;
+  const byId = id => document.getElementById(id);
+  const search = byId('case-query'), region = byId('story-region'), theme = byId('story-theme');
+  const cards = [...document.querySelectorAll('[data-case]')].map(el => ({
+    el, regions: JSON.parse(el.dataset.regions), themes: JSON.parse(el.dataset.themes),
+    text: (el.textContent + ' ' + JSON.parse(el.dataset.regions).join(' ')).toLowerCase()
+  }));
+  const views = [...document.querySelectorAll('[data-view]')];
+  const archive = byId('home-archive'), status = byId('case-status');
+  const params = new URL(location.href).searchParams;
+  const all = params.get('view') === 'all';
+  const pick = (field, key) => { const saved = params.get(key); if ([...field.options].some(o => o.value === saved)) field.value = saved; };
+  pick(region, 'region'); pick(theme, 'theme');
+  search.value = params.get('q') || '';
+  let isInitial = true;
+  function render() {
+    const tokens = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const filtering = !!(tokens.length || region.value || theme.value);
+    let count = 0;
+    for (const card of cards) {
+      const matched = (!region.value || card.regions.includes(region.value))
+        && (!theme.value || card.themes.includes(theme.value)) && tokens.every(word => card.text.includes(word));
+      card.el.hidden = !matched || (!all && !filtering && count >= 6);
+      if (matched) count++;
+    }
+    status.textContent = filtering ? (count ? count + (count === 1 ? ' story found.' : ' stories found.') : 'No matching stories.') : '';
+    if (archive) archive.hidden = all || filtering;
+    if (!isInitial) {
+      for (const [key, value] of [['q', search.value.trim()], ['region', region.value], ['theme', theme.value]]) {
+        if (value) params.set(key, value); else params.delete(key);
+      }
+      const url = new URL(location.href); url.search = params.toString(); history.replaceState(null, '', url);
+    }
+  }
+  views.forEach(link => { if ((link.dataset.view === 'all') === all) link.setAttribute('aria-current', 'page'); });
+  search.addEventListener('input', render);
+  for (const field of [region, theme]) field.addEventListener('change', render);
+  render(); isInitial = false;
+  for (const id of ['home-views', 'home-filters', 'case-filter']) byId(id).hidden = false;
 })();
 </script>
 <style>
-.home{width:min(70rem,100% - 2rem);margin:auto}.hero{padding:.8rem 0 .7rem}.hero p{max-width:57ch}.hero h1{font:600 clamp(1.125rem,2.1vw,1.5rem)/1.25 var(--serif);letter-spacing:-.015em;margin:0}.hero mark{background:var(--yellow);box-decoration-break:clone;-webkit-box-decoration-break:clone;color:inherit}.hero a,.case-card a{font-weight:750}.catalog{border-top:3px solid var(--ink);padding-top:1.2rem;scroll-margin-top:1rem}.catalog-head{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:.75rem 1.5rem;margin-bottom:1.2rem}.catalog h2{font:700 clamp(1.8rem,5vw,2.75rem)/1.1 var(--serif);margin:0}label{display:block;font-size:.8rem;font-weight:750}input{font:inherit;min-height:44px;padding:.4rem .6rem;border:1px solid var(--ink);background:var(--paper);color:var(--ink);max-width:100%}#case-status:empty{display:none}.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:1rem;margin:0;padding:0;list-style:none}.case-card{padding:clamp(.8rem,3vw,1.5rem);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);overflow-wrap:anywhere}.featured{background:var(--blue)}.case-card h3{font:700 clamp(1.4rem,4vw,2.1rem)/1.08 var(--serif);margin:.4rem 0}.case-card a{color:var(--ink)}.topics{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;list-style:none}.topics li{padding:.15rem .55rem;border:1px solid var(--ink);border-radius:99px;background:var(--paper);font-size:.8rem}[hidden]{display:none!important}
+.home{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;width:min(100% - 2rem,78rem);margin:0 auto;border-top:5px solid var(--red);padding-top:.9rem}
+.home-menu,.story-list{min-width:0}
+.home-menu .logo{display:inline-block;margin-bottom:.65rem;font-size:1.7rem}
+.home-menu nav,.views,.facets{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .8rem}
+.home-menu nav{font-size:.85rem}
+.home-menu nav a{display:block;padding:.35rem 0}
+.home-menu nav [aria-current]{color:var(--ink);font-weight:750;text-decoration-thickness:2px}
+.facets label{font-size:.75rem;font-weight:700}
+.facets select,#case-query{max-width:100%;min-height:44px;padding:.35rem .55rem;border:1px solid var(--border);background:var(--cream);color:var(--ink);font:inherit}
+.listing-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;border-bottom:2px solid var(--ink);padding-bottom:.65rem;margin-bottom:1rem}
+.listing-bar h1{margin:0;font:600 clamp(1.1rem,2.1vw,1.5rem)/1.25 var(--serif);letter-spacing:-.015em}
+.story-list{width:100%;margin:0}
+#case-status:empty{display:none}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(16rem,100%),1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.case-card{padding:clamp(.8rem,2.5vw,1.35rem);border:1px solid var(--border);background:var(--cream);overflow-wrap:anywhere}
+.case-card h2{font:700 clamp(1.3rem,2.5vw,1.7rem)/1.1 var(--serif);letter-spacing:-.02em;margin:.4rem 0}
+.case-card a{color:var(--ink)}
+.topics{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:.7rem 0 0;list-style:none}
+.topics li{padding:.12rem .5rem;border:1px solid var(--border);border-radius:99px;font-size:.75rem}
+#home-archive{display:inline-block;margin-top:1rem}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}
+@media(min-width:52rem){
+  .listing-bar{align-items:flex-end}
+  #case-query{display:block}
+  .home{grid-template-columns:12rem minmax(0,1fr);gap:1.6rem}
+  .home-menu{padding-right:1rem;border-right:1px solid var(--border)}
+  .home-menu nav,.views,.facets{display:grid;align-items:start;gap:.15rem}
+  .facets{margin:.75rem 0}.facets label:not(:first-child){margin-top:.45rem}
+}
 </style>
