@@ -31,9 +31,9 @@ const meta = 'Fictional role reversal. ' + c.summary;
 {c.points.map((p,i) => <article id={`share-${p.id}`} class="pair comparison-row">
 <div class="pair-top comparison-heading"><h3><span>{i+1}.</span> {p.headline}</h3><Share target={`share-${p.id}`} title={p.headline}/></div>
 <div class="comic-duo comparison-grid">
-<div class="panel fictional"><p class="label">Honestly fake</p><p><span class="marker" aria-hidden="true">{i+1}</span><a class="quote-link" href={`#the-${p.id}`} aria-label={p.fictionQuote + ' — highlight this in our story'}><mark class="match">{p.fictionQuote}</mark></a></p></div>
-<div class="panel original-panel"><p class="label">Technically true</p><p><span class="marker" aria-hidden="true">{i+1}</span><q><a class="quote-link" href={p.sourceUrl} target="_blank" rel="noopener noreferrer"><mark class="match">{p.sourceQuote}</mark></a></q></p></div>
-<aside class="bubble comparison-note"><p><strong>Margin note {i+1}</strong> {p.note}</p><p class="card-jump"><a href={`#evidence-${p.id}`}>Go to our analysis <span aria-hidden="true">↗</span></a></p></aside>
+<div class="panel fictional"><p class="label">Honestly fake</p><p><a class="quote-link" href={`#the-${p.id}`} aria-label={p.fictionQuote + ' — highlight this in our story'}><mark class="match">{p.fictionQuote}</mark></a></p></div>
+<div class="panel original-panel"><p class="label">Technically true</p><p><q><a class="quote-link" href={p.sourceUrl} target="_blank" rel="noopener noreferrer"><mark class="match">{p.sourceQuote}</mark></a></q></p></div>
+<aside class="bubble comparison-note"><p><strong>Margin note</strong> {p.note}</p><p class="card-jump"><a href={`#evidence-${p.id}`}>Go to our analysis <span aria-hidden="true">↗</span></a></p></aside>
 <section class="panel analysis-panel" id={`evidence-${p.id}`} aria-labelledby={`analysis-question-${p.id}`}>
 <p class="label">Our analysis</p>
 <div class="pair-top"><h4 id={`analysis-question-${p.id}`}>{p.question}</h4><Share target={`evidence-${p.id}`} kind="analysis" title={p.question} /></div>

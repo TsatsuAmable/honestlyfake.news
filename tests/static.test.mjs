@@ -115,6 +115,8 @@ test('comparison rows keep matched quotes and related evidence together', () => 
       assert.ok(start >= 0);
       const row = html.slice(start, html.indexOf('</article>', start));
       for (const label of ['Honestly fake','Technically true','Our analysis']) assert.ok(row.includes(label), label);
+      assert.doesNotMatch(row, /class="marker"|Margin note\s+\d/);
+      assert.match(row, /<h3><span>\d+\.<\/span>/);
       assert.match(row, new RegExp('id="evidence-' + id + '"'));
       assert.ok(row.includes(`href="#the-${id}"`));
       assert.ok(row.includes(`data-share="evidence-${id}"`));
