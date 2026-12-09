@@ -1,0 +1,40 @@
+<script is:inline>
+(() => {
+
+  function revealPoint() {
+    const id = location.hash.slice(1);
+    const target = document.getElementById(id);
+    if (!target || !([...document.querySelectorAll("[data-share]")].some(el=>el.dataset.share===id))) return;
+    for(let el=target;el;el=el.parentElement) if(el.tagName==="DETAILS") el.open=true;
+    requestAnimationFrame(() => target.scrollIntoView({block:"start"}));
+  }
+  revealPoint();
+  addEventListener("hashchange", revealPoint);
+  if (!["http:","https:"].includes(location.protocol) || /^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
+  for (const tools of document.querySelectorAll("[data-share]")) {
+    const actions=tools.querySelector(".share-actions"), status=tools.querySelector(".share-status");
+    const manual=tools.querySelector(".share-manual"), native=tools.querySelector("[data-native]");
+    const url = new URL(location.href); url.search=""; url.hash=tools.dataset.share;
+    const point=tools.dataset.share;
+    const title = point ? tools.dataset.title+" | HonestlyFake.news" : document.title;
+    const context=tools.dataset.kind==="analysis" ? "Source notes and analysis for an HonestlyFake.news fictional role reversal." : "A fictional role reversal with real sources, by HonestlyFake.news.";
+    const description=point ? tools.dataset.title+" · "+context : context;
+    const data={title, text:description, url:url.href};
+    const destinations={
+      x:"https://twitter.com/intent/tweet?"+new URLSearchParams({text:description,url:url.href}),
+      bluesky:"https://bsky.app/intent/compose?"+new URLSearchParams({text:description+" "+url.href}),
+      whatsapp:"https://wa.me/?"+new URLSearchParams({text:description+" "+url.href})
+    };
+    for(const a of tools.querySelectorAll("[data-platform]")) a.href=destinations[a.dataset.platform];
+    actions.hidden=false; status.textContent="";
+    if (navigator.share) {
+      native.hidden=false;
+      native.addEventListener("click",async()=>{try{await navigator.share(data)}catch(e){if(e.name!=="AbortError")status.textContent="Use a platform link or copy the link instead."}});
+    }
+    tools.querySelector("[data-copy]").addEventListener("click",async()=>{
+      try{await navigator.clipboard.writeText(url.href);status.textContent="Link copied."}
+      catch{manual.hidden=false;manual.value=url.href;manual.focus();manual.select();status.textContent="Select and copy this link."}
+    });
+  }
+})();
+</script>

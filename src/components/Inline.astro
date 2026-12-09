@@ -1,0 +1,6 @@
+---
+const { parts } = Astro.props;
+---
+{parts.map((part: {text:string; id?:string; url?:string}) => part.id
+  ? <span class="article-reference" id={`the-${part.id}`} tabindex="-1">{part.text}</span>
+  : part.url ? <a href={part.url}>{part.text}</a> : part.text)}

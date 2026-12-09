@@ -1,0 +1,228 @@
+{
+  "title": "US crude shipments resume under Chinese licensing plan",
+  "standfirst": "Washington’s interim administration says the first authorised shipment marks a step towards restoring trade.",
+  "summary": "In this fictional report, Washington welcomes a resumption of oil shipments under a licensing plan administered by Beijing.",
+  "tags": [
+    "Polling",
+    "Foreign policy",
+    "Oil"
+  ],
+  "order": 1,
+  "headline": [
+    {
+      "text": "US crude shipments resume under Chinese licensing plan"
+    }
+  ],
+  "paragraphs": [
+    [
+      {
+        "text": "HOUSTON. A tanker carrying American crude left the Gulf Coast after Beijing "
+      },
+      {
+        "id": "rescue",
+        "text": "authorised sales to a limited group of overseas buyers"
+      },
+      {
+        "text": ". Officials in Washington said more cargoes could follow once the first payments cleared."
+      }
+    ],
+    [
+      {
+        "text": "Under the arrangement, some proceeds will be deposited in accounts held by Beijing. The money remains American property. Chinese officials will determine when it can be released and what it can be used for."
+      }
+    ],
+    [
+      {
+        "text": "The licences relax part of the restrictions Beijing had imposed on American oil. The United States has been governed by an interim administration led by the former president’s deputy since China took the president into custody."
+      }
+    ],
+    [
+      {
+        "text": "A new survey reported that "
+      },
+      {
+        "id": "mandate",
+        "text": "even supporters of the former president expected conditions to improve"
+      },
+      {
+        "text": ". Beijing cited the result as "
+      },
+      {
+        "id": "halo",
+        "text": "an indication of public support for its stabilisation policy"
+      },
+      {
+        "text": "."
+      }
+    ]
+  ],
+  "reveal": "The report, tanker and US survey are fictional. China occupies the role the United States held in the original account; the US occupies Venezuela’s. This version uses a new scene and order. The oil-payment paragraph adds separately sourced policy context that is not in the Semafor brief; it is not a detail we are attributing to the reporter.",
+  "source": {
+    "url": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows",
+    "title": "Venezuelans optimistic about future, poll shows",
+    "credit": "Jeronimo Gonzalez · Semafor · 13 February 2026",
+    "publication": "Semafor"
+  },
+  "reflection": "Did your judgment change when the names changed? What difference between the cases would make that change fair?",
+  "aiDisclosure": "AI helped draft the counterfactual, develop the analysis and build this page.",
+  "points": [
+    {
+      "id": "rescue",
+      "headline": "US cleared to sell US oil, subject to foreign approval.",
+      "fictionQuote": "authorised sales to a limited group of overseas buyers",
+      "sourceUrl": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows#:~:text=liberalized%20key%20economic%20sectors",
+      "sourceQuote": "liberalized key economic sectors",
+      "note": "The gatekeeper would like a word about its contribution to opening the gate.",
+      "question": "Who gets credit for lifting a restriction they imposed?",
+      "context": "Semafor’s report on Venezuela describes changes after the US took Maduro into custody.",
+      "assumption": "If Washington eases a restriction, the relief counts in its favour without asking who imposed it.",
+      "take": "Easing restrictions can help. Calling it an opening without saying who closed it leaves out half the story. And letting oil be sold is not the same as letting the seller decide what to do with the proceeds.",
+      "evidence": [
+        {
+          "text": "The US Government Accountability Office",
+          "url": "https://www.gao.gov/products/gao-21-239"
+        },
+        {
+          "text": " found that US sanctions likely contributed to Venezuela’s steeper economic decline. "
+        },
+        {
+          "text": "A January 2026 US Treasury licence",
+          "url": "https://ofac.treasury.gov/recent-actions/20260129"
+        },
+        {
+          "text": " allowed certain oil transactions previously barred. Neither source says sanctions caused the whole crisis."
+        },
+        {
+          "text": " Under "
+        },
+        {
+          "text": "Executive Order 14373, sections 4–5",
+          "url": "https://www.whitehouse.gov/presidential-actions/2026/01/safeguarding-venezuelan-oil-revenue-for-the-good-of-the-american-and-venezuelan-people/"
+        },
+        {
+          "text": ", the specified funds remained Venezuelan property, but the US Secretary of State directed how they could be disbursed. That applies to those funds, not to all Venezuelan oil income."
+        },
+        {
+          "text": " In the "
+        },
+        {
+          "text": "IEA’s February report",
+          "url": "https://www.iea.org/files/ad66d805-c797-42cc-803d-f90b58eac472/-12FEB2026_OilMarketReport.pdf#page=20"
+        },
+        {
+          "text": ", January crude output fell to 780,000 barrels a day from 990,000 in December, while exports accelerated in the last week of January. Those are different measures, and a partial rebound is possible. The report also notes Venezuela’s own legislature opened parts of the oil sector to private operators; Washington was not the only actor."
+        }
+      ]
+    },
+    {
+      "id": "mandate",
+      "headline": "Hope reclassified as a standing ovation.",
+      "fictionQuote": "even supporters of the former president expected conditions to improve",
+      "sourceUrl": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows#:~:text=overwhelmingly%20approved%20of%20recent%20changes",
+      "sourceQuote": "overwhelmingly approved of recent changes",
+      "note": "You answered a question about tomorrow. Thank you for voting on yesterday.",
+      "question": "When did hope become a vote of approval?",
+      "context": "Semafor uses this wording to summarise a Venezuelan public-opinion survey.",
+      "assumption": "A better outlook for Venezuela amounts to approval of what the US did.",
+      "take": "The poll found hope. The story makes it sound like applause. The subgroup results show why you can’t treat those two questions as interchangeable.",
+      "evidence": [
+        {
+          "text": "Among Chavista respondents, 64% rated the country’s direction positively ("
+        },
+        {
+          "text": "figure 7",
+          "url": "https://www.atlanticcouncil.org/wp-content/uploads/2026/02/02.06.2026-ENG-VZLA-Gold-Glove-PPTX.v3.nd-1-public-2-18-AC-1.pdf#page=7"
+        },
+        {
+          "text": "), and 91% disapproved of what happened to Maduro ("
+        },
+        {
+          "text": "figure 5",
+          "url": "https://www.atlanticcouncil.org/wp-content/uploads/2026/02/02.06.2026-ENG-VZLA-Gold-Glove-PPTX.v3.nd-1-public-2-18-AC-1.pdf#page=5"
+        },
+        {
+          "text": "). Across all respondents, 55% approved of what happened to him. The subgroup figures answer different questions; the report does not show how each person answered both."
+        },
+        {
+          "text": " The survey also found "
+        },
+        {
+          "text": "62% support for US oversight of oil sales and revenues",
+          "url": "https://www.atlanticcouncil.org/wp-content/uploads/2026/02/02.06.2026-ENG-VZLA-Gold-Glove-PPTX.v3.nd-1-public-2-18-AC-1.pdf#page=27"
+        },
+        {
+          "text": ". That is evidence of support for a specific policy, not blanket approval of the intervention."
+        }
+      ]
+    },
+    {
+      "id": "halo",
+      "headline": "Credit assigned before the cause was checked.",
+      "fictionQuote": "an indication of public support for its stabilisation policy",
+      "sourceUrl": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows#:~:text=Optimism%20is%20surging%20in%20Venezuela%20a%20month%20after%20Washington%20captured%20the%20country%E2%80%99s%20leader",
+      "sourceQuote": "Optimism is surging in Venezuela a month after Washington captured the country’s leader",
+      "note": "A convenient feature of good news: somebody else can put their name on it.",
+      "question": "What proves the US intervention caused the optimism?",
+      "context": "Semafor’s opening ties Venezuelan optimism to the period after Washington’s action.",
+      "assumption": "If good news follows US intervention, Washington gets the credit.",
+      "take": "Both events can be real without one explaining the other. The survey didn’t establish whether respondents were reacting to Maduro’s removal, expected sanctions relief or something else.",
+      "evidence": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "survey’s optimism question",
+          "url": "https://www.atlanticcouncil.org/wp-content/uploads/2026/02/02.06.2026-ENG-VZLA-Gold-Glove-PPTX.v3.nd-1-public-2-18-AC-1.pdf#page=8"
+        },
+        {
+          "text": " asked about Venezuela’s future. It does not establish why people felt hopeful. The sequence alone cannot separate reactions to leadership change, sanctions relief or other expectations."
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Interviews ran 24–30 January",
+          "url": "https://www.atlanticcouncil.org/wp-content/uploads/2026/02/02.06.2026-ENG-VZLA-Gold-Glove-PPTX.v3.nd-1-public-2-18-AC-1.pdf#page=2"
+        },
+        {
+          "text": "; the oil licence was issued on 29 January, during fieldwork. This survey cannot show how much the licence or expectations about it affected answers. Its comparison for country direction uses June 2024 as the earlier baseline, not an immediate pre-intervention reading."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    "Who put the restriction there in the first place?",
+    "Did they approve of what happened, or did they think things would get better?",
+    "What shows that the intervention caused the optimism?"
+  ],
+  "interpretation": [
+    {
+      "label": "Interpretation, not a finding:",
+      "body": [
+        {
+          "text": "Our aim is to test how reporting can invite a judgment it never states. We read this briefing as inviting a favourable view of US intervention. A fair alternative is that it’s a short report on polling and near-term developments, not an argument that the intervention was justified. The survey does record real optimism and support for some US actions."
+        }
+      ]
+    },
+    {
+      "label": "Our standard:",
+      "body": [
+        {
+          "text": "We would apply the same test to any outside power. Public approval doesn’t settle legal authority; that is a separate question under principles such as those in the "
+        },
+        {
+          "text": "UN Charter",
+          "url": "https://www.un.org/en/about-us/un-charter/full-text"
+        },
+        {
+          "text": ". We don’t claim to know the reporter’s intent or how any particular reader understood the briefing."
+        }
+      ]
+    }
+  ],
+  "editorial": {
+    "status": "approved",
+    "approvedBy": "Tsatsu Amable",
+    "approvedAt": "2026-12-09T13:28:27.743Z"
+  }
+}

@@ -1,0 +1,18 @@
+# Venezuela pilot review
+
+**Status:** draft, independently checked for evidence and limitations; owner/editor sign-off pending. Purposeful selection to test the format, not evidence of a pattern across an outlet.
+
+## What was checked
+
+- [Semafor’s February 13 brief](https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows) by Jeronimo Gonzalez: the story reports optimism and improvement, and explicitly credits Washington with a crude-output surge. A claim that the whole operation was supported or justified is our reading of the framing, not a claim Semafor states.
+- [Gold Glove survey](https://www.atlanticcouncil.org/wp-content/uploads/2026/02/02.06.2026-ENG-VZLA-Gold-Glove-PPTX.v3.nd-1-public-2-18-AC-1.pdf): figures 5, 7, 8 and 27 answer distinct questions. The case retains 55% approval of what happened to Maduro across all respondents and 62% approval of oversight of oil sales and revenues. The Chavista 64% and 91% figures are separate margins; no respondent-level table is shown. Fieldwork was 24–30 January, 1,000 face-to-face interviews; Gold Glove designed and analysed the survey, a Venezuelan firm interviewed respondents, and Zampa Foundation and Pragmatic Panic sponsored it. The published 3.1-point margin assumes a simple random sample and is not a subgroup margin. Affiliation and funding are context, not proof of bias.
+- [GAO](https://www.gao.gov/products/gao-21-239): sanctions likely deepened an existing decline; not the sole cause. [Treasury’s original licence](https://ofac.treasury.gov/media/934886/download?inline=) authorised specified oil transactions and was issued late in fieldwork. Neither proves what made respondents optimistic.
+- [Executive Order 14373, §§2–5](https://www.whitehouse.gov/presidential-actions/2026/01/safeguarding-venezuelan-oil-revenue-for-the-good-of-the-american-and-venezuelan-people/): Venezuelan ownership, US custody and State Department instructions on release for specified funds. Not all oil revenues; the stated protective purpose is real. This is separately sourced added context, not part of Semafor’s text.
+- [IEA’s February report, p.20](https://www.iea.org/files/ad66d805-c797-42cc-803d-f90b58eac472/-12FEB2026_OilMarketReport.pdf#page=20): Jan monthly crude output fell relative to Dec while exports accelerated late in Jan; the report describes domestic hydrocarbons reform as well. January averages cannot exclude a short recovery from an early low. Exports and output are not interchangeable.
+
+## Checks against our own framing
+
+1. The strongest benign reading of “recent changes” is broad sentiment about national direction, not explicit approval of Maduro’s removal. Likewise, reported near-term export recovery could coexist with a lower monthly output average.
+2. The fictional article changes scene, structure and wording; the vessel, US interviews and statements of fictional officials are invented. The resource-control paragraph is an augmented element, not a controlled substitution of a passage Semafor printed. The US and Venezuelan oil-market positions are not materially identical, so this is a narrative consistency prompt, not an economic prediction or experimental proof.
+3. The publisher’s article stays linked. No imagery, whole article, or full graphic is copied. The comparison uses only short attributed text needed for critique; editorial review of rights remains pending.
+4. Review the precise publication version and approve it only after checking the source lines, mobile preview, fiction label, correction route, and share previews on the chosen host. Keep chronology and legality separate from approval and sentiment.
