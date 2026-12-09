@@ -1,0 +1,109 @@
+{
+  "title": "Fuel tariff order draws protest from island government",
+  "standfirst": "Officials say the measure has hindered fuel imports and put pressure on public services.",
+  "summary": "A fictional dispute over fuel imports and an international legal citation.",
+  "tags": [
+    "Trade",
+    "Fuel",
+    "International law"
+  ],
+  "order": 2,
+  "headline": [
+    {
+      "text": "Fuel tariff order draws protest from island government"
+    }
+  ],
+  "editorial": {
+    "status": "draft"
+  },
+  "aiDisclosure": "AI assisted with the fictional brief and the source analysis. This draft is pending editorial review.",
+  "paragraphs": [
+    [
+      {
+        "text": "PORT VENN. The government of Tern said on Friday that restrictions on its access to imported fuel were endangering bus and hospital services. The restrictions follow an order allowing the state of Norhaven to levy tariffs on goods from countries supplying oil to the island."
+      }
+    ],
+    [
+      {
+        "text": "Tern’s deputy foreign minister described the measure as punishment of the population. Norhaven said it had acted in response to national security concerns."
+      }
+    ],
+    [
+      {
+        "id": "citation",
+        "text": "The Fourth Geneva Convention prohibits collective penalties against protected persons."
+      }
+    ],
+    [
+      {
+        "text": "Tern has called for talks and asked oil suppliers to maintain deliveries. Norhaven has not announced which countries, if any, would face duties under the order."
+      }
+    ]
+  ],
+  "reveal": "Tern and Norhaven are fictional stand-ins for Cuba and the United States. We use fictional countries rather than pretend two actual countries are interchangeable. The tariff mechanism and placement of the treaty citation are the comparison; the fictional brief does not assert that the Convention applies.",
+  "source": {
+    "url": "https://www.aljazeera.com/news/2026/2/13/cuban-official-decries-massive-punishment-by-us-oil-blockade",
+    "title": "Cuban official decries ‘massive punishment’ by US oil blockade",
+    "credit": "Al Jazeera Staff · 13 February 2026",
+    "publication": "Al Jazeera"
+  },
+  "reflection": "What did the citation establish that the official’s statement did not?",
+  "points": [
+    {
+      "id": "citation",
+      "headline": "The citation arrived. Jurisdiction is still in transit.",
+      "fictionQuote": "The Fourth Geneva Convention prohibits collective penalties against protected persons.",
+      "sourceQuote": "collective penalties and likewise all measures of intimidation or of terrorism are prohibited",
+      "sourceUrl": "https://www.aljazeera.com/news/2026/2/13/cuban-official-decries-massive-punishment-by-us-oil-blockade#:~:text=collective%20penalties%20and%20likewise",
+      "note": "A real rule can give a claim an air of legal certainty before anyone shows that the rule fits.",
+      "question": "Does the cited rule cover this case?",
+      "context": "The report attributes the accusation to a Cuban official, then quotes the Convention in the reporter’s voice.",
+      "assumption": "If the treaty prohibits a form of punishment, that settles whether the policy described violates the treaty.",
+      "take": "The report does not explicitly find a breach. But its citation does not establish the relevant conflict or occupation or show who qualifies as a protected person under that rule. That matters to the legal inference, not to whether shortages harm people.",
+      "evidence": [
+        {
+          "text": "The January 29 executive order",
+          "url": "https://www.whitehouse.gov/presidential-actions/2026/01/addressing-threats-to-the-united-states-by-the-government-of-cuba/"
+        },
+        {
+          "text": " allows additional duties on imports from countries that supply oil to Cuba, subject to determinations under the order. It does not itself establish that troops or ships prohibited every delivery. "
+        },
+        {
+          "text": "Article 2",
+          "url": "https://ihl-databases.icrc.org/en/ihl-treaties/gciv-1949/article-2"
+        },
+        {
+          "text": " describes when the Convention applies; "
+        },
+        {
+          "text": "Article 4",
+          "url": "https://ihl-databases.icrc.org/en/ihl-treaties/gciv-1949/article-4"
+        },
+        {
+          "text": " describes protected persons; "
+        },
+        {
+          "text": "Article 33",
+          "url": "https://ihl-databases.icrc.org/en/ihl-treaties/gciv-1949/article-33"
+        },
+        {
+          "text": " sets out the prohibition. This analysis does not decide whether other legal rules apply or whether the measures are lawful."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    "Who is making the accusation: a source, the reporter, or a court?",
+    "What conditions have to hold before the cited rule applies?"
+  ],
+  "interpretation": [
+    {
+      "label": "A fair reading",
+      "body": [
+        {
+          "text": "The treaty reference may have been intended as background. The accusation is clearly attributed, and its factual and moral substance is not answered by testing that citation alone."
+        }
+      ]
+    }
+  ]
+}
