@@ -24,7 +24,7 @@ test('mode controls both directory listings and direct article routes', () => {
 test('each visible story preserves disclosure, anchors and sharing', () => {
   for (const { slug, data } of cases.filter(({ data }) => visible(data))) {
     const story = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
-    assert.match(story, /<p class="label">In a parallel universe<\/p>\s*<h1[^>]*id="headline"/);
+    assert.match(story, /<p class="label">In a parallel universe · Fiction<\/p>\s*<h1[^>]*id="headline"/);
     assert.doesNotMatch(story, /data-share="disclaimer"/);
     if (data.aiDisclosure) assert.match(story, /How this was made/);
     if (preview) assert.match(story, /noindex,nofollow/);
@@ -131,4 +131,16 @@ test('comparison reveal uses a descriptive label and groups the source with the 
     assert.doesNotMatch(html, /fine print/i);
     assert.match(html, /class="reveal-lead"[\s\S]*?id="compare-title"[\s\S]*?class="source"[\s\S]*?id="investigate"/);
   }
+});
+
+test('the Venezuela rewrite keeps the fictional charge, role swap and source comparisons explicit', () => {
+  const story = cases.find(({ slug }) => slug === 'venezuela');
+  assert.ok(story);
+  if (!visible(story.data)) return;
+  const html = readFileSync('dist/cases/venezuela/index.html', 'utf8');
+  assert.match(html, /We swapped the roles\./);
+  assert.match(html, /charges in China and the US survey are fictional/);
+  assert.match(html, /id="the-custody"[^>]*>citing drug-trafficking charges filed in China/);
+  assert.match(html, /which has suffered in recent years from political repression and economic mismanagement\./);
+  assert.ok(story.data.points.some(point => point.id === 'custody'));
 });

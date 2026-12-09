@@ -14,7 +14,7 @@ const meta = 'Fictional role reversal. ' + c.summary;
 ---
 <Site title={`HonestlyFake.news | Fiction: ${c.title}`} description={meta} type="article" aiDisclosure={c.aiDisclosure} shareImage={c.shareImage}>
 <main class="story-layout"><section class="opening" aria-labelledby="headline"><article>
-<p class="label">In a parallel universe</p>
+<p class="label">In a parallel universe · Fiction</p>
 <h1 id="headline"><Inline parts={c.headline} /></h1>
 <p class="standfirst">{c.standfirst}</p>
 {c.paragraphs.map(parts => <p><Inline parts={parts} /></p>)}
@@ -23,7 +23,7 @@ const meta = 'Fictional role reversal. ' + c.summary;
 <Share title={c.title} />
 <details class="gate outer" id="compare"><summary>Compare the stories</summary>
 <section class="reveal" aria-labelledby="compare-title">
-<div class="reveal-lead"><div class="intro"><div class="pair-top"><h2 id="compare-title">We changed the names.</h2><Share target="compare" title="We changed the names" /></div><p>{c.reveal}</p></div>
+<div class="reveal-lead"><div class="intro"><div class="pair-top"><h2 id="compare-title">We swapped the roles.</h2><Share target="compare" title="We swapped the roles" /></div><p>{c.reveal}</p></div>
 <div class="source"><p><strong>The original:</strong> <a href={c.source.url}>{c.source.title}</a></p><p class="note">{c.source.credit}</p><p><a href={c.source.url}>Read the full original at {c.source.publication} ↗</a></p></div></div>
 <p class="note quote-guide">Tap a quote to find it in its story. Publisher links open in a new tab.</p>
 <section class="comparison-section" id="investigate" aria-labelledby="investigate-title">
