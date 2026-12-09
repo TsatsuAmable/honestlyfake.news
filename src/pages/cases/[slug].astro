@@ -13,7 +13,7 @@ const c = entry.data;
 const meta = 'Fictional role reversal. ' + c.summary;
 ---
 <Site title={`HonestlyFake.news | Fiction: ${c.title}`} description={meta} type="article" aiDisclosure={c.aiDisclosure} shareImage={c.shareImage}>
-<main><section class="opening" aria-labelledby="headline"><article>
+<main class="story-layout"><section class="opening" aria-labelledby="headline"><article>
 <p class="label">In a parallel universe</p>
 <h1 id="headline"><Inline parts={c.headline} /></h1>
 <p class="standfirst">{c.standfirst}</p>
@@ -26,30 +26,63 @@ const meta = 'Fictional role reversal. ' + c.summary;
 <div class="intro"><p class="label">The fine print</p><div class="pair-top"><h2 id="compare-title">We changed the names.</h2><Share target="compare" title="We changed the names" /></div><p>{c.reveal}</p></div>
 <div class="source"><p><strong>The original:</strong> <a href={c.source.url}>{c.source.title}</a></p><p class="note">{c.source.credit}</p><p><a href={c.source.url}>Read the full original at {c.source.publication} ↗</a></p></div>
 <p class="note quote-guide">Tap a quote to find it in its story. Publisher links open in a new tab.</p>
-{c.points.map((p,i) => <article id={`share-${p.id}`} class="pair">
-<div class="pair-top"><h3><span>{i+1}.</span> {p.headline}</h3><Share target={`share-${p.id}`} title={p.headline}/></div>
-<div class="comic-duo">
+<section class="comparison-section" id="investigate" aria-labelledby="investigate-title">
+<div class="intro"><div class="pair-top"><h2 id="investigate-title">What the story leaves out</h2><Share target="investigate" kind="analysis" title="What the story leaves out"/></div><p>Compare the wording, then check the analysis and its sources. Share any comparison or analysis on its own.</p></div>
+{c.points.map((p,i) => <article id={`share-${p.id}`} class="pair comparison-row">
+<div class="pair-top comparison-heading"><h3><span>{i+1}.</span> {p.headline}</h3><Share target={`share-${p.id}`} title={p.headline}/></div>
+<div class="comic-duo comparison-grid">
 <div class="panel fictional"><p class="label">Honestly fake</p><p><span class="marker" aria-hidden="true">{i+1}</span><a class="quote-link" href={`#the-${p.id}`} aria-label={p.fictionQuote + ' — highlight this in our story'}><mark class="match">{p.fictionQuote}</mark></a></p></div>
 <div class="panel original-panel"><p class="label">Technically true</p><p><span class="marker" aria-hidden="true">{i+1}</span><q><a class="quote-link" href={p.sourceUrl} target="_blank" rel="noopener noreferrer"><mark class="match">{p.sourceQuote}</mark></a></q></p></div>
-</div>
-<aside class="bubble"><p><strong>Margin note {i+1}</strong> {p.note}</p></aside>
-<p class="card-jump"><a href={`#evidence-${p.id}`}>What this leaves out <span aria-hidden="true">↓</span></a></p>
-</article>)}
-<p>{c.reflection}</p>
-<details class="gate invest" id="investigate"><summary>What the story leaves out</summary>
-<section class="section-gap" aria-labelledby="investigate-title">
-<div class="intro"><div class="pair-top"><h2 id="investigate-title">What the story leaves out</h2><Share target="investigate" kind="analysis" title="What the story leaves out"/></div><p>Questions, with sources. Share any card on its own.</p></div>
-{c.points.map((p,i) => <article class="pair evidence-card" id={`evidence-${p.id}`}>
-<div class="pair-top"><h3><span>{i+1}.</span> {p.question}</h3><Share target={`evidence-${p.id}`} kind="analysis" title={p.question} /></div>
-<p class="label evidence-match">Comparison {i+1}: {p.headline}</p><p class="note">{p.context}</p>
-<p class="receipt"><span class="marker" aria-hidden="true">{i+1}</span> <q><a class="quote-link" href={p.sourceUrl} target="_blank" rel="noopener noreferrer"><mark class="match">{p.sourceQuote}</mark></a></q></p>
+<aside class="bubble comparison-note"><p><strong>Margin note {i+1}</strong> {p.note}</p><p class="card-jump"><a href={`#evidence-${p.id}`}>Go to our analysis <span aria-hidden="true">↗</span></a></p></aside>
+<section class="panel analysis-panel" id={`evidence-${p.id}`} aria-labelledby={`analysis-question-${p.id}`}>
+<p class="label">Our analysis</p>
+<div class="pair-top"><h4 id={`analysis-question-${p.id}`}>{p.question}</h4><Share target={`evidence-${p.id}`} kind="analysis" title={p.question} /></div>
+<p class="note">{p.context}</p>
 <p class="assumption"><strong>The assumption:</strong> {p.assumption}</p>
-<aside class="bubble"><p><strong>Our take</strong> {p.take}</p></aside>
-<p class="receipt"><strong>The evidence:</strong> <Inline parts={p.evidence} /></p>
+<p><strong>Our take:</strong> {p.take}</p>
+<details class="analysis-sources"><summary>The evidence</summary><p class="receipt"><Inline parts={p.evidence} /></p></details>
 <p class="card-jump"><a href={`#share-${p.id}`}>Back to the comparison <span aria-hidden="true">↑</span></a></p>
+</section>
+</div>
 </article>)}
+<p class="comparison-reflection">{c.reflection}</p>
 {c.interpretation?.length ? <details class="gate invest" id="interpretation"><summary>Our reading, if you want it</summary><div class="intro section-gap"><div class="pair-top"><h3>Our reading</h3><Share target="interpretation" kind="analysis" title="Our reading" /></div>{c.interpretation.map(p => <p><strong>{p.label}</strong> <Inline parts={p.body} /></p>)}</div></details> : null}
 <section class="toolkit" id="toolkit" aria-labelledby="toolkit-title"><div class="pair-top"><h3 id="toolkit-title">Questions worth keeping</h3><Share target="toolkit" kind="analysis" title="Questions worth keeping" /></div><ul>{c.questions.map(question => <li>{question}</li>)}</ul></section>
-</section></details></section></details></div></main>
+</section></section></details></div></main>
 <Sharing />
 </Site>
+
+<style is:global>
+.story-layout .opening{margin-inline:0 auto;text-align:start}
+.story-layout .opening h1{max-width:21ch;font-size:clamp(2.35rem,6.7vw,5.2rem)}
+.story-layout .opening-actions{--start:0px}
+.story-layout .outer>summary{margin-inline-start:0}
+.story-layout .intro .pair-top,.comparison-heading{justify-content:flex-start;align-items:center;gap:.65rem}
+.story-layout .intro .pair-top .point-share,.comparison-heading .point-share{align-self:center}
+.comparison-section{margin-top:1.65rem}
+.comparison-section h2{font-size:clamp(1.9rem,5.5vw,3.3rem)}
+.comparison-grid{grid-auto-rows:auto;grid-template-areas:"fiction original" "note note" "analysis analysis";align-items:start;gap:.75rem;overflow-wrap:anywhere;text-align:start}
+.comparison-grid .fictional{grid-area:fiction}
+.comparison-grid .original-panel{grid-area:original}
+.comparison-grid .fictional,.comparison-grid .original-panel{align-self:stretch}
+.comparison-grid .label{min-height:2.5em}
+.comparison-grid .comparison-note{grid-area:note;margin:.2rem 0;max-width:100%}
+.comparison-grid .analysis-panel{grid-area:analysis;background:var(--cream);border-top:4px solid var(--red);font: .93rem/1.55 var(--sans)}
+.analysis-panel>p.label{min-height:0;margin-bottom:.5rem}
+.analysis-panel .pair-top{align-items:flex-start}
+.analysis-panel h4{margin:0;min-width:0;font:700 1.12rem/1.26 var(--serif)}
+.analysis-panel .note{font-size:inherit}
+.analysis-sources{margin:.65rem 0;border-block-start:1px solid var(--border)}
+.analysis-sources summary{cursor:pointer;font-weight:740;padding:.42rem 0}
+.analysis-panel:target{outline:3px solid var(--red);outline-offset:3px}
+.comparison-reflection{max-width:65ch}
+@media(min-width:59rem){
+  .comparison-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.42fr);grid-template-rows:auto 1fr;grid-template-areas:"fiction original analysis" "note note analysis";gap:.8rem 1rem}
+  .comparison-grid .label{min-height:0}
+}
+@media(max-width:38rem){
+  .story-layout .intro .pair-top,.comparison-heading{align-items:flex-start}
+  .story-layout .intro .pair-top .point-share,.comparison-heading .point-share{align-self:flex-start}
+  .comparison-grid{gap:.55rem}
+}
+</style>
