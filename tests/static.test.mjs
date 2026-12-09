@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 
+const articleArt = JSON.parse(readFileSync('src/data/article-art.json', 'utf8'));
+const artFor = ({slug, data}) => articleArt[slug] ?? data.illustration;
 const home = readFileSync('dist/index.html', 'utf8');
 const preview = process.env.HFN_PREVIEW === '1';
 const dir = 'src/content/cases';
@@ -171,7 +173,7 @@ test('release retains the published Venezuela article and its archive listing', 
   assert.ok(archiveRecords.some(story => story.id === 'venezuela'), 'Release archive lost its published Venezuela story');
 });
 
-test('the tanker illustration leads the Venezuela story with descriptive alt text', () => {
+test('the oil cartoon leads the Venezuela story with descriptive alt text', () => {
   const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
   const story = readFileSync('dist/cases/venezuela/index.html', 'utf8');
   const standfirst = story.indexOf('class="standfirst"');
@@ -180,20 +182,20 @@ test('the tanker illustration leads the Venezuela story with descriptive alt tex
   const comparison = story.indexOf('id="compare"');
   assert.ok(standfirst >= 0 && standfirst < figure && figure < firstParagraph && firstParagraph < comparison);
   const opening = story.slice(figure, firstParagraph);
-  assert.ok(opening.includes('src="' + base + 'illustrations/venezuela-clearance.jpg"'));
-  assert.match(opening, /alt="Editorial cartoon[^"]+"/);
+  assert.ok(opening.includes('src="' + base + 'illustrations/oil-and-locked-till.jpg"'));
+  assert.match(opening, /alt="A dockworker receives a receipt from a giant till[^"]*"/);
   assert.doesNotMatch(story.slice(comparison), /venezuela-clearance\.jpg/);
-  assert.deepEqual([...readFileSync('dist/illustrations/venezuela-clearance.jpg').subarray(0, 3)], [255, 216, 255]);
+  assert.deepEqual([...readFileSync('dist/illustrations/oil-and-locked-till.jpg').subarray(0, 3)], [255, 216, 255]);
 });
 
 test('lead illustrations retain alt text without boilerplate or empty captions', () => {
-  for (const { slug, data } of cases.filter(({ data }) => visible(data) && data.illustration)) {
+  for (const { slug, data } of cases.filter(({ slug, data }) => visible(data) && artFor({slug, data}))) {
     const html = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
     const figure = html.match(/<figure class="lead-illustration"[^>]*>[\s\S]*?<\/figure>/)?.[0];
     assert.ok(figure, slug);
     assert.match(figure, /alt="[^"]+"/);
     assert.doesNotMatch(figure, /Illustration of the fictional scenario\./);
-    if (!data.illustration.caption) assert.doesNotMatch(figure, /<figcaption/);
+    if (!artFor({slug, data}).caption) assert.doesNotMatch(figure, /<figcaption/);
     assert.match(html, /class="label">In a parallel universe<\/p>/);
   }
 });
@@ -211,9 +213,9 @@ test('the feedback pilot demo is scoped to one card and never ships in release',
 
 const illustrationVariants = JSON.parse(readFileSync('src/data/illustration-variants.json', 'utf8'));
 test('illustrations offer smaller WebP files while preserving JPEG fallback', () => {
-  for (const { slug, data } of cases.filter(({ data }) => visible(data) && illustrationVariants[data.illustration?.path])) {
+  for (const { slug, data } of cases.filter(({ slug, data }) => visible(data) && illustrationVariants[artFor({slug, data})?.path])) {
     const story = readFileSync('dist/cases/' + slug + '/index.html', 'utf8');
-    const jpg = data.illustration.path;
+    const jpg = artFor({slug, data}).path;
     const fallback = readFileSync('dist/' + jpg);
     assert.match(story, /<source[^>]+type="image\/webp"/);
     assert.ok(story.includes(jpg + '"'));
@@ -224,5 +226,11 @@ test('illustrations offer smaller WebP files while preserving JPEG fallback', ()
       assert.equal(webp.toString('ascii', 8, 12), 'WEBP');
       assert.ok(webp.length < fallback.length * (width === 640 ? 0.25 : 0.65));
     }
+  }
+});
+
+test('every approved story has a lead illustration', () => {
+  for (const entry of cases.filter(({data}) => data.editorial.status === 'approved')) {
+    assert.ok(artFor(entry), 'Missing editorial art for ' + entry.slug);
   }
 });
