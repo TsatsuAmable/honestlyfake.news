@@ -1,13 +1,16 @@
 {
-  "title": "China threatens tariffs on countries that supply Britain with fuel",
-  "standfirst": "Bus operators in the South West are drawing up backup timetables as suppliers review deliveries.",
-  "summary": "In a fictional dispatch, Beijing threatens tariffs on countries supplying Britain with oil. A bus operator in Plymouth is waiting to hear whether its next fuel delivery will arrive.",
+  "title": "Legal affairs desk confirms a treaty has been located",
+  "standfirst": "In a fictional newsroom, the citation is ready to go. The applicability check is still with legal.",
+  "summary": "Satire using legal-dispatch genre parody to examine the framing of the source below.",
   "tags": [
     "Trade",
     "Fuel",
     "International law"
   ],
-  "regions": ["Latin America & Caribbean","North America"],
+  "regions": [
+    "Latin America & Caribbean",
+    "North America"
+  ],
   "order": 2,
   "illustration": {
     "path": "illustrations/tern-harbour.jpg",
@@ -17,39 +20,34 @@
   },
   "headline": [
     {
-      "text": "China threatens tariffs on countries that supply Britain with fuel"
+      "text": "Legal affairs desk confirms a treaty has been located"
     }
   ],
   "editorial": {
     "status": "approved",
     "approvedBy": "Tsatsu Amable",
-    "approvedAt": "2026-12-09T22:02:54.000Z"
+    "approvedAt": "2026-12-09T22:51:10.000Z"
   },
-  "aiDisclosure": "AI assisted with the fictional brief, illustration and source analysis.",
+  "aiDisclosure": "AI assisted with the satire and source analysis.",
   "paragraphs": [
     [
       {
-        "text": "PLYMOUTH. A bus operator in the South West began drawing up a reduced Monday timetable after its supplier said it could no longer confirm when the next diesel delivery would arrive. The company said it had enough fuel to run its weekend services as planned."
+        "text": "CORRECTION DESK. A legal rule has been located in time for publication. The desk can confirm that the rule exists and that the accusation has been correctly attributed."
       }
     ],
     [
       {
-        "text": "The warning came after Beijing issued an order allowing additional tariffs on goods from countries that supply Britain with oil. Chinese officials cited national security and did not name a country that would face duties. The Foreign Office said the threat was punishing British households for a dispute they had no part in."
+        "text": "The citation is complete. Applicability remains to be established.",
+        "id": "citation"
       }
     ],
     [
       {
-        "id": "citation",
-        "text": "The Fourth Geneva Convention prohibits collective penalties against protected persons."
-      }
-    ],
-    [
-      {
-        "text": "London asked suppliers to honour existing contracts and called for talks. The bus operator said it would decide on Monday’s timetable when its depot opened on Sunday morning."
+        "text": "The copy is ready to move. The people being reported on are still waiting for fuel."
       }
     ]
   ],
-  "reveal": "The order against Britain, the official statements and the bus operator’s warning in our opening are fictional. In the real story, it was Washington that authorised possible tariffs on countries supplying Cuba with oil. Britain and China are not equivalents of Cuba and the US. The comparison is narrower: does a treaty citation tell you whether the rule applies, or just make an accusation sound more authoritative?",
+  "reveal": "The correction desk and its statements are invented. In the real Al Jazeera report on Cuba’s fuel crisis, the accusation is attributed to a Cuban official. The article then quotes a real convention. The satire targets the leap from a genuine citation to an implied legal conclusion, not the reality of shortages or the official’s right to make the accusation.",
   "source": {
     "url": "https://www.aljazeera.com/news/2026/2/13/cuban-official-decries-massive-punishment-by-us-oil-blockade",
     "title": "Cuban official decries ‘massive punishment’ by US oil blockade",
@@ -60,8 +58,8 @@
   "points": [
     {
       "id": "citation",
-      "headline": "The citation arrived. Jurisdiction is still in transit.",
-      "fictionQuote": "The Fourth Geneva Convention prohibits collective penalties against protected persons.",
+      "headline": "A rule is not a ruling.",
+      "fictionQuote": "The citation is complete. Applicability remains to be established.",
       "sourceQuote": "collective penalties and likewise all measures of intimidation or of terrorism are prohibited",
       "sourceUrl": "https://www.aljazeera.com/news/2026/2/13/cuban-official-decries-massive-punishment-by-us-oil-blockade#:~:text=collective%20penalties%20and%20likewise",
       "note": "A real rule can give a claim an air of legal certainty before anyone shows that the rule fits.",

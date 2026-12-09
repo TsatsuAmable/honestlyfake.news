@@ -1,13 +1,16 @@
 {
-  "title": "Chinese wine producers welcome end of Australian duties",
-  "standfirst": "Canberra’s decision clears the way for bottled wine to return to Australian distributors.",
-  "summary": "A fictional trade dispatch about what disappears when coverage starts at the end of a dispute.",
+  "title": "Wine dispute ends; previous three years excused from the story",
+  "standfirst": "A fictional trade desk files the last scene first. The other side has one line, and it’s ‘thank you.’",
+  "summary": "Satire using chronology and structural omission to examine the framing of the source below.",
   "tags": [
     "Trade",
     "Tariffs",
     "Wine"
   ],
-  "regions": ["Asia","Oceania"],
+  "regions": [
+    "Asia",
+    "Oceania"
+  ],
   "order": 3,
   "illustration": {
     "path": "illustrations/wine-on-the-docks.jpg",
@@ -17,40 +20,34 @@
   },
   "headline": [
     {
-      "text": "Chinese wine producers welcome end of Australian duties"
+      "text": "Wine dispute ends; previous three years excused from the story"
     }
   ],
   "editorial": {
     "status": "approved",
     "approvedBy": "Tsatsu Amable",
-    "approvedAt": "2026-12-09T19:19:23.888Z"
+    "approvedAt": "2026-12-09T22:51:10.000Z"
   },
-  "aiDisclosure": "AI assisted with the fictional brief and the source analysis.",
+  "aiDisclosure": "AI assisted with the satire and source analysis.",
   "paragraphs": [
     [
       {
-        "text": "ADELAIDE. Australian importers are preparing to resume orders for Chinese bottled wine after Canberra announced that duties on the product would end on Friday."
+        "text": "TRADE DESK. The ending is ready: China removes the duties and Australia welcomes the decision. The desk has scheduled this scene to open the story."
       }
     ],
     [
       {
-        "text": "Officials in Beijing "
-      },
-      {
-        "id": "bargain",
-        "text": "welcomed the decision to reopen the Australian market"
-      },
-      {
-        "text": ", saying the return of shipments would benefit producers and Australian customers."
+        "text": "Australia’s speaking part begins at ‘welcome’. Its WTO complaint is in the portion before the opening credits.",
+        "id": "bargain"
       }
     ],
     [
       {
-        "text": "Australia’s trade ministry confirmed the effective date on Thursday. Distributors said they would speak to suppliers in the coming days about price and availability."
+        "text": "The bottle is back in the frame. The dispute that got it there has been cut for length."
       }
     ]
   ],
-  "reveal": "Australia and China exchange roles in this fictional account. No Australian tariff decision or Chinese statement described above took place. The two markets are not economically interchangeable. The swap tests what a report makes visible when it starts with the government lifting the duties and the recipient’s welcome, rather than showing the dispute each side helped resolve.",
+  "reveal": "The trade desk, script and editorial decisions above are fictional. The real Xinhua story accurately reported China’s removal of duties and Australia’s welcome. Its choice of starting point leaves the Australian government’s promised withdrawal of its WTO case out of the frame. We do not know why the dispatch omitted it.",
   "source": {
     "url": "https://english.news.cn/20240328/cc6638809d904378b04aea9adf140322/c.html",
     "title": "Australia welcomes China's tariff lifting on Australian wine",
@@ -61,8 +58,8 @@
   "points": [
     {
       "id": "bargain",
-      "headline": "The agreement, now available without the other party.",
-      "fictionQuote": "welcomed the decision to reopen the Australian market",
+      "headline": "Start the tape a little earlier.",
+      "fictionQuote": "Australia’s speaking part begins at ‘welcome’. Its WTO complaint is in the portion before the opening credits.",
       "sourceQuote": "the Australian side welcomes this outcome",
       "sourceUrl": "https://english.news.cn/20240328/cc6638809d904378b04aea9adf140322/c.html#:~:text=the%20Australian%20side%20welcomes%20this%20outcome",
       "note": "Canberra made it into the story. Its side of the bargain didn’t.",
