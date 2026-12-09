@@ -20,7 +20,7 @@ const meta = 'Fictional role reversal. ' + c.summary;
 {c.paragraphs.map(parts => <p><Inline parts={parts} /></p>)}
 </article></section>
 <div class="opening-actions">
-<Share />
+<Share title={c.title} />
 <details class="gate outer" id="compare"><summary>Read the fine print</summary>
 <section class="reveal" aria-labelledby="compare-title">
 <div class="intro"><p class="label">The fine print</p><div class="pair-top"><h2 id="compare-title">We changed the names.</h2><Share target="compare" title="We changed the names" /></div><p>{c.reveal}</p></div>
