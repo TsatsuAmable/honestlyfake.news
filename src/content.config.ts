@@ -23,6 +23,7 @@ const cases = defineCollection({
     questions: z.array(text).min(1),
     interpretation: z.array(z.object({ label: text, body: prose })).optional(),
     aiDisclosure: text.optional(),
+    shareImage: z.object({ path: z.string().regex(/^social\/[a-z0-9-]+\.jpg$/), alt: text }).optional(),
   }).superRefine((entry, ctx) => {
     const refs = [...entry.headline, ...entry.paragraphs.flat()].filter(part => part.id);
     const pointIds = new Set();
