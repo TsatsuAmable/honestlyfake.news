@@ -6,7 +6,9 @@ const home = readFileSync('dist/index.html','utf8');
 const story = readFileSync('dist/cases/venezuela/index.html','utf8');
 test('home indexes the real pilot and links to its page', () => {
   assert.match(home,/href="[^"]*\/cases\/venezuela\/"/);
-  assert.match(home,/Venezuela/);
+  assert.match(home,/Americans optimistic about future, poll shows/);
+  assert.match(home,/<h1[^>]*>Fake news<\/h1>/);
+  assert.doesNotMatch(home,/Same story\.|Different names\.|>Venezuela<|Semafor|role reversal/i);
 });
 test('each matched point has a quote, cross-link and share target', () => {
   for(const id of ['rescue','mandate','halo']) {
