@@ -221,6 +221,8 @@
     }
   ],
   "editorial": {
-    "status": "draft"
+    "status": "approved",
+    "approvedBy": "Tsatsu Amable",
+    "approvedAt": "2026-12-09T13:28:27.743Z"
   }
 }

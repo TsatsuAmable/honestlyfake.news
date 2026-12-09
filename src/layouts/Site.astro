@@ -1,6 +1,7 @@
 ---
 import '../styles/site.css';
 const { title, description, type = 'website', aiDisclosure } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
 <!doctype html>
 <html lang="en">
@@ -10,7 +11,10 @@ const { title, description, type = 'website', aiDisclosure } = Astro.props;
 <meta name="robots" content="noindex,nofollow" />
 <title>{title}</title>
 <meta name="description" content={description} />
+{canonical && <link rel="canonical" href={canonical} />}
+{canonical && <meta property="og:url" content={canonical} />}
 <meta property="og:type" content={type} />
+<meta name="twitter:card" content="summary" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 </head>
