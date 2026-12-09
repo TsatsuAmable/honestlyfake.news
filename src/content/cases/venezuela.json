@@ -7,6 +7,7 @@
     "Foreign policy",
     "Oil"
   ],
+  "regions": ["Latin America & Caribbean","North America"],
   "order": 1,
   "illustration": {
     "path": "illustrations/venezuela-clearance.jpg",

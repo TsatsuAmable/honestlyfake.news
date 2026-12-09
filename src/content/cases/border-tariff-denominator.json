@@ -7,6 +7,7 @@
     "Borders",
     "Statistics"
   ],
+  "regions": ["North America"],
   "order": 4,
   "editorial": {
     "status": "approved",

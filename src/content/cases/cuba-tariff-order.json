@@ -7,6 +7,7 @@
     "Fuel",
     "International law"
   ],
+  "regions": ["Latin America & Caribbean","North America"],
   "order": 2,
   "illustration": {
     "path": "illustrations/tern-harbour.jpg",

@@ -15,6 +15,16 @@ test('homepage keeps the reveal inside the story', () => {
   assert.match(home, /<h1[^>]*>News from a parallel universe near you<\/h1>/);
   assert.doesNotMatch(home, /Same story\.|Different names\.|>Venezuela<|Semafor|role reversal/i);
 });
+test('the homepage has a neutral, newest-first directory with regions and themes', () => {
+  assert.match(home, /aria-label="Browse stories"/);
+  assert.match(home, /id="story-region"/);
+  assert.match(home, /id="story-theme"/);
+  assert.doesNotMatch(home, /class="case-card featured"/);
+  const approved = cases.filter(({ data }) => data.editorial.status === 'approved').sort((a, b) => Date.parse(b.data.editorial.approvedAt) - Date.parse(a.data.editorial.approvedAt) || a.slug.localeCompare(b.slug));
+  assert.ok(approved.length > 1);
+  const positions = approved.map(({ slug }) => home.indexOf('/cases/' + slug + '/"'));
+  assert.ok(positions.every((pos, i) => pos >= 0 && (i === 0 || pos > positions[i - 1])));
+});
 test('mode controls both directory listings and direct article routes', () => {
   for (const { slug, data } of cases) {
     assert.equal(home.includes(`/cases/${slug}/"`), visible(data), `Homepage: ${slug}`);
