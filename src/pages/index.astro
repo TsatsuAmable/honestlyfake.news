@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Site from '../layouts/Site.astro';
+import BrandTagline from '../components/BrandTagline.astro';
 const preview = process.env.HFN_PREVIEW === '1';
 const publishedAt = (data: any) => data.editorial.status === 'approved' ? data.editorial.approvedAt : '';
 const stories = (await getCollection('cases', ({ data }) => preview || data.editorial.status === 'approved'))
@@ -14,7 +15,7 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
 <Site title="HonestlyFake.news" description="Fictional news briefs from HonestlyFake.news." hideMasthead>
 <div class="home" id="top">
   <aside class="home-menu">
-    <a class="logo logo-link" href={base}>honestlyfake<b>.news</b></a>
+    <div class="brand-sidebar"><a class="logo logo-link" href={base}>honestlyfake<b>.news</b></a><BrandTagline /></div>
     <nav aria-label="Browse stories">
       <div class="views" id="home-views">
         <a href={base} data-view="latest">Latest</a>
@@ -37,9 +38,9 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
     <p id="case-status" role="status"></p>
     {stories.length === 0 && <p>No stories published yet.</p>}
     <ul class="case-grid" id="case-list">
-      {stories.slice(0, 6).map(({ id, data }) => {
+      {stories.slice(0, 6).map(({ id, data }, index) => {
         const date = publishedAt(data);
-        return <li class="case-card" data-case data-regions={JSON.stringify(data.regions ?? [])} data-themes={JSON.stringify(data.tags)}>
+        return <li class:list={['case-card', { latest: index === 0 && !!date }]} data-case data-regions={JSON.stringify(data.regions ?? [])} data-themes={JSON.stringify(data.tags)}>
           {date && <p class="label"><time datetime={date}>{formatDate.format(new Date(date))}</time></p>}
           <h2><a href={base + 'cases/' + encodeURIComponent(id) + '/'}>{data.title}</a></h2>
           <p>{data.standfirst}</p>
@@ -67,6 +68,7 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
 #case-status:empty{display:none}
 .case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(16rem,100%),1fr));gap:1rem;margin:0;padding:0;list-style:none}
 .case-card{padding:clamp(.8rem,2.5vw,1.35rem);border:1px solid var(--border);background:var(--cream);overflow-wrap:anywhere}
+.case-card.latest{background:var(--blue)}
 .case-card h2{font:700 clamp(1.3rem,2.5vw,1.7rem)/1.1 var(--serif);letter-spacing:-.02em;margin:.4rem 0}
 .case-card a{color:var(--ink)}
 .topics{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:.7rem 0 0;list-style:none}

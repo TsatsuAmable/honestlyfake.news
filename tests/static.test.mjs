@@ -15,11 +15,16 @@ test('homepage keeps the reveal inside the story', () => {
   assert.match(home, /<h1[^>]*>News from a parallel universe near you<\/h1>/);
   assert.doesNotMatch(home, /Same story\.|Different names\.|>Venezuela<|Semafor|role reversal/i);
 });
-test('the homepage has a neutral, newest-first directory with regions and themes', () => {
+test('the homepage highlights only the newest story and restores the comic tagline', () => {
   assert.match(home, /aria-label="Browse stories"/);
   assert.match(home, /id="story-region"/);
   assert.match(home, /id="story-theme"/);
   assert.doesNotMatch(home, /class="case-card featured"/);
+  assert.equal([...home.matchAll(/class="case-card latest"/g)].length, 1);
+  const firstStory = home.match(/<li[^>]*data-case(?:\s|>)[\s\S]*?<h2>/)?.[0];
+  assert.match(firstStory ?? '', /class="case-card latest"/);
+  assert.match(home, /href="#honestly-fake"[^>]*>Honestly fake<\//);
+  assert.match(home, /href="#technically-true"[^>]*>technically true<\//);
   const approved = cases.filter(({ data }) => data.editorial.status === 'approved').sort((a, b) => Date.parse(b.data.editorial.approvedAt) - Date.parse(a.data.editorial.approvedAt) || a.slug.localeCompare(b.slug));
   assert.ok(approved.length > 1);
   const positions = approved.slice(0, 6).map(({ slug }) => home.indexOf('/cases/' + slug + '/"'));
