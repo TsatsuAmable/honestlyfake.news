@@ -1,5 +1,10 @@
 const area = document.querySelector('[data-archive]');
 const api = area.dataset.archive;
+const filters = document.getElementById('archive-filters');
+const desktop = matchMedia('(min-width:52rem)');
+const sizeFilters = () => { filters.open = desktop.matches; };
+sizeFilters();
+desktop.addEventListener('change', sizeFilters);
 const query = new URLSearchParams(location.search);
 const q = (query.get('q') || '').trim().slice(0, 160);
 const region = query.get('region') || '';
@@ -10,7 +15,6 @@ const themeField = document.getElementById('arc-theme');
 input.value = q;
 if ([...regionField.options].some(item => item.value === region)) regionField.value = region;
 if ([...themeField.options].some(item => item.value === theme)) themeField.value = theme;
-for (const field of [regionField, themeField]) field.addEventListener('change', () => field.form.requestSubmit());
 
 const status = document.getElementById('arc-status');
 const list = document.getElementById('arc-results');
