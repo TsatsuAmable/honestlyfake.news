@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import Site from '../../layouts/Site.astro';
+import BrandTagline from '../../components/BrandTagline.astro';
 import { getStoryCatalog } from '../../lib/story-catalog';
 export const getStaticPaths = (async ({ paginate }) => paginate(await getStoryCatalog(), { pageSize: 20 })) satisfies GetStaticPaths;
 const { page } = Astro.props;
@@ -14,7 +15,7 @@ const dateLabel = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZo
 <Site title="All stories · HonestlyFake.news" description="Browse and search the HonestlyFake.news story archive." hideMasthead>
 <div id="top" class="archive" data-archive={archive}>
   <aside>
-    <a class="logo logo-link" href={base}>honestlyfake<b>.news</b></a>
+    <div class="brand-sidebar"><a class="logo logo-link" href={base}>honestlyfake<b>.news</b></a><BrandTagline /></div>
     <nav aria-label="Browse stories"><a href={base}>Latest</a><a href={archive} aria-current="page">All stories</a><a href={base + 'methods/'}>How we choose stories</a></nav>
     <div class="facets">
       <label for="arc-region">Regions</label>
