@@ -68,6 +68,13 @@
   "points": [
     {
       "id": "rescue",
+      "illustration": {
+        "path": "illustrations/venezuela-clearance.jpg",
+        "width": 1400,
+        "height": 700,
+        "alt": "Editorial cartoon of an American oil tanker waiting at a gate controlled from a Chinese checkpoint.",
+        "caption": "Illustration of the fictional scenario. An American tanker waits for Chinese clearance."
+      },
       "headline": "US cleared to sell US oil, subject to foreign approval.",
       "fictionQuote": "authorised sales to a limited group of overseas buyers",
       "sourceUrl": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows#:~:text=liberalized%20key%20economic%20sectors",

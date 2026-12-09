@@ -10,6 +10,7 @@ export async function getStaticPaths() {
 }
 const { entry } = Astro.props as { entry: CollectionEntry<'cases'> };
 const c = entry.data;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const meta = 'Fictional role reversal. ' + c.summary;
 ---
 <Site title={`HonestlyFake.news | Fiction: ${c.title}`} description={meta} type="article" aiDisclosure={c.aiDisclosure} shareImage={c.shareImage}>
@@ -44,6 +45,7 @@ const meta = 'Fictional role reversal. ' + c.summary;
 <p class="card-jump"><a href={`#share-${p.id}`}>Back to the comparison <span aria-hidden="true">↑</span></a></p>
 </section>
 </div>
+{p.illustration && <figure class="comparison-illustration"><img src={base + p.illustration.path} width={p.illustration.width} height={p.illustration.height} alt={p.illustration.alt} loading="lazy" decoding="async" /><figcaption>{p.illustration.caption}</figcaption></figure>}
 </article>)}
 <p class="comparison-reflection">{c.reflection}</p>
 {c.interpretation?.length ? <details class="gate invest" id="interpretation"><summary>Our reading, if you want it</summary><div class="intro section-gap"><div class="pair-top"><h3>Our reading</h3><Share target="interpretation" kind="analysis" title="Our reading" /></div>{c.interpretation.map(p => <p><strong>{p.label}</strong> <Inline parts={p.body} /></p>)}</div></details> : null}
@@ -86,6 +88,9 @@ const meta = 'Fictional role reversal. ' + c.summary;
 .analysis-sources{margin:.65rem 0;border-block-start:1px solid var(--border)}
 .analysis-sources summary{cursor:pointer;font-weight:740;padding:.42rem 0}
 .analysis-panel:target{outline:3px solid var(--red);outline-offset:3px}
+.comparison-illustration{margin:1rem 0 0;max-width:46rem}
+.comparison-illustration img{display:block;width:100%;height:auto;border:2px solid var(--ink)}
+.comparison-illustration figcaption{color:var(--muted);font:.8rem/1.4 var(--sans);margin-top:.35rem}
 .comparison-reflection{max-width:65ch}
 @media(min-width:59rem){
   .comparison-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.42fr);grid-template-rows:auto 1fr;grid-template-areas:"fiction original analysis" "note note analysis";gap:.8rem 1rem}

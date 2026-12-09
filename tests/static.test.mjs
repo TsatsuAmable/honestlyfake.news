@@ -137,3 +137,16 @@ test('release retains the published Venezuela article and its homepage listing',
   assert.ok(existsSync('dist/cases/venezuela/index.html'), 'Release would remove the published Venezuela article. Keep the approved version until its replacement is approved.');
   assert.ok(home.includes('/cases/venezuela/"'), 'Release homepage lost its published Venezuela story');
 });
+
+test('the Venezuela oil comparison includes the labelled tanker illustration', () => {
+  const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
+  const story = readFileSync('dist/cases/venezuela/index.html', 'utf8');
+  const start = story.indexOf('id="share-rescue"');
+  const end = story.indexOf('</article>', start);
+  assert.ok(start >= 0 && end > start);
+  const row = story.slice(start, end);
+  assert.ok(row.includes('src="' + base + 'illustrations/venezuela-clearance.jpg"'));
+  assert.match(row, /alt="Editorial cartoon[^"]+"/);
+  assert.match(row, /<figcaption>Illustration of the fictional scenario\./);
+  assert.deepEqual([...readFileSync('dist/illustrations/venezuela-clearance.jpg').subarray(0, 3)], [255, 216, 255]);
+});
