@@ -1,0 +1,55 @@
+---
+import Site from '../layouts/Site.astro';
+import pilot from '../../public/methods/cuba-fuel-pilot.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const eligible = pilot.rows.filter(row => row.decision === 'eligible');
+const noFindings = eligible.filter(row => row.result === 'no-supported-finding');
+const drafts = eligible.filter(row => row.result === 'draft-finding');
+const repo = 'https://github.com/TsatsuAmable/honestlyfake.news';
+---
+<Site title="How we choose and check stories | HonestlyFake.news" description="Our rules for choosing stories, testing their framing and recording what didn't make the cut.">
+<main class="methods">
+  <header class="methods-header">
+    <p class="label">Our method · v0.1 pilot</p>
+    <h1>How we choose and check stories</h1>
+    <p>We have a point of view. That’s all the more reason to show you what we looked at, what we passed over, and what could prove us wrong.</p>
+    <nav aria-label="On this page"><a href="#selection">What gets looked at</a><a href="#critique">How we test it</a><a href="#cuba-pilot">See a run</a></nav>
+  </header>
+  <section id="selection">
+    <h2>What gets looked at</h2>
+    <ol>
+      <li><strong>Set the rules before searching.</strong> Record the topic, source list, date window, language, exact queries, and how many results to screen.</li>
+      <li><strong>Check what came back.</strong> Verify dates and access, remove duplicates, and log exclusions. A search filter is a hint, not evidence of eligibility.</li>
+      <li><strong>Don’t select on the verdict.</strong> A story can qualify and still have no material problem. Record exceptions and decisions to stop. Topical runs test the method; to estimate how common a problem is, we would need a separately defined sample.</li>
+    </ol>
+  </section>
+  <section id="critique">
+    <h2>How we test it</h2>
+    <ol>
+      <li><strong>Name the inference.</strong> Link the passage. Separate what the reporter says, what a source says, and what the wording might lead readers to assume.</li>
+      <li><strong>Look for what would undo our reading.</strong> Check the primary evidence, the historical baseline, and the strongest alternative. Separate evidence available at publication from hindsight. Check who benefits, who decides, and what the evidence actually measures.</li>
+      <li><strong>Test the swap.</strong> Keep the relevant conduct, chronology and legal conditions fixed. Explain differences that matter; narrow or drop the swap if they change the answer.</li>
+      <li><strong>Record the result, even when it’s nothing.</strong> Mark a finding supported, disputed, insufficiently evidenced, or no material issue. AI can assist with research and drafts; a human editor checks the exact version before it goes live.</li>
+    </ol>
+    <p><a href={repo + '/blob/main/README.md#5-methods'}>Read the versioned editorial rules and full critique checklist on GitHub</a>.</p>
+  </section>
+  <section id="cuba-pilot">
+    <h2>A run you can inspect</h2>
+    <p><strong>Cuba’s fuel supply, 9–15 February 2026.</strong> A topical test, not a representative sample. We fixed Reuters, AP and Al Jazeera and screened up to five returned links per outlet.</p>
+    <p><strong>{pilot.rows.length} screened · {eligible.length} eligible · {noFindings.length} with no supported finding on this pass · {drafts.length} draft critique.</strong> The draft is not published.</p>
+    <details>
+      <summary>See all {pilot.rows.length} screening decisions</summary>
+      <ul class="screening">{pilot.rows.map(row => <li>
+        <a href={row.url}>{row.title}</a> <span class="outlet">({row.outlet})</span>
+        <p>{row.result === 'draft-finding' ? 'Draft finding, pending review.' : row.result === 'no-supported-finding' ? 'No supported finding on this pass.' : row.reason}{row.result === 'no-supported-finding' && <> {row.reason.replace('No supported finding on the brief screening: ', '')}</>}</p>
+      </li>)}</ul>
+    </details>
+    <p>No overrides were applied. Search rankings can change; the download preserves the screened URLs, their order, the queries and the decision for each.</p>
+    <p><a href={base + 'methods/cuba-fuel-pilot.json'} download>Download the selection log (JSON)</a>.</p>
+  </section>
+</main>
+</Site>
+<style>
+.methods{width:min(48rem,100% - 2rem);margin:auto;padding:clamp(1.4rem,5vw,3rem) 0;overflow-wrap:anywhere}.methods-header{margin-bottom:1.6rem}.methods h1{font:700 clamp(2.45rem,8vw,4.4rem)/.98 var(--serif);letter-spacing:-.045em;margin:.35rem 0 .8rem}.methods nav{display:flex;flex-wrap:wrap;gap:.35rem 1rem}.methods a{color:inherit;text-underline-offset:.18em}.methods section{border-top:2px solid var(--ink);padding:1rem 0;scroll-margin-top:1rem}.methods h2{font:700 clamp(1.5rem,5vw,2rem)/1.1 var(--serif);margin:.2rem 0 .75rem}.methods li{margin:.5rem 0}.methods details{margin:1rem 0;border:1px solid var(--ink);padding:.65rem .9rem;background:var(--blue)}.methods summary{cursor:pointer;font-weight:700;padding:.55rem 0}.screening{padding-left:1.2rem}.screening p{margin:.15rem 0 .55rem}.outlet{font-size:.85em}
+</style>
