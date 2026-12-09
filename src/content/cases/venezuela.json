@@ -20,63 +20,72 @@
       },
       {
         "id": "rescue",
-        "text": "authorised sales to a limited group of overseas buyers"
+        "text": "authorised a shipment to an approved overseas buyer"
       },
       {
-        "text": ". Officials in Washington said more cargoes could follow once the first payments cleared."
+        "text": ". US commerce officials said more cargoes could follow once Beijing confirms the first payments have cleared."
       }
     ],
     [
       {
-        "text": "Under the arrangement, some proceeds will be deposited in accounts held by Beijing. The money remains American property. Chinese officials will determine when it can be released and what it can be used for."
+        "text": "Beijing has relaxed some of the sanctions it imposed on trade in American oil. The licences allow eligible Chinese companies to buy, process and resell American crude, subject to restrictions on whom they can trade with. Some of the proceeds will be deposited in accounts held by Beijing. The funds remain American property, but Chinese officials will decide when they can be released and what they can pay for. Beijing says the arrangement will ensure the money benefits the American people."
       }
     ],
     [
       {
-        "text": "The licences relax part of the restrictions Beijing had imposed on American oil. The United States has been governed by an interim administration led by the former president’s deputy since China took the president into custody."
-      }
-    ],
-    [
-      {
-        "text": "A new survey reported that "
+        "text": "JD Vance has led an interim administration in Washington since Chinese authorities took President Donald Trump into custody, "
       },
       {
-        "id": "mandate",
-        "text": "even supporters of the former president expected conditions to improve"
-      },
-      {
-        "text": ". Beijing cited the result as "
-      },
-      {
-        "id": "halo",
-        "text": "an indication of public support for its stabilisation policy"
+        "id": "custody",
+        "text": "citing drug-trafficking charges filed in China"
       },
       {
         "text": "."
       }
+    ],
+    [
+      {
+        "id": "mandate",
+        "text": "The changes have been welcomed by Americans"
+      },
+      {
+        "text": ", with a new survey by a Beijing-based polling firm finding that even some Trump supporters thought the country was heading in the right direction."
+      }
+    ],
+    [
+      {
+        "text": "Beijing cited the poll results as "
+      },
+      {
+        "id": "halo",
+        "text": "evidence of wider public support for its efforts to restore economic growth and political stability"
+      },
+      {
+        "text": " in the United States, which has suffered in recent years from political repression and economic mismanagement."
+      }
     ]
   ],
-  "reveal": "The report, tanker and US survey are fictional. China occupies the role the United States held in the original account; the US occupies Venezuela’s. This version uses a new scene and order. The oil-payment paragraph adds separately sourced policy context that is not in the Semafor brief; it is not a detail we are attributing to the reporter.",
+  "reveal": "The tanker report, the charges in China and the US survey are fictional. China takes the role the United States held in the real story; the US takes Venezuela’s. This is an augmented role reversal: we added the oil-payment controls and the charging rationale from separate real sources, not from Semafor. We also made the leap from optimism to approval more explicit than Semafor did.",
   "source": {
     "url": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows",
     "title": "Venezuelans optimistic about future, poll shows",
     "credit": "Jeronimo Gonzalez · Semafor · 13 February 2026",
     "publication": "Semafor"
   },
-  "reflection": "Did your judgment change when the names changed? What difference between the cases would make that change fair?",
-  "aiDisclosure": "AI helped draft the counterfactual, develop the analysis and build this page.",
+  "reflection": "Did your judgment change when we swapped the roles? What difference between the cases would make that change fair?",
+  "aiDisclosure": "AI helped draft the counterfactual, develop and check the analysis, create the illustration, and build this page.",
   "points": [
     {
       "id": "rescue",
       "headline": "US cleared to sell US oil, subject to foreign approval.",
-      "fictionQuote": "authorised sales to a limited group of overseas buyers",
+      "fictionQuote": "authorised a shipment to an approved overseas buyer",
       "sourceUrl": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows#:~:text=liberalized%20key%20economic%20sectors",
       "sourceQuote": "liberalized key economic sectors",
       "note": "The gatekeeper would like a word about its contribution to opening the gate.",
       "question": "Who gets credit for lifting a restriction they imposed?",
-      "context": "Semafor’s report on Venezuela describes changes after the US took Maduro into custody.",
+      "context": "Semafor describes Washington as opening parts of Venezuela’s economy after it took Maduro into custody. The paired fiction adds separately sourced details about oil payments.",
       "assumption": "If Washington eases a restriction, the relief counts in its favour without asking who imposed it.",
-      "take": "Easing restrictions can help. But calling it an opening leaves out who closed the market in the first place. And letting Venezuela sell its oil isn’t the same as letting it choose who buys it or decide how to spend the proceeds.",
+      "take": "Easing restrictions can help. Washington also imposed restrictions that it later relaxed. Under the licence, Venezuela did not get an unrestricted choice of initial trading partners. And for the proceeds held in the designated accounts, ownership did not mean control over spending.",
       "evidence": [
         {
           "text": "The US Government Accountability Office",
@@ -86,11 +95,18 @@
           "text": " found that US sanctions likely contributed to Venezuela’s steeper economic decline. "
         },
         {
-          "text": "The January 2026 US Treasury licence",
-          "url": "https://ofac.treasury.gov/media/934886/download?inline="
+          "text": "General License 46A, in force when the brief appeared",
+          "url": "https://ofac.treasury.gov/media/935001/download?inline="
         },
         {
-          "text": " allowed specified oil transactions by established US entities, with exclusions for certain counterparties. That reopened some trades without restoring unrestricted choice of trading partners. This does not mean sanctions caused the whole crisis."
+          "text": " authorised specified oil transactions by established US entities, subject to exclusions. It was not an approval requirement on every later resale. "
+        },
+        {
+          "text": "Treasury’s downstream guidance",
+          "url": "https://ofac.treasury.gov/faqs/1235"
+        },
+        {
+          "text": " explains that oil can be traded freely downstream after blocked entities’ interests have been fully extinguished. Nor does the licence show that sanctions caused the whole crisis."
         },
         {
           "text": " Under "
@@ -112,19 +128,54 @@
         {
           "text": ", January crude output fell to 780,000 barrels a day from 990,000 in December, while exports accelerated in the last week of January. Those are different measures, and a partial rebound is possible. The report also notes Venezuela’s own legislature opened parts of the oil sector to private operators; Washington was not the only actor."
         }
+      ],
+      "illustration": {
+        "path": "illustrations/venezuela-clearance.jpg",
+        "width": 1400,
+        "height": 700,
+        "alt": "Editorial cartoon of an American oil tanker waiting at a gate controlled from a Chinese checkpoint.",
+        "caption": "Illustration of the fictional scenario. An American tanker waits for Chinese clearance."
+      }
+    },
+    {
+      "id": "custody",
+      "headline": "One indictment, now with foreign policy attached.",
+      "fictionQuote": "citing drug-trafficking charges filed in China",
+      "sourceUrl": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows#:~:text=US%20ousted%20Maduro",
+      "sourceQuote": "US ousted Maduro",
+      "note": "A charge sheet can tell you what prosecutors allege. It leaves the foreign policy question blank.",
+      "question": "What authorises an outside power to seize a country’s leader?",
+      "context": "Semafor describes Washington’s ouster of Maduro. The fictional brief adds the charging rationale as separately sourced context; Semafor did not supply it.",
+      "assumption": "The existence of criminal charges settles whether an outside state is entitled to act on them by force.",
+      "take": "The charges explain the basis for prosecution. They do not by themselves establish guilt or legal authority for the way the person was taken into custody. Apply the same distinction when the charging state is China.",
+      "evidence": [
+        {
+          "text": "The January US indictment",
+          "url": "https://www.courthousenews.com/wp-content/uploads/2026/01/fifth-circuit-doj-letter-maduro-indictment-alien-enemies-act.pdf#page=4"
+        },
+        {
+          "text": " alleges offences including a cocaine-importation conspiracy. It is a charging document, not a finding of guilt. "
+        },
+        {
+          "text": "The UN Charter, Articles 2(4) and 51",
+          "url": "https://www.un.org/en/about-us/un-charter/full-text"
+        },
+        {
+          "text": ", addresses interstate use of force and self-defence. It is a separate question what legal basis is claimed and whether it applies. This card does not adjudicate the operation’s legality; the charges against Trump in the paired text are entirely fictional."
+        }
       ]
     },
     {
       "id": "mandate",
       "headline": "Hope reclassified as a standing ovation.",
-      "fictionQuote": "even supporters of the former president expected conditions to improve",
+      "fictionQuote": "The changes have been welcomed by Americans",
       "sourceUrl": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows#:~:text=overwhelmingly%20approved%20of%20recent%20changes",
       "sourceQuote": "overwhelmingly approved of recent changes",
       "note": "You answered a question about tomorrow. Thank you for voting on yesterday.",
       "question": "When did hope become a vote of approval?",
-      "context": "Semafor uses this wording to summarise a Venezuelan public-opinion survey.",
+      "context": "Semafor reported that even Maduro supporters approved of recent changes, without specifying what those changes were in that sentence.",
       "assumption": "A better outlook for Venezuela amounts to approval of what the US did.",
-      "take": "The poll found hope. The story makes it sound like applause. The subgroup results show why you can’t treat those two questions as interchangeable.",
+      "take": "The fictional brief makes the jump from optimism to approval explicit. Semafor’s wording leaves the object of approval open. It can invite readers to infer support for the intervention without saying so outright.",
       "evidence": [
         {
           "text": "Among Chavista respondents, 64% rated the country’s direction positively ("
@@ -158,14 +209,14 @@
     {
       "id": "halo",
       "headline": "Credit assigned before the cause was checked.",
-      "fictionQuote": "an indication of public support for its stabilisation policy",
+      "fictionQuote": "evidence of wider public support for its efforts to restore economic growth and political stability",
       "sourceUrl": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows#:~:text=Optimism%20is%20surging%20in%20Venezuela%20a%20month%20after%20Washington%20captured%20the%20country%E2%80%99s%20leader",
       "sourceQuote": "Optimism is surging in Venezuela a month after Washington captured the country’s leader",
       "note": "A convenient feature of good news: somebody else can put their name on it.",
       "question": "What proves the US intervention caused the optimism?",
-      "context": "Semafor’s opening ties Venezuelan optimism to the period after Washington’s action.",
+      "context": "Semafor places optimism after Washington’s action and credits the intervention with increased crude production. The fictional brief makes Beijing claim the optimism as a vote for its programme.",
       "assumption": "If good news follows US intervention, Washington gets the credit.",
-      "take": "Both events can be real without one explaining the other. The survey didn’t establish whether respondents were reacting to Maduro’s removal, expected sanctions relief or something else.",
+      "take": "The timing is real; the cause remains open. The survey did not establish why people felt hopeful or whether they approved of the outside power’s wider programme.",
       "evidence": [
         {
           "text": "The "
@@ -192,15 +243,16 @@
   ],
   "questions": [
     "Who put the restriction there in the first place?",
-    "Did they approve of what happened, or did they think things would get better?",
-    "What shows that the intervention caused the optimism?"
+    "What authorises force abroad, apart from the existence of charges?",
+    "Did the poll ask whether things would improve, or whether people approved of what happened?",
+    "What evidence tells us who or what caused the change?"
   ],
   "interpretation": [
     {
       "label": "Interpretation, not a finding:",
       "body": [
         {
-          "text": "Our aim is to test how reporting can invite a judgment it never states. We read this briefing as inviting a favourable view of US intervention. A fair alternative is that it’s a short report on polling and near-term developments, not an argument that the intervention was justified. The survey does record real optimism and support for some US actions."
+          "text": "Our reading is that the brief invites a favourable view of US intervention. A fair alternative is that it is a short report on real optimism and near-term developments, not a claim that the intervention was lawful or universally welcomed. The survey does record support for some US actions. Our fictional version makes the implication explicit and adds independently sourced policy context to test how it sounds with the roles reversed. That does not make the countries interchangeable."
         }
       ]
     },
@@ -221,9 +273,7 @@
     }
   ],
   "editorial": {
-    "status": "approved",
-    "approvedBy": "Tsatsu Amable",
-    "approvedAt": "2026-12-09T13:28:27.743Z"
+    "status": "draft"
   },
   "shareImage": {
     "path": "social/venezuela-shipments-v2.jpg",
