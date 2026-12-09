@@ -77,8 +77,9 @@ h1{margin:0;font:700 1.6rem/1.15 var(--serif)}form label{display:block}
   #archive-filters[open]{grid-column:1/-1;justify-self:stretch}
   #archive-filters .facets{display:grid;grid-template-columns:auto minmax(0,1fr);margin:0 0 .5rem}
   #archive-filters .filter-actions{grid-column:2}
+  #archive-filters:not([open]) .facets{display:none}
   .toolbar{gap:.35rem .8rem;padding-bottom:.5rem}
-  .toolbar form{display:flex;flex:1 0 100%;gap:.35rem}
+  .toolbar form{display:flex;flex:1 0 100%;min-width:0;gap:.35rem}
   .toolbar form label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .toolbar input{flex:1;min-width:0}
 }
