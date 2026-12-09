@@ -17,8 +17,14 @@
 .bubble p{margin:0}.bubble strong{font-size:.77rem;text-transform:uppercase;letter-spacing:.06em;margin-right:.3em}.receipt{margin:.65rem 0;max-width:70ch}
 .toolkit{margin:1rem 0 1.5rem;border-top:2px solid var(--comic);padding-top:1rem}.toolkit h3{font:bold 1.6rem var(--serif);margin:0}
 @media(max-width:38rem){.comic-duo .panel{font-size:.96rem} .comic-duo .label{min-height:2.7em}}
+</style><style>
+.brand-header{display:flex;justify-content:flex-start;align-items:center;gap:.9rem clamp(1.25rem,4vw,3.35rem);padding:1.1rem .1rem 1.25rem}
+.brand-header .tag{position:relative;display:inline-block;isolation:isolate;transform:rotate(-3deg);margin:.18rem .23rem .12rem .2rem;border:2px solid var(--comic);border-radius:1.2rem 1rem 1.17rem .95rem;background:var(--yellow);box-shadow:2px 3px 0 var(--comic);padding:.36rem .7rem;color:var(--ink);font:750 clamp(.76rem,2.1vw,.93rem)/1.3 var(--sans);max-width:100%}
+.brand-header .tag::before{content:"";position:absolute;left:-.37rem;top:45%;width:.58rem;height:.58rem;background:var(--yellow);border-left:2px solid var(--comic);border-bottom:2px solid var(--comic);transform:rotate(45deg)}
+.brand-header .tag span{position:relative}
+@media(max-width:34rem){.brand-header{align-items:flex-start;flex-direction:column;gap:.66rem;padding-top:.88rem;padding-bottom:1.13rem}.brand-header .tag{transform:rotate(-2deg)}.brand-header .tag::before{left:1.35rem;top:-.37rem;border-left:2px solid var(--comic);border-top:2px solid var(--comic);border-bottom:0}}
 </style></head><body>
-<header id="top"><div class="logo">honestlyfake<b>.news</b></div><div class="tag">Honestly fake vs. technically true. 😉</div></header>
+<header id="top" class="brand-header"><div class="logo">honestlyfake<b>.news</b></div><div class="tag"><span>Honestly fake vs. technically true. 😉</span></div></header>
 <main><section class="opening" aria-labelledby="headline"><article>
 <p class="label">Fiction · Case 001</p>
 <h1 id="headline">Beijing praised for taking its foot off America’s neck.</h1>
