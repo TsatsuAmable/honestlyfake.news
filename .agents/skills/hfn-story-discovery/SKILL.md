@@ -13,6 +13,8 @@ Produce a reproducible candidate packet or a no-finding record. Discovery identi
 
 **Private candidate packet:** run ID and selection rationale; canonical URL, exact passage locator, author, publication and provenance; newsroom location, region and theme; what it says versus what it may invite; evidence to retrieve; strongest fair alternative reading; limitations. Send it to [Evidence critique](../hfn-evidence-critique/SKILL.md), not the blind reader. **No finding:** preserve counts, exclusions, reasons and coverage gaps. Do not publish or place unpublished material on a public PR.
 
+Use the [editorial source register](../../../docs/media-sources/README.md) to choose a country and newsroom rotation. Distinguish a listed lead from a checked, accessible source.
+
 ## Optional pilot: find topics with Google Trends
 
 For one manual pilot only, fix the country, locally rooted newsroom and theme rotation before opening Trends. For an Africa-focused run, plan coverage across North, West, Central, East and Southern Africa over the rotation; log countries searched, countries with usable reporting, and gaps separately. Do not use Trends to choose which countries count.
