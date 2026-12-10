@@ -1,0 +1,128 @@
+import { expect, test } from '@playwright/test';
+import { readFileSync, readdirSync } from 'node:fs';
+
+const caseDir = new URL('../../src/content/cases/', import.meta.url);
+const art = JSON.parse(readFileSync(new URL('../../src/data/article-art.json', import.meta.url), 'utf8'));
+const published = readdirSync(caseDir).filter(name => name.endsWith('.json')).sort()
+  .map(name => ({
+    slug: name.slice(0, -5),
+    data: JSON.parse(readFileSync(new URL(name, caseDir), 'utf8')),
+  }))
+  .filter(({ data }) => data.editorial.status === 'approved');
+const plainText = parts => parts.map(part => part.text).join('');
+const homepageCard = '[data-case]';
+
+async function expectNoHorizontalScroll(page) {
+  await expect.poll(() => page.evaluate(
+    () => document.documentElement.scrollWidth - innerWidth
+  )).toBeLessThanOrEqual(1);
+}
+
+test('homepage shows its masthead and gets to the stories promptly', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const masthead = page.locator('.brand-sidebar');
+  await expect(masthead.getByRole('link', { name: 'honestlyfake.news' })).toBeVisible();
+  const setup = masthead.getByRole('link', { name: /Honestly fake/ });
+  const payoff = masthead.getByRole('link', { name: /Technically true/ });
+  await expect(setup).toBeVisible();
+  await expect(payoff).toBeVisible();
+  const a = await setup.boundingBox();
+  const b = await payoff.boundingBox();
+  expect(Math.abs(a.y - b.y), 'the two halves of the tagline stay on the same row').toBeLessThan(9);
+
+  const firstCard = page.locator(homepageCard).first();
+  await expect(firstCard.getByRole('heading')).toBeInViewport();
+  const cardTop = (await firstCard.boundingBox()).y;
+  expect(cardTop, 'navigation should not push the first story down').toBeLessThan(isMobile ? 240 : 320);
+
+  if (isMobile) {
+    await expect(page.getByRole('link', { name: /Search & browse/ })).toBeVisible();
+    await expect(page.getByRole('searchbox', { name: 'Find a story' })).toBeHidden();
+  } else {
+    await expect(page.getByRole('searchbox', { name: 'Find a story' })).toBeVisible();
+    const mark = masthead.getByRole('link', { name: 'honestlyfake.news' });
+    const clearance = await mark.evaluate(e => {
+      const range = document.createRange();
+      range.selectNodeContents(e);
+      return e.closest('aside').getBoundingClientRect().right - range.getBoundingClientRect().right;
+    });
+    expect(clearance, 'wordmark must not run into the divider').toBeGreaterThan(8);
+    const bubbleClearance = await masthead.locator('.tag').evaluate(e =>
+      e.closest('aside').getBoundingClientRect().right - e.getBoundingClientRect().right
+    );
+    expect(bubbleClearance, 'the one-line bubble stays clear of the divider').toBeGreaterThan(6);
+  }
+  await expectNoHorizontalScroll(page);
+});
+
+test('archive search finds a story by its real-world subject', async ({ page, isMobile }) => {
+  await page.goto('/');
+  if (isMobile) {
+    await page.getByRole('link', { name: /Search & browse/ }).click();
+    await expect(page).toHaveURL(/\/archive\//);
+    await expect(page.getByLabel('Regions')).toBeHidden();
+    await page.getByText('Filters', { exact: true }).click();
+    await expect(page.getByLabel('Regions')).toBeVisible();
+    await page.getByText('Filters', { exact: true }).click();
+  }
+  const search = page.getByRole('searchbox', { name: isMobile ? 'Search the archive' : 'Find a story' });
+  await search.fill('Chagos');
+  await search.press('Enter');
+  await expect(page).toHaveURL(/\/archive\/\?.*\bq=Chagos/);
+  await expect(page.locator('#arc-status')).toContainText(/stor(?:y|ies) found/i);
+  const match = page.locator('#arc-results a[href="/cases/island-return-agreement/"]');
+  await expect(match).toBeVisible();
+  await expect(match).not.toContainText(/Chagos/i);
+  await expectNoHorizontalScroll(page);
+  await match.click();
+  await expect(page).toHaveURL(/\/cases\/island-return-agreement\//);
+});
+
+for (const { slug, data } of published) {
+  test('shared article layout and comparison links work: ' + slug, async ({ page, isMobile }) => {
+    await page.goto('/cases/' + slug + '/');
+    const opening = page.locator('.opening');
+    await expect(opening.getByRole('heading', { level: 1 })).toHaveText(data.title);
+    await expect(opening.locator('.standfirst')).toHaveText(data.standfirst);
+    await expect(opening.locator('article > p:not(.label):not(.standfirst)'))
+      .toHaveText(data.paragraphs.map(plainText));
+
+    const illustration = art[slug] ?? data.illustration;
+    expect(illustration, 'approved articles have lead art').toBeDefined();
+    const lead = opening.getByRole('img', { name: illustration.alt });
+    await expect(lead).toBeVisible();
+    await expect.poll(() => lead.evaluate(e => e.complete && e.naturalWidth > 0)).toBe(true);
+
+    const comparison = page.locator('details#compare');
+    await expect(comparison.getByRole('heading', { name: 'The original reporting' })).toBeHidden();
+    await comparison.getByText('Compare the stories', { exact: true }).click();
+    await expect(comparison.getByRole('heading', { name: 'The original reporting' })).toBeVisible();
+    for (const { id } of data.points) {
+      await expect(comparison.locator('#share-' + id)).toBeVisible();
+    }
+    const point = data.points[0];
+    const row = comparison.locator('#share-' + point.id);
+    const original = row.locator('.original-panel');
+    const fictional = row.locator('.fictional');
+    const source = original.getByRole('link', { name: /open the original source/ });
+    await expect(source).toHaveAttribute('href', point.sourceUrl);
+    await expect(source).toHaveAttribute('target', '_blank');
+    const left = await fictional.boundingBox();
+    const right = await original.boundingBox();
+    if (isMobile && Math.max(point.fictionQuote.length, point.sourceQuote.length) > 100) {
+      expect(right.y).toBeGreaterThan(left.y);
+    } else {
+      expect(right.x).toBeGreaterThan(left.x);
+    }
+    await fictional.getByRole('link', { name: /highlight this in our story/ }).click();
+    await expect.poll(() => page.evaluate(() => location.hash)).toBe('#the-' + point.id);
+    await expect(page.locator('#the-' + point.id)).toBeInViewport();
+
+    const footer = page.locator('.site-footer-inner');
+    await expect(footer.getByRole('link', { name: 'How we choose and check stories' })).toBeVisible();
+    if (!isMobile) {
+      expect((await footer.boundingBox()).width).toBeGreaterThan((await opening.boundingBox()).width);
+    }
+    await expectNoHorizontalScroll(page);
+  });
+}
