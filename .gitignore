@@ -3,3 +3,6 @@ node_modules/
 dist/
 test-results/
 playwright-report/
+
+# Output of the private editor deployment only
+/dist-editor/
