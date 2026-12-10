@@ -24,7 +24,10 @@ export function toFile(form) {
   }
   if (matched.size !== passages.size) throw new Error('Every marked passage needs a matching comparison.');
   for (const section of [...data.points.map(p => p.evidence), ...(data.interpretation ?? []).map(p => p.body)]) {
-    for (const field of section) if (!field.url) delete field.url;
+    for (const field of section) {
+      field.text ??= '';
+      if (!field.url) delete field.url;
+    }
   }
   for (const key of ['illustration', 'shareImage']) if (!data[key]?.path) delete data[key];
   if (data.illustration && !data.illustration.caption) delete data.illustration.caption;

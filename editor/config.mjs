@@ -20,9 +20,10 @@ const opt = (name, label, widget) => f(name, label, widget, { required: false })
 const group = (name, label, fields, settings) => f(name, label, 'object', { fields, ...settings });
 const list = (name, label, fields, settings) => f(name, label, 'list', { fields, min: 1, ...settings });
 const integer = (name, label) => f(name, label, 'number', { value_type: 'int' });
-const prose = (name, label) => list(name, label, [text('text', 'Text'), opt('url', 'Source URL')]);
+const exactText = (required = true) => f('text', 'Text', 'code', { required, output_code_only: true, allow_language_selection: false });
+const prose = (name, label) => list(name, label, [exactText(false), opt('url', 'Source URL')]);
 const parts = (name, label) => list(name, label, [
-  text('text', 'Text'),
+  exactText(),
   f('id', 'Comparison ID', 'string', { required: false, hint: 'Set only on the exact excerpt. Keep surrounding punctuation and spaces.' }),
 ]);
 export function makeConfig(repo, branch = 'main') {
