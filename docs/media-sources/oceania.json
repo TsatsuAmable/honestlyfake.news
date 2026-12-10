@@ -1,0 +1,258 @@
+{
+  "version": "0.1",
+  "region": "Oceania",
+  "seedDirectories": [
+    "https://pina.com.fj/pina-members/",
+    "https://www.abc.net.au/abc-international-development/state-of-the-media-pacific-region-2025/105003218",
+    "https://canterbury.libguides.com/pacific/newspapers"
+  ],
+  "countries": [
+    {
+      "iso2": "AU",
+      "country": "Australia",
+      "outletLeads": [
+        {
+          "name": "ABC News",
+          "publisherUrl": "https://www.abc.net.au/news",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Guardian Australia",
+          "publisherUrl": "https://www.theguardian.com/au",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10",
+          "note": "Australian newsroom; overseas parent"
+        }
+      ]
+    },
+    {
+      "iso2": "NZ",
+      "country": "New Zealand",
+      "outletLeads": [
+        {
+          "name": "NZ Herald",
+          "publisherUrl": "https://www.nzherald.co.nz/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "TVNZ 1News",
+          "publisherUrl": "https://www.1news.co.nz/",
+          "access": "publisher_indexed",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "FJ",
+      "country": "Fiji",
+      "outletLeads": [
+        {
+          "name": "The Fiji Times",
+          "publisherUrl": "https://www.fijitimes.com.fj/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Fiji Sun",
+          "publisherUrl": "https://fijisun.com.fj/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "PG",
+      "country": "Papua New Guinea",
+      "outletLeads": [
+        {
+          "name": "Post-Courier",
+          "publisherUrl": "https://www.postcourier.com.pg/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "The National",
+          "publisherUrl": "https://www.thenational.com.pg/",
+          "access": "publisher_indexed",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "WS",
+      "country": "Samoa",
+      "outletLeads": [
+        {
+          "name": "Samoa Observer",
+          "publisherUrl": "https://samoaobserver.ws/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Samoa Global News",
+          "publisherUrl": "https://samoaglobalnews.com/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "SB",
+      "country": "Solomon Islands",
+      "outletLeads": [
+        {
+          "name": "Solomon Star",
+          "publisherUrl": "https://www.solomonstarnews.com/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "The Island Sun",
+          "publisherUrl": "https://theislandsun.com.sb/",
+          "access": "publisher_indexed",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "TO",
+      "country": "Tonga",
+      "outletLeads": [
+        {
+          "name": "Matangi Tonga",
+          "publisherUrl": "https://matangitonga.to/",
+          "access": "publisher_indexed",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Talanoa ‘o Tonga",
+          "publisherUrl": "https://talanoaotonga.to",
+          "access": "directory_listed"
+        },
+        {
+          "name": "Tonga Broadcasting Commission",
+          "publisherUrl": "https://tbc.to/en/category/latest-news/",
+          "access": "publisher_indexed",
+          "checkedOn": "2026-12-10",
+          "note": "public broadcaster"
+        }
+      ]
+    },
+    {
+      "iso2": "VU",
+      "country": "Vanuatu",
+      "outletLeads": [
+        {
+          "name": "Vanuatu Daily Post",
+          "publisherUrl": "https://dailypost.vu/",
+          "access": "directory_listed"
+        },
+        {
+          "name": "VBTC",
+          "publisherUrl": "https://vbtc.vu/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10",
+          "note": "public broadcaster"
+        }
+      ]
+    },
+    {
+      "iso2": "PW",
+      "country": "Palau",
+      "outletLeads": [
+        {
+          "name": "Island Times",
+          "publisherUrl": "https://islandtimes.org/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Tia Belau",
+          "publisherUrl": "https://www.tiabelaunews.com/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "KI",
+      "country": "Kiribati",
+      "outletLeads": [
+        {
+          "name": "Tungaru Press",
+          "publisherUrl": "https://www.tungarupress.com/channels/local-news",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Radio Kiribati",
+          "access": "broadcast_only",
+          "note": "official service; article feed not verified"
+        }
+      ]
+    },
+    {
+      "iso2": "FM",
+      "country": "Federated States of Micronesia",
+      "outletLeads": [
+        {
+          "name": "The Kaselehlie Press",
+          "publisherUrl": "https://kpress.fm/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Yap State Radio V6AI/KUTE",
+          "access": "broadcast_only",
+          "note": "government service; article feed not verified"
+        }
+      ]
+    },
+    {
+      "iso2": "MH",
+      "country": "Marshall Islands",
+      "outletLeads": [
+        {
+          "name": "The Marshall Islands Journal",
+          "publisherUrl": "https://marshallislandsjournal.com/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Radio Marshalls V7AB",
+          "access": "broadcast_only",
+          "note": "government service; article feed not verified"
+        }
+      ]
+    },
+    {
+      "iso2": "NR",
+      "country": "Nauru",
+      "outletLeads": [
+        {
+          "name": "Naoero Bulletin",
+          "publisherUrl": "https://www.nauru.gov.nr/government-information-office/naoero-bulletin/naoero-bulletin-2026.aspx",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10",
+          "note": "official bulletin, not independent"
+        }
+      ],
+      "note": "No distinct second newsroom verified"
+    },
+    {
+      "iso2": "TV",
+      "country": "Tuvalu",
+      "outletLeads": [
+        {
+          "name": "Tuvalu Broadcasting Corporation",
+          "access": "broadcast_only",
+          "note": "PINA listing; no article feed verified"
+        }
+      ],
+      "note": "PACMAS country report identifies national broadcaster as sole domestic media in 2024 fieldwork"
+    }
+  ],
+  "otherAreas": []
+}

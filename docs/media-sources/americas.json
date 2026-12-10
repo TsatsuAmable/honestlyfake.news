@@ -1,0 +1,654 @@
+{
+  "version": "0.1",
+  "region": "Americas",
+  "seedDirectories": [
+    "https://directorio.sembramedia.org/",
+    "https://guides.library.cornell.edu/caribbeanstudies/newspapers"
+  ],
+  "countries": [
+    {
+      "iso2": "CA",
+      "country": "Canada",
+      "outletLeads": [
+        {
+          "name": "The Globe and Mail",
+          "publisherUrl": "https://www.theglobeandmail.com/",
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "The Narwhal",
+          "publisherUrl": "https://thenarwhal.ca/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "US",
+      "country": "United States",
+      "outletLeads": [
+        {
+          "name": "ProPublica",
+          "publisherUrl": "https://www.propublica.org/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Associated Press",
+          "publisherUrl": "https://apnews.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10",
+          "note": "wire; verify producing desk"
+        }
+      ]
+    },
+    {
+      "iso2": "MX",
+      "country": "Mexico",
+      "outletLeads": [
+        {
+          "name": "Animal Político",
+          "publisherUrl": "https://animalpolitico.com/",
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10",
+          "note": "redirected to Grupo Animal"
+        },
+        {
+          "name": "Proceso",
+          "publisherUrl": "https://www.proceso.com.mx/",
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "BZ",
+      "country": "Belize",
+      "outletLeads": [
+        {
+          "name": "Amandala",
+          "publisherUrl": "https://amandala.com.bz/",
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "News 5 Belize",
+          "publisherUrl": "https://edition.channel5belize.com/",
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "CR",
+      "country": "Costa Rica",
+      "outletLeads": [
+        {
+          "name": "Delfino.cr",
+          "publisherUrl": "https://delfino.cr/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Semanario Universidad",
+          "publisherUrl": "https://semanariouniversidad.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "SV",
+      "country": "El Salvador",
+      "outletLeads": [
+        {
+          "name": "El Diario de Hoy",
+          "publisherUrl": "https://www.elsalvador.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "GatoEncerrado",
+          "publisherUrl": "https://gatoencerrado.news/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "La Prensa Gráfica",
+          "publisherUrl": "https://www.laprensagrafica.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "GT",
+      "country": "Guatemala",
+      "outletLeads": [
+        {
+          "name": "Prensa Libre",
+          "publisherUrl": "https://www.prensalibre.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Plaza Pública",
+          "publisherUrl": "https://www.plazapublica.com.gt/",
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "HN",
+      "country": "Honduras",
+      "outletLeads": [
+        {
+          "name": "El Heraldo",
+          "publisherUrl": "https://www.elheraldo.hn/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Contracorriente",
+          "publisherUrl": "https://contracorriente.red/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "NI",
+      "country": "Nicaragua",
+      "outletLeads": [
+        {
+          "name": "Confidencial",
+          "publisherUrl": "https://confidencial.digital/",
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10",
+          "note": "Nicaraguan-rooted; exiled"
+        },
+        {
+          "name": "La Prensa",
+          "publisherUrl": "https://www.laprensani.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10",
+          "note": "Nicaraguan-rooted; exiled"
+        }
+      ]
+    },
+    {
+      "iso2": "PA",
+      "country": "Panama",
+      "outletLeads": [
+        {
+          "name": "La Prensa",
+          "publisherUrl": "https://www.prensa.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "La Estrella de Panamá",
+          "publisherUrl": "https://www.laestrella.com.pa/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "AG",
+      "country": "Antigua and Barbuda",
+      "outletLeads": [
+        {
+          "name": "Antigua Observer",
+          "publisherUrl": "https://antiguaobserver.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Antigua News Room",
+          "publisherUrl": "https://antiguanewsroom.com/",
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "BS",
+      "country": "Bahamas",
+      "outletLeads": [
+        {
+          "name": "The Tribune",
+          "publisherUrl": "https://www.tribune242.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "The Nassau Guardian",
+          "publisherUrl": "https://www.thenassauguardian.com/",
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "BB",
+      "country": "Barbados",
+      "outletLeads": [
+        {
+          "name": "Barbados Today",
+          "publisherUrl": "https://barbadostoday.bb/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Nation News",
+          "publisherUrl": "https://nationnews.com/",
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "CU",
+      "country": "Cuba",
+      "outletLeads": [
+        {
+          "name": "Periodismo de Barrio",
+          "publisherUrl": "https://periodismodebarrio.org/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "14ymedio",
+          "publisherUrl": "https://www.14ymedio.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10",
+          "note": "verify the current producing desk"
+        }
+      ]
+    },
+    {
+      "iso2": "DM",
+      "country": "Dominica",
+      "outletLeads": [
+        {
+          "name": "Dominica News Online",
+          "publisherUrl": "https://dominicanewsonline.com/",
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "EmoNews",
+          "publisherUrl": "https://emonewsdm.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "DO",
+      "country": "Dominican Republic",
+      "outletLeads": [
+        {
+          "name": "Diario Libre",
+          "publisherUrl": "https://www.diariolibre.com/",
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10",
+          "note": "US edition redirected"
+        },
+        {
+          "name": "Listín Diario",
+          "publisherUrl": "https://listindiario.com/",
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "GD",
+      "country": "Grenada",
+      "outletLeads": [
+        {
+          "name": "NOW Grenada",
+          "publisherUrl": "https://nowgrenada.com/",
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "The New Today",
+          "publisherUrl": "https://www.thenewtodaygrenada.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "HT",
+      "country": "Haiti",
+      "outletLeads": [
+        {
+          "name": "Le Nouvelliste",
+          "publisherUrl": "https://lenouvelliste.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "AyiboPost",
+          "publisherUrl": "https://ayibopost.com/",
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "JM",
+      "country": "Jamaica",
+      "outletLeads": [
+        {
+          "name": "The Gleaner",
+          "publisherUrl": "https://jamaica-gleaner.com/",
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Jamaica Observer",
+          "publisherUrl": "https://www.jamaicaobserver.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "KN",
+      "country": "Saint Kitts and Nevis",
+      "outletLeads": [
+        {
+          "name": "The St Kitts Nevis Observer",
+          "publisherUrl": "https://www.thestkittsnevisobserver.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "SKNVibes",
+          "publisherUrl": "https://www.sknvibes.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "LC",
+      "country": "Saint Lucia",
+      "outletLeads": [
+        {
+          "name": "St. Lucia Times",
+          "publisherUrl": "https://stluciatimes.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "The Voice",
+          "publisherUrl": "https://thevoiceslu.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "VC",
+      "country": "Saint Vincent and the Grenadines",
+      "outletLeads": [
+        {
+          "name": "iWitness News",
+          "publisherUrl": "https://www.iwnsvg.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "St Vincent Times",
+          "publisherUrl": "https://www.stvincenttimes.com/",
+          "access": "publisher_indexed",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "TT",
+      "country": "Trinidad and Tobago",
+      "outletLeads": [
+        {
+          "name": "Trinidad Express",
+          "publisherUrl": "https://trinidadexpress.com/",
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Trinidad and Tobago Guardian",
+          "publisherUrl": "https://guardian.co.tt/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "AR",
+      "country": "Argentina",
+      "outletLeads": [
+        {
+          "name": "elDiarioAR",
+          "publisherUrl": "https://www.eldiarioar.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Chequeado",
+          "publisherUrl": "https://chequeado.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "BO",
+      "country": "Bolivia",
+      "outletLeads": [
+        {
+          "name": "El Deber",
+          "publisherUrl": "https://eldeber.com.bo/",
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Agencia de Noticias Fides",
+          "publisherUrl": "https://www.noticiasfides.com/",
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "BR",
+      "country": "Brazil",
+      "outletLeads": [
+        {
+          "name": "Agência Pública",
+          "publisherUrl": "https://apublica.org/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Folha de S.Paulo",
+          "publisherUrl": "https://www.folha.uol.com.br/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "CL",
+      "country": "Chile",
+      "outletLeads": [
+        {
+          "name": "CIPER",
+          "publisherUrl": "https://www.ciperchile.cl/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "La Tercera",
+          "publisherUrl": "https://www.latercera.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "CO",
+      "country": "Colombia",
+      "outletLeads": [
+        {
+          "name": "La Silla Vacía",
+          "publisherUrl": "https://www.lasillavacia.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "El Espectador",
+          "publisherUrl": "https://www.elespectador.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "EC",
+      "country": "Ecuador",
+      "outletLeads": [
+        {
+          "name": "Primicias",
+          "publisherUrl": "https://www.primicias.ec/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "GK",
+          "publisherUrl": "https://gk.city/",
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "GY",
+      "country": "Guyana",
+      "outletLeads": [
+        {
+          "name": "Kaieteur News",
+          "publisherUrl": "https://kaieteurnewsonline.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "INews Guyana",
+          "publisherUrl": "https://inewsguyana.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "PY",
+      "country": "Paraguay",
+      "outletLeads": [
+        {
+          "name": "ABC Color",
+          "publisherUrl": "https://www.abc.com.py/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Última Hora",
+          "publisherUrl": "https://www.ultimahora.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "PE",
+      "country": "Peru",
+      "outletLeads": [
+        {
+          "name": "OjoPúblico",
+          "publisherUrl": "https://ojo-publico.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10",
+          "note": "individual stories may require sign-in"
+        },
+        {
+          "name": "IDL-Reporteros",
+          "publisherUrl": "https://www.idl-reporteros.pe/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "SR",
+      "country": "Suriname",
+      "outletLeads": [
+        {
+          "name": "de Ware Tijd",
+          "publisherUrl": "https://dwtonline.com/",
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Starnieuws",
+          "publisherUrl": "https://www.starnieuws.sr/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "UY",
+      "country": "Uruguay",
+      "outletLeads": [
+        {
+          "name": "la diaria",
+          "publisherUrl": "https://ladiaria.com.uy/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Brecha",
+          "publisherUrl": "https://brecha.com.uy/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "VE",
+      "country": "Venezuela",
+      "outletLeads": [
+        {
+          "name": "Efecto Cocuyo",
+          "publisherUrl": "https://efectococuyo.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "TalCual",
+          "publisherUrl": "https://talcualdigital.com/",
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    }
+  ],
+  "otherAreas": []
+}

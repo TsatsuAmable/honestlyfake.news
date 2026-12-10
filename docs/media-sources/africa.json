@@ -1,0 +1,942 @@
+{
+  "version": "0.1",
+  "scope": "African UN member states; separate coverage gap for Western Sahara",
+  "taxonomy": "UN M49 subregions; Central means Middle Africa",
+  "seedDirectories": [
+    "https://www.africafrontpage.com/sources",
+    "https://allafrica.com/list/publisher/editorial/editorial/type/pub.html"
+  ],
+  "taxonomySource": "https://unstats.un.org/unsd/methodology/m49/overview/",
+  "countries": [
+    {
+      "iso2": "DZ",
+      "country": "Algeria",
+      "subregion": "North",
+      "outletLeads": [
+        {
+          "name": "TSA",
+          "publisherUrl": "https://www.tsa-algerie.com/",
+          "languages": [
+            "fr"
+          ],
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "El Khabar",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "EG",
+      "country": "Egypt",
+      "subregion": "North",
+      "outletLeads": [
+        {
+          "name": "Mada Masr",
+          "publisherUrl": "https://www.madamasr.com/en",
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Al-Masry Al-Youm",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "LY",
+      "country": "Libya",
+      "subregion": "North",
+      "outletLeads": [
+        {
+          "name": "Al Wasat",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "The Libya Observer",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "MA",
+      "country": "Morocco",
+      "subregion": "North",
+      "outletLeads": [
+        {
+          "name": "TelQuel",
+          "publisherUrl": "https://telquel.ma/",
+          "languages": [
+            "fr"
+          ],
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Hespress Arabic",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "SD",
+      "country": "Sudan",
+      "subregion": "North",
+      "outletLeads": [
+        {
+          "name": "Ayin Network",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Radio Dabanga",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "TN",
+      "country": "Tunisia",
+      "subregion": "North",
+      "outletLeads": [
+        {
+          "name": "Inkyfada",
+          "publisherUrl": "https://inkyfada.com/en/",
+          "languages": [
+            "en",
+            "fr",
+            "ar"
+          ],
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Mosaïque FM",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "BJ",
+      "country": "Benin",
+      "subregion": "West",
+      "outletLeads": [
+        {
+          "name": "Banouto",
+          "publisherUrl": "https://www.banouto.bj/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "La Nouvelle Tribune",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "BF",
+      "country": "Burkina Faso",
+      "subregion": "West",
+      "outletLeads": [
+        {
+          "name": "Lefaso.net",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Burkina24",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "CV",
+      "country": "Cabo Verde",
+      "subregion": "West",
+      "outletLeads": [
+        {
+          "name": "Expresso das Ilhas",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Balai Cabo Verde",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "CI",
+      "country": "Côte d’Ivoire",
+      "subregion": "West",
+      "outletLeads": [
+        {
+          "name": "Fraternité Matin",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Linfodrome",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "GM",
+      "country": "The Gambia",
+      "subregion": "West",
+      "outletLeads": [
+        {
+          "name": "The Point",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Foroyaa",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "GH",
+      "country": "Ghana",
+      "subregion": "West",
+      "outletLeads": [
+        {
+          "name": "Citi Newsroom",
+          "publisherUrl": "https://www.citinewsroom.com/",
+          "languages": [
+            "en"
+          ],
+          "access": "article_readable_listing_blocked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "MyJoyOnline",
+          "publisherUrl": "https://www.myjoyonline.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "GN",
+      "country": "Guinea",
+      "subregion": "West",
+      "outletLeads": [
+        {
+          "name": "Guinéenews",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Africaguinée",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "GW",
+      "country": "Guinea-Bissau",
+      "subregion": "West",
+      "outletLeads": [
+        {
+          "name": "O Democrata",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Agência de Notícias da Guiné",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "LR",
+      "country": "Liberia",
+      "subregion": "West",
+      "outletLeads": [
+        {
+          "name": "FrontPage Africa",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Daily Observer",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "ML",
+      "country": "Mali",
+      "subregion": "West",
+      "outletLeads": [
+        {
+          "name": "Studio Tamani",
+          "publisherUrl": "https://www.studiotamani.org/",
+          "languages": [
+            "fr",
+            "bm",
+            "son",
+            "ff",
+            "tmh"
+          ],
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Journal du Mali",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "MR",
+      "country": "Mauritania",
+      "subregion": "West",
+      "outletLeads": [
+        {
+          "name": "Sahara Médias",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Le Calame",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "NE",
+      "country": "Niger",
+      "subregion": "West",
+      "outletLeads": [
+        {
+          "name": "Studio Kalangou",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "ActuNiger",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "NG",
+      "country": "Nigeria",
+      "subregion": "West",
+      "outletLeads": [
+        {
+          "name": "Premium Times",
+          "publisherUrl": "https://www.premiumtimesng.com/",
+          "languages": [
+            "en"
+          ],
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Daily Trust",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "SN",
+      "country": "Senegal",
+      "subregion": "West",
+      "outletLeads": [
+        {
+          "name": "Agence de Presse Sénégalaise",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Dakaractu",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Leral.net",
+          "publisherUrl": "https://www.leral.net/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "SL",
+      "country": "Sierra Leone",
+      "subregion": "West",
+      "outletLeads": [
+        {
+          "name": "Sierraloaded",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "The Calabash Newspaper",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "TG",
+      "country": "Togo",
+      "subregion": "West",
+      "outletLeads": [
+        {
+          "name": "iciLome",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Togo First",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "AO",
+      "country": "Angola",
+      "subregion": "Central",
+      "outletLeads": [
+        {
+          "name": "Novo Jornal",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "ANGOP",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "CM",
+      "country": "Cameroon",
+      "subregion": "Central",
+      "outletLeads": [
+        {
+          "name": "Cameroon News Agency",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Journal du Cameroun",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "CF",
+      "country": "Central African Republic",
+      "subregion": "Central",
+      "outletLeads": [
+        {
+          "name": "Radio Ndeke Luka",
+          "publisherUrl": "https://www.radiondekeluka.org/",
+          "languages": [
+            "fr",
+            "sg"
+          ],
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Corbeau News Centrafrique",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "TD",
+      "country": "Chad",
+      "subregion": "Central",
+      "outletLeads": [
+        {
+          "name": "Tchadinfos",
+          "publisherUrl": "https://tchadinfos.com/",
+          "languages": [
+            "fr"
+          ],
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Alwihda Info",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "CG",
+      "country": "Republic of the Congo",
+      "subregion": "Central",
+      "outletLeads": [
+        {
+          "name": "Les Dépêches de Brazzaville",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Vox Congo",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "CD",
+      "country": "Democratic Republic of the Congo",
+      "subregion": "Central",
+      "outletLeads": [
+        {
+          "name": "Actualite.cd",
+          "publisherUrl": "https://actualite.cd/",
+          "languages": [
+            "fr"
+          ],
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Radio Okapi",
+          "publisherUrl": "https://www.radiookapi.net/",
+          "languages": [
+            "fr"
+          ],
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "GQ",
+      "country": "Equatorial Guinea",
+      "subregion": "Central",
+      "outletLeads": [
+        {
+          "name": "Ahora EG",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Guinea Ecuatorial Press",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "GA",
+      "country": "Gabon",
+      "subregion": "Central",
+      "outletLeads": [
+        {
+          "name": "Gabon Media Time",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Gabonreview",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "ST",
+      "country": "São Tomé and Príncipe",
+      "subregion": "Central",
+      "outletLeads": [
+        {
+          "name": "Téla Nón",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "STP-Press",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "BI",
+      "country": "Burundi",
+      "subregion": "East",
+      "outletLeads": [
+        {
+          "name": "Iwacu",
+          "publisherUrl": "https://www.iwacu-burundi.org/",
+          "languages": [
+            "fr"
+          ],
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Yaga Burundi",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "KM",
+      "country": "Comoros",
+      "subregion": "East",
+      "outletLeads": [
+        {
+          "name": "Al-Watwan",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "HabariZaComores",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "DJ",
+      "country": "Djibouti",
+      "subregion": "East",
+      "outletLeads": [
+        {
+          "name": "La Nation",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Human Village",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "ER",
+      "country": "Eritrea",
+      "subregion": "East",
+      "outletLeads": [
+        {
+          "name": "Shabait",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Awate",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "ET",
+      "country": "Ethiopia",
+      "subregion": "East",
+      "outletLeads": [
+        {
+          "name": "Addis Standard",
+          "publisherUrl": "https://en.addisstandard.com/",
+          "languages": [
+            "en"
+          ],
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Capital Ethiopia",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "KE",
+      "country": "Kenya",
+      "subregion": "East",
+      "outletLeads": [
+        {
+          "name": "Daily Nation",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Taifa Leo",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "MG",
+      "country": "Madagascar",
+      "subregion": "East",
+      "outletLeads": [
+        {
+          "name": "L’Express de Madagascar",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "2424.mg",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "MW",
+      "country": "Malawi",
+      "subregion": "East",
+      "outletLeads": [
+        {
+          "name": "Nation Online",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Times 360",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "MU",
+      "country": "Mauritius",
+      "subregion": "East",
+      "outletLeads": [
+        {
+          "name": "L’Express Maurice",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Le Mauricien",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "MZ",
+      "country": "Mozambique",
+      "subregion": "East",
+      "outletLeads": [
+        {
+          "name": "O País",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Carta de Moçambique",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "RW",
+      "country": "Rwanda",
+      "subregion": "East",
+      "outletLeads": [
+        {
+          "name": "IGIHE",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "The New Times",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "SC",
+      "country": "Seychelles",
+      "subregion": "East",
+      "outletLeads": [
+        {
+          "name": "Seychelles Nation",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Seychelles News Agency",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "SO",
+      "country": "Somalia",
+      "subregion": "East",
+      "outletLeads": [
+        {
+          "name": "Goobjoog",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Horseed Media",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "SS",
+      "country": "South Sudan",
+      "subregion": "East",
+      "outletLeads": [
+        {
+          "name": "Eye Radio",
+          "publisherUrl": "https://eyeradio.org/",
+          "languages": [
+            "en"
+          ],
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Radio Tamazuj",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "TZ",
+      "country": "Tanzania",
+      "subregion": "East",
+      "outletLeads": [
+        {
+          "name": "The Citizen",
+          "publisherUrl": "https://www.thecitizen.co.tz/tanzania",
+          "languages": [
+            "en"
+          ],
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Mwananchi",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "UG",
+      "country": "Uganda",
+      "subregion": "East",
+      "outletLeads": [
+        {
+          "name": "Daily Monitor",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "The Observer",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "ZM",
+      "country": "Zambia",
+      "subregion": "East",
+      "outletLeads": [
+        {
+          "name": "News Diggers",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Zambia Monitor",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "ZW",
+      "country": "Zimbabwe",
+      "subregion": "East",
+      "outletLeads": [
+        {
+          "name": "NewsDay",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Centre for Innovation and Technology",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "BW",
+      "country": "Botswana",
+      "subregion": "South",
+      "outletLeads": [
+        {
+          "name": "Mmegi",
+          "publisherUrl": "https://www.mmegi.bw/",
+          "languages": [
+            "en"
+          ],
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "The Botswana Gazette",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "SZ",
+      "country": "Eswatini",
+      "subregion": "South",
+      "outletLeads": [
+        {
+          "name": "Times of Eswatini",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Eswatini Observer",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "LS",
+      "country": "Lesotho",
+      "subregion": "South",
+      "outletLeads": [
+        {
+          "name": "Newsday Lesotho",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Public Eye",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "NA",
+      "country": "Namibia",
+      "subregion": "South",
+      "outletLeads": [
+        {
+          "name": "The Namibian",
+          "publisherUrl": "https://www.namibian.com.na/",
+          "languages": [
+            "en"
+          ],
+          "access": "access_not_verified",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "The Brief",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "ZA",
+      "country": "South Africa",
+      "subregion": "South",
+      "outletLeads": [
+        {
+          "name": "GroundUp",
+          "publisherUrl": "https://groundup.org.za/",
+          "languages": [
+            "en"
+          ],
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Daily Maverick",
+          "publisherUrl": "https://www.dailymaverick.co.za/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    }
+  ],
+  "otherAreas": [
+    {
+      "iso2": "EH",
+      "area": "Western Sahara",
+      "subregion": "North",
+      "outletLeads": [],
+      "note": "Track separately; source attribution and newsroom base need verification."
+    }
+  ],
+  "region": "Africa"
+}
