@@ -13,6 +13,18 @@ const cases = readdirSync(dir).filter(f => f.endsWith('.json')).map(f => ({
 }));
 const visible = data => preview || data.editorial.status === 'approved';
 
+test('rendered pages link to the speech-bubble favicon under the site base', () => {
+  const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
+  const iconTag = `<link rel="icon" type="image/svg+xml" href="${base}favicon.svg">`;
+  const pages = ['index.html', 'archive/index.html', 'methods/index.html',
+    ...cases.filter(({ data }) => visible(data)).map(({ slug }) => `cases/${slug}/index.html`)];
+  for (const page of pages) {
+    const head = readFileSync(`dist/${page}`, 'utf8').split('</head>')[0];
+    assert.ok(head.includes(iconTag), `Missing favicon in ${page}`);
+  }
+  assert.match(readFileSync('dist/favicon.svg', 'utf8'), /<svg[^>]*viewBox="0 0 32 32"/);
+});
+
 test('homepage keeps the reveal inside the story', () => {
   assert.match(home, /<h1[^>]*>News from a parallel universe near you<\/h1>/);
   assert.doesNotMatch(home, /Same story\.|Different names\.|>Venezuela<|Semafor|role reversal/i);
