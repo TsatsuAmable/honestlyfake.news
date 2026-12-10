@@ -4,7 +4,7 @@ This repo is a static Astro publication. Add one file under `src/content/cases/<
 
 ## Editorial workflow
 
-Use these in order; stop when a stage returns no finding, hold, or abstain. Carry the source packet privately and keep it out of the blind reader's context.
+Use the [editorial director skill](.agents/skills/hfn-editorial-director/SKILL.md) to coordinate on-demand or scheduled runs. Use these in order; stop when a stage returns no finding, hold, or abstain. Carry the source packet privately and keep it out of the blind reader's context.
 
 1. [Story discovery](.agents/skills/hfn-story-discovery/SKILL.md)
 2. [Evidence critique](.agents/skills/hfn-evidence-critique/SKILL.md)
