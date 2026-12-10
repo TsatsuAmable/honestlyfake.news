@@ -134,6 +134,14 @@ test('plain share text leads with the article or card headline', () => {
   }
 });
 
+test('public methods expose the selection, evidence and detached-share safeguards', () => {
+  const html = readFileSync('dist/methods/index.html', 'utf8');
+  for (const id of ['consistency', 'evidence-before-fiction', 'fiction-in-shares']) {
+    assert.ok(html.includes('id="' + id + '"'), id);
+    assert.ok(html.includes('href="#' + id + '"'), id + ' navigation');
+  }
+  assert.match(html, /We have not yet demonstrated that we apply the same standards across political targets/);
+});
 test('public methods explain selection and critique and link a reproducible pilot record', () => {
   const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
   assert.ok(home.includes('href="' + base + 'methods/"'));

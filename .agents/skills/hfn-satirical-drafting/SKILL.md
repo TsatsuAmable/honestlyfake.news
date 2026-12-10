@@ -28,6 +28,8 @@ Choose the clearer, better-grounded plan. If both work, prefer one not used rece
 - **Compare:** Pair short, sufficiently contextual passages with exact source links. Keep the sharper line here, aimed at the framing, not the people affected. Separate what is said from what is implied, and name material differences.
 - **Evidence:** Use a straight question, a concise interpretation, linked facts, the best objection and the remaining uncertainty. Follow the [case playbook](../../../docs/case-playbook.md) and preserve established anchors.
 
+Before handoff complete the [fact–fiction ledger](../../../docs/editorial-guardrails.md#3-keep-a-ledger-of-what-we-invented): document each material addition and what it changes, especially fabricated polling, attribution and charges involving real people. Do not let extra emotional weight carry the critique. If a swap changes relevant jurisdiction or authority, qualify or remove it. Include the standalone fiction cue in draft share assets.
+
 **Private handoff:** Return the draft with `editorial.status: "draft"`, accurate AI disclosure, both plans and the fact–fiction ledger. For the [reviewer](../hfn-satire-review/SKILL.md), give the coordinator an Opening packet containing **only** the actual fiction cue, headline, standfirst and brief. Keep the comparison, finding and evidence separate until the cold read is frozen. Do not approve or publish.
 
 **Practice:** Turning the same podium speech into an invoice is a format change, not necessarily an engine change. Try following a payment instead; verify every real dependency before using it.

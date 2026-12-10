@@ -46,6 +46,8 @@ Use a separate evidence reviewer where available; otherwise the coordinator may 
 
 A reviewer not laughing is not a reason to fail a piece. A cold reader need not guess the original story or repeat the editor’s phrasing. If a readable narrative is possible but a key implication is unsupportable, fix the claim rather than recruiting a more sympathetic reader.
 
+Before recommending release, use the [detached-share gate](../../../docs/editorial-guardrails.md#4-review-what-can-travel-alone). Inspect the actual image, card, excerpt and representative phone-size crops without the page; put an explicit fiction cue on any detached asset showing a serious invented allegation involving a real person. A missing or clipped cue means hold that asset. Record the inspected surfaces and result; if assets were not supplied, mark the release check pending. Do not mistake a clean cold read for evidence of reader response or comparative neutrality.
+
 ## Save the review privately
 
 Record: draft revision; whether the cold reader was isolated; frozen cold-read response; material inference and exact line; supporting and contrary evidence with locators; reviewer independence; verdict; next action. Retain only necessary excerpts. Do not post unpublished copy, review packets, private evidence or notes to a public PR. Do not change approval metadata, merge, publish, deploy or share to social. Only the owner can approve the exact draft for release.

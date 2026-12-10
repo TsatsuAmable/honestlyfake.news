@@ -13,6 +13,8 @@ Use the [editorial director skill](.agents/skills/hfn-editorial-director/SKILL.m
 
 ## Editorial rules
 
+Apply the [editorial guardrails](docs/editorial-guardrails.md) to every new or materially revised case. The original-source finding must survive the removal of the fiction; check each detached share asset before release.
+
 - Start with the source, the actual underlying evidence and a good-faith rival reading. Log provenance and omissions, not what you think a reporter privately intended.
 - Choose the satirical device to fit the framing problem. Actor inversion is one option, alongside scale contrast, chronology, bureaucratic translation and genre parody. Use original fictional prose and preserve a clear fiction boundary on the site, in article metadata and in share copy.
 - Run the [satire reviewer skill](.agents/skills/hfn-satire-review/SKILL.md) for new or materially revised copy. Cold-read the headline, deck and brief before seeing the source. Give the reader a concrete predicament and let the scene make the point on its own. The deck should draw the reader into the story, not explain the joke. The reveal should clarify what was invented and credit the source, without a mandatory explanation of the device.

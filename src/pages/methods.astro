@@ -11,10 +11,10 @@ const repo = 'https://github.com/TsatsuAmable/honestlyfake.news';
 <Site title="How we choose and check stories | HonestlyFake.news" description="Our rules for choosing stories, testing their framing and recording what didn't make the cut.">
 <main class="methods">
   <header class="methods-header">
-    <p class="label">Our method · v0.1 pilot</p>
+    <p class="label">Our method · v0.2</p>
     <h1>How we choose and check stories</h1>
     <p>We have a point of view. That’s all the more reason to show you what we looked at, what we passed over, and what could prove us wrong.</p>
-    <nav aria-label="On this page"><a href="#selection">What gets looked at</a><a href="#critique">How we test it</a><a href="#cuba-pilot">See a run</a></nav>
+    <nav aria-label="On this page"><a href="#selection">What gets looked at</a><a href="#consistency">Consistency</a><a href="#critique">How we test it</a><a href="#evidence-before-fiction">Satire and evidence</a><a href="#fiction-in-shares">Sharing</a><a href="#cuba-pilot">See a run</a></nav>
   </header>
   <section id="selection">
     <h2>What gets looked at</h2>
@@ -24,15 +24,29 @@ const repo = 'https://github.com/TsatsuAmable/honestlyfake.news';
       <li><strong>Don’t select on the verdict.</strong> A story can qualify and still have no material problem. Record exceptions and decisions to stop. Topical runs test the method; to estimate how common a problem is, we would need a separately defined sample.</li>
     </ol>
   </section>
+  <section id="consistency">
+    <h2>Do we apply the same test?</h2>
+    <p>We have not yet demonstrated that we apply the same standards across political targets. A wider map of newsrooms helps us find different stories, but it does not answer that question.</p>
+    <p>For a comparison audit, we will fix the claim types, date window, sources and matching rules before looking at the results. We will test coverage that favours different governments or institutions, including ones our own viewpoint might give a pass. We will report what we considered, where cases were not comparable, and where no critique held up. The Cuba log below is a topical pilot, not that audit.</p>
+  </section>
   <section id="critique">
     <h2>How we test it</h2>
     <ol>
       <li><strong>Name the inference.</strong> Link the passage. Separate what the reporter says, what a source says, and what the wording might lead readers to assume.</li>
       <li><strong>Look for what would undo our reading.</strong> Check the primary evidence, the historical baseline, and the strongest alternative. Separate evidence available at publication from hindsight. Check who benefits, who decides, and what the evidence actually measures.</li>
-      <li><strong>Test the swap.</strong> Keep the relevant conduct, chronology and legal conditions fixed. Explain differences that matter; narrow or drop the swap if they change the answer.</li>
+      <li><strong>Give the full story a fair reading.</strong> A short piece is not misleading just because it leaves things out. We need to show which missing distinction changes the reading and why. If the original already makes it, we narrow the claim or drop it.</li>
       <li><strong>Record the result, even when it’s nothing.</strong> Mark a finding supported, disputed, insufficiently evidenced, or no material issue. AI can assist with research and drafts; a human editor checks the exact version before it goes live.</li>
     </ol>
     <p><a href={repo + '/blob/main/README.md#5-methods'}>Read the versioned editorial rules and full critique checklist on GitHub</a>.</p>
+  </section>
+  <section id="evidence-before-fiction">
+    <h2>The satire is not the evidence</h2>
+    <p>Swapping actors is one way to tell a story. It does not make two countries' laws or circumstances equivalent, or show how real readers react. A finding must stand without the fictional version. In the comparison, we distinguish what was reported from what we invented and name differences that could change the judgment.</p>
+    <p>An invented poll or allegation may serve the fictional scene. It cannot strengthen our evidence about the real one. <a href={repo + '/blob/main/docs/editorial-guardrails.md'}>Read the editorial checks</a>.</p>
+  </section>
+  <section id="fiction-in-shares">
+    <h2>Fiction should stay visible when shared</h2>
+    <p>Before release, we review images and excerpts apart from the page. If a share image makes an invented allegation involving a real person, the fiction label needs to be visible on the image itself, including in typical mobile crops. Captions, alt text and footers do not travel reliably.</p>
   </section>
   <section id="cuba-pilot">
     <h2>A run you can inspect</h2>
