@@ -1,0 +1,822 @@
+{
+  "version": "0.1",
+  "region": "Europe",
+  "seedDirectories": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+  ],
+  "countries": [
+    {
+      "iso2": "AL",
+      "country": "Albania",
+      "outletLeads": [
+        {
+          "name": "RTSH",
+          "publisherUrl": "https://rtsh.al",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Top Channel",
+          "access": "access_not_verified"
+        }
+      ]
+    },
+    {
+      "iso2": "AD",
+      "country": "Andorra",
+      "outletLeads": [
+        {
+          "name": "RTVA",
+          "publisherUrl": "https://www.andorradifusio.ad",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Diari d’Andorra",
+          "publisherUrl": "https://www.diariandorra.ad",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "AT",
+      "country": "Austria",
+      "outletLeads": [
+        {
+          "name": "ORF",
+          "publisherUrl": "https://orf.at",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Der Standard",
+          "publisherUrl": "https://www.derstandard.at",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "BY",
+      "country": "Belarus",
+      "outletLeads": [
+        {
+          "name": "BelTA",
+          "access": "access_not_verified"
+        },
+        {
+          "name": "Zerkalo",
+          "publisherUrl": "https://news.zerkalo.io",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ],
+      "note": "Zerkalo is rooted in Belarusian reporting but is not counted as a domestically headquartered newsroom; BelTA is state media."
+    },
+    {
+      "iso2": "BE",
+      "country": "Belgium",
+      "outletLeads": [
+        {
+          "name": "VRT NWS",
+          "access": "access_not_verified"
+        },
+        {
+          "name": "RTBF Info",
+          "access": "access_not_verified"
+        },
+        {
+          "name": "The Brussels Times",
+          "publisherUrl": "https://www.brusselstimes.com",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "BA",
+      "country": "Bosnia and Herzegovina",
+      "outletLeads": [
+        {
+          "name": "BHRT",
+          "publisherUrl": "https://bhrt.ba",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Klix",
+          "publisherUrl": "https://www.klix.ba",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "BG",
+      "country": "Bulgaria",
+      "outletLeads": [
+        {
+          "name": "BTA",
+          "access": "access_not_verified"
+        },
+        {
+          "name": "Dnevnik",
+          "access": "access_not_verified"
+        },
+        {
+          "name": "Bulgarian National Radio",
+          "publisherUrl": "https://bnrnews.bg/en",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Mediapool",
+          "publisherUrl": "https://www.mediapool.bg",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "HR",
+      "country": "Croatia",
+      "outletLeads": [
+        {
+          "name": "HRT",
+          "publisherUrl": "https://vijesti.hrt.hr",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Index.hr",
+          "publisherUrl": "https://www.index.hr",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "CZ",
+      "country": "Czechia",
+      "outletLeads": [
+        {
+          "name": "ČT24",
+          "publisherUrl": "https://ct24.ceskatelevize.cz",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "iROZHLAS",
+          "publisherUrl": "https://www.irozhlas.cz",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "DK",
+      "country": "Denmark",
+      "outletLeads": [
+        {
+          "name": "DR Nyheder",
+          "access": "access_not_verified"
+        },
+        {
+          "name": "Politiken",
+          "access": "access_not_verified"
+        },
+        {
+          "name": "The Copenhagen Post",
+          "publisherUrl": "https://cphpost.dk",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "EE",
+      "country": "Estonia",
+      "outletLeads": [
+        {
+          "name": "ERR",
+          "publisherUrl": "https://www.err.ee",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Postimees",
+          "access": "access_not_verified"
+        }
+      ]
+    },
+    {
+      "iso2": "FI",
+      "country": "Finland",
+      "outletLeads": [
+        {
+          "name": "Yle Uutiset",
+          "publisherUrl": "https://yle.fi/uutiset",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Helsingin Sanomat",
+          "access": "access_not_verified"
+        }
+      ]
+    },
+    {
+      "iso2": "FR",
+      "country": "France",
+      "outletLeads": [
+        {
+          "name": "Franceinfo",
+          "access": "access_not_verified"
+        },
+        {
+          "name": "Le Monde",
+          "publisherUrl": "https://www.lemonde.fr",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Mediapart",
+          "publisherUrl": "https://www.mediapart.fr",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "DE",
+      "country": "Germany",
+      "outletLeads": [
+        {
+          "name": "Tagesschau",
+          "publisherUrl": "https://www.tagesschau.de",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Süddeutsche Zeitung",
+          "publisherUrl": "https://www.sueddeutsche.de",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "GR",
+      "country": "Greece",
+      "outletLeads": [
+        {
+          "name": "ERT News",
+          "publisherUrl": "https://www.ertnews.gr",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Kathimerini",
+          "access": "access_not_verified"
+        }
+      ]
+    },
+    {
+      "iso2": "HU",
+      "country": "Hungary",
+      "outletLeads": [
+        {
+          "name": "Telex",
+          "publisherUrl": "https://telex.hu",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "HVG",
+          "publisherUrl": "https://hvg.hu",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "IS",
+      "country": "Iceland",
+      "outletLeads": [
+        {
+          "name": "RÚV",
+          "publisherUrl": "https://www.ruv.is",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Vísir",
+          "publisherUrl": "https://www.visir.is",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "IE",
+      "country": "Ireland",
+      "outletLeads": [
+        {
+          "name": "RTÉ News",
+          "access": "access_not_verified"
+        },
+        {
+          "name": "The Irish Times",
+          "publisherUrl": "https://www.irishtimes.com",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Irish Examiner",
+          "publisherUrl": "https://www.irishexaminer.com",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "IT",
+      "country": "Italy",
+      "outletLeads": [
+        {
+          "name": "ANSA",
+          "publisherUrl": "https://www.ansa.it",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Il Post",
+          "access": "access_not_verified"
+        }
+      ]
+    },
+    {
+      "iso2": "LV",
+      "country": "Latvia",
+      "outletLeads": [
+        {
+          "name": "LSM",
+          "publisherUrl": "https://www.lsm.lv",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Delfi Latvia",
+          "access": "access_not_verified"
+        }
+      ]
+    },
+    {
+      "iso2": "LI",
+      "country": "Liechtenstein",
+      "outletLeads": [
+        {
+          "name": "Liechtensteiner Vaterland",
+          "publisherUrl": "https://www.vaterland.li",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "lie:zeit",
+          "publisherUrl": "https://www.lie-zeit.li",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "LT",
+      "country": "Lithuania",
+      "outletLeads": [
+        {
+          "name": "LRT",
+          "access": "access_not_verified"
+        },
+        {
+          "name": "15min",
+          "publisherUrl": "https://www.15min.lt",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "LU",
+      "country": "Luxembourg",
+      "outletLeads": [
+        {
+          "name": "RTL Lëtzebuerg",
+          "publisherUrl": "https://www.rtl.lu",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Luxemburger Wort",
+          "access": "access_not_verified"
+        }
+      ]
+    },
+    {
+      "iso2": "MT",
+      "country": "Malta",
+      "outletLeads": [
+        {
+          "name": "TVMnews",
+          "access": "access_not_verified"
+        },
+        {
+          "name": "Times of Malta",
+          "access": "access_not_verified"
+        },
+        {
+          "name": "MaltaToday",
+          "publisherUrl": "https://www.maltatoday.com.mt",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "The Malta Independent",
+          "publisherUrl": "https://www.independent.com.mt",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "MD",
+      "country": "Moldova",
+      "outletLeads": [
+        {
+          "name": "Moldpres",
+          "publisherUrl": "https://www.moldpres.md",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Ziarul de Gardă",
+          "publisherUrl": "https://www.zdg.md",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "MC",
+      "country": "Monaco",
+      "outletLeads": [
+        {
+          "name": "Monaco Info",
+          "publisherUrl": "https://monacoinfo.com",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Monaco Hebdo",
+          "publisherUrl": "https://monaco-hebdo.com",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "ME",
+      "country": "Montenegro",
+      "outletLeads": [
+        {
+          "name": "RTCG",
+          "access": "access_not_verified"
+        },
+        {
+          "name": "Vijesti",
+          "publisherUrl": "https://www.vijesti.me",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "NL",
+      "country": "Netherlands",
+      "outletLeads": [
+        {
+          "name": "NOS",
+          "publisherUrl": "https://nos.nl",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "NRC",
+          "access": "access_not_verified"
+        }
+      ]
+    },
+    {
+      "iso2": "MK",
+      "country": "North Macedonia",
+      "outletLeads": [
+        {
+          "name": "MIA",
+          "publisherUrl": "https://mia.mk",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Meta.mk",
+          "publisherUrl": "https://meta.mk",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "NO",
+      "country": "Norway",
+      "outletLeads": [
+        {
+          "name": "NRK Nyheter",
+          "access": "access_not_verified"
+        },
+        {
+          "name": "VG",
+          "publisherUrl": "https://www.vg.no",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "PL",
+      "country": "Poland",
+      "outletLeads": [
+        {
+          "name": "PAP",
+          "access": "access_not_verified"
+        },
+        {
+          "name": "OKO.press",
+          "publisherUrl": "https://oko.press",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "PT",
+      "country": "Portugal",
+      "outletLeads": [
+        {
+          "name": "RTP Notícias",
+          "publisherUrl": "https://www.rtp.pt/noticias/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Público",
+          "access": "access_not_verified"
+        }
+      ]
+    },
+    {
+      "iso2": "RO",
+      "country": "Romania",
+      "outletLeads": [
+        {
+          "name": "Agerpres",
+          "publisherUrl": "https://agerpres.ro",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "HotNews",
+          "publisherUrl": "https://hotnews.ro",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "RU",
+      "country": "Russia",
+      "outletLeads": [
+        {
+          "name": "TASS",
+          "publisherUrl": "https://tass.ru",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Kommersant",
+          "publisherUrl": "https://www.kommersant.ru",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "SM",
+      "country": "San Marino",
+      "outletLeads": [
+        {
+          "name": "San Marino RTV",
+          "publisherUrl": "https://www.sanmarinortv.sm",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Libertas.sm",
+          "publisherUrl": "https://www.libertas.sm",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "RS",
+      "country": "Serbia",
+      "outletLeads": [
+        {
+          "name": "RTS",
+          "publisherUrl": "https://www.rts.rs",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Danas",
+          "access": "access_not_verified"
+        },
+        {
+          "name": "N1 Serbia",
+          "publisherUrl": "https://n1info.rs/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "SK",
+      "country": "Slovakia",
+      "outletLeads": [
+        {
+          "name": "TASR (Teraz.sk)",
+          "publisherUrl": "https://www.teraz.sk",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Denník N",
+          "publisherUrl": "https://dennikn.sk",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "SI",
+      "country": "Slovenia",
+      "outletLeads": [
+        {
+          "name": "RTV Slovenija",
+          "access": "access_not_verified"
+        },
+        {
+          "name": "Delo",
+          "publisherUrl": "https://www.delo.si",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "ES",
+      "country": "Spain",
+      "outletLeads": [
+        {
+          "name": "RTVE Noticias",
+          "publisherUrl": "https://www.rtve.es/noticias/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "El País",
+          "publisherUrl": "https://elpais.com",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "SE",
+      "country": "Sweden",
+      "outletLeads": [
+        {
+          "name": "SVT Nyheter",
+          "publisherUrl": "https://www.svt.se/nyheter/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Dagens Nyheter",
+          "access": "access_not_verified"
+        }
+      ]
+    },
+    {
+      "iso2": "CH",
+      "country": "Switzerland",
+      "outletLeads": [
+        {
+          "name": "SRF News",
+          "publisherUrl": "https://www.srf.ch/news",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Le Temps",
+          "publisherUrl": "https://www.letemps.ch",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "UA",
+      "country": "Ukraine",
+      "outletLeads": [
+        {
+          "name": "Suspilne News",
+          "publisherUrl": "https://suspilne.media",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Ukrainska Pravda",
+          "publisherUrl": "https://www.pravda.com.ua",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "GB",
+      "country": "United Kingdom",
+      "outletLeads": [
+        {
+          "name": "BBC News",
+          "access": "access_not_verified"
+        },
+        {
+          "name": "The Guardian",
+          "publisherUrl": "https://www.theguardian.com/uk",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    }
+  ],
+  "otherAreas": [
+    {
+      "iso2": "XK",
+      "country": "Kosovo",
+      "outletLeads": [
+        {
+          "name": "RTK",
+          "publisherUrl": "https://www.rtklive.com",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "KOHA",
+          "publisherUrl": "https://www.koha.net",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ],
+      "note": "Separate operational sampling area; not counted as a UN member. XK is a commonly used provisional code."
+    },
+    {
+      "iso2": "VA",
+      "country": "Holy See",
+      "outletLeads": [
+        {
+          "name": "Vatican News",
+          "publisherUrl": "https://www.vaticannews.va",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "L’Osservatore Romano",
+          "publisherUrl": "https://www.osservatorioromano.va",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ],
+      "note": "UN observer state; both outlets share a communications structure."
+    }
+  ]
+}

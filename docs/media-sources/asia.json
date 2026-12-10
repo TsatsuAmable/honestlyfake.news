@@ -1,0 +1,754 @@
+{
+  "version": "0.1",
+  "region": "Asia",
+  "seedDirectories": [
+    "https://www.w3newspapers.com/asia/",
+    "https://asianews.network/about-us/",
+    "https://www.oxussociety.org/resources/resource-guide",
+    "https://researchguides.uoregon.edu/mena_studies/news_local"
+  ],
+  "countries": [
+    {
+      "iso2": "AF",
+      "country": "Afghanistan",
+      "outletLeads": [
+        {
+          "name": "TOLOnews",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Pajhwok Afghan News",
+          "publisherUrl": "https://pajhwok.com/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "AM",
+      "country": "Armenia",
+      "outletLeads": [
+        {
+          "name": "CivilNet",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Hetq",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "AZ",
+      "country": "Azerbaijan",
+      "outletLeads": [
+        {
+          "name": "APA News Agency",
+          "publisherUrl": "https://en.apa.az/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Report News Agency",
+          "publisherUrl": "https://report.az/en",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "BH",
+      "country": "Bahrain",
+      "outletLeads": [
+        {
+          "name": "Gulf Daily News",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Al Ayam",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "BD",
+      "country": "Bangladesh",
+      "outletLeads": [
+        {
+          "name": "Prothom Alo",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "The Daily Star",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "BT",
+      "country": "Bhutan",
+      "outletLeads": [
+        {
+          "name": "Kuensel",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "The Bhutanese",
+          "publisherUrl": "https://thebhutanese.bt/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "BN",
+      "country": "Brunei",
+      "outletLeads": [
+        {
+          "name": "Borneo Bulletin",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Pelita Brunei",
+          "publisherUrl": "https://www.pelitabrunei.gov.bn/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10",
+          "note": "official information department publication"
+        }
+      ]
+    },
+    {
+      "iso2": "KH",
+      "country": "Cambodia",
+      "outletLeads": [
+        {
+          "name": "CamboJA News",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Khmer Times",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "CN",
+      "country": "China",
+      "outletLeads": [
+        {
+          "name": "Caixin",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "The Paper",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "CY",
+      "country": "Cyprus",
+      "outletLeads": [
+        {
+          "name": "Phileleftheros",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Cyprus Mail",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "GE",
+      "country": "Georgia",
+      "outletLeads": [
+        {
+          "name": "Civil.ge",
+          "publisherUrl": "https://civil.ge/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Netgazeti",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "IN",
+      "country": "India",
+      "outletLeads": [
+        {
+          "name": "The Hindu",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "The Indian Express",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "ID",
+      "country": "Indonesia",
+      "outletLeads": [
+        {
+          "name": "Tempo",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Kompas",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "IR",
+      "country": "Iran",
+      "outletLeads": [
+        {
+          "name": "ISNA",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Shargh",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "IQ",
+      "country": "Iraq",
+      "outletLeads": [
+        {
+          "name": "Shafaq News",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Iraqi News Agency",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "IL",
+      "country": "Israel",
+      "outletLeads": [
+        {
+          "name": "Haaretz",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Ynet",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "JP",
+      "country": "Japan",
+      "outletLeads": [
+        {
+          "name": "Asahi Shimbun",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Mainichi Shimbun",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "JO",
+      "country": "Jordan",
+      "outletLeads": [
+        {
+          "name": "Al Ghad",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "The Jordan Times",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "KZ",
+      "country": "Kazakhstan",
+      "outletLeads": [
+        {
+          "name": "Vlast.kz",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Informburo.kz",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "KW",
+      "country": "Kuwait",
+      "outletLeads": [
+        {
+          "name": "Al Qabas",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Kuwait Times",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "KG",
+      "country": "Kyrgyzstan",
+      "outletLeads": [
+        {
+          "name": "24.kg",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Kaktus.media",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "LA",
+      "country": "Laos",
+      "outletLeads": [
+        {
+          "name": "Vientiane Times",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Lao News Agency",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "LB",
+      "country": "Lebanon",
+      "outletLeads": [
+        {
+          "name": "L’Orient-Le Jour",
+          "publisherUrl": "https://www.lorientlejour.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Al Jadeed",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "MY",
+      "country": "Malaysia",
+      "outletLeads": [
+        {
+          "name": "Malaysiakini",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Sinar Harian",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "MV",
+      "country": "Maldives",
+      "outletLeads": [
+        {
+          "name": "Mihaaru",
+          "publisherUrl": "https://mihaaru.com/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Sun Online",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "MN",
+      "country": "Mongolia",
+      "outletLeads": [
+        {
+          "name": "iKon.mn",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "MONTSAME",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "MM",
+      "country": "Myanmar",
+      "note": "locally rooted; exile or remote production; confirm particular newsroom and byline",
+      "outletLeads": [
+        {
+          "name": "Myanmar Now",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Democratic Voice of Burma",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "NP",
+      "country": "Nepal",
+      "outletLeads": [
+        {
+          "name": "Kantipur",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Onlinekhabar",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "KP",
+      "country": "North Korea",
+      "note": "state and ruling-party sources, not independent views",
+      "outletLeads": [
+        {
+          "name": "KCNA",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Rodong Sinmun",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "OM",
+      "country": "Oman",
+      "outletLeads": [
+        {
+          "name": "Times of Oman",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Muscat Daily",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "PK",
+      "country": "Pakistan",
+      "outletLeads": [
+        {
+          "name": "Dawn",
+          "publisherUrl": "https://www.dawn.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "The News International",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "PH",
+      "country": "Philippines",
+      "outletLeads": [
+        {
+          "name": "Philippine Daily Inquirer",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Rappler",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "QA",
+      "country": "Qatar",
+      "outletLeads": [
+        {
+          "name": "Al Jazeera Arabic",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Al Raya",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "SA",
+      "country": "Saudi Arabia",
+      "outletLeads": [
+        {
+          "name": "Okaz",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Al Riyadh",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "SG",
+      "country": "Singapore",
+      "outletLeads": [
+        {
+          "name": "CNA",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "The Straits Times",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "KR",
+      "country": "South Korea",
+      "outletLeads": [
+        {
+          "name": "Hankyoreh",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Yonhap News Agency",
+          "publisherUrl": "https://en.yna.co.kr/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "LK",
+      "country": "Sri Lanka",
+      "outletLeads": [
+        {
+          "name": "Daily Mirror",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "EconomyNext",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "SY",
+      "country": "Syria",
+      "outletLeads": [
+        {
+          "name": "Enab Baladi",
+          "publisherUrl": "https://english.enabbaladi.net/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "SANA",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "TJ",
+      "country": "Tajikistan",
+      "outletLeads": [
+        {
+          "name": "Asia-Plus",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Avesta",
+          "publisherUrl": "https://en.avesta.tj/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "TH",
+      "country": "Thailand",
+      "note": "extra candidate Thansettakij checked separately",
+      "outletLeads": [
+        {
+          "name": "Prachatai",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Thai PBS",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Thansettakij",
+          "publisherUrl": "https://www.thansettakij.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10",
+          "note": "Thai-language business news"
+        }
+      ]
+    },
+    {
+      "iso2": "TL",
+      "country": "Timor-Leste",
+      "outletLeads": [
+        {
+          "name": "DILIGENTE",
+          "publisherUrl": "https://www.diligenteonline.com/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Tatoli",
+          "publisherUrl": "https://en.tatoli.tl/about-us/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "iso2": "TR",
+      "country": "Türkiye",
+      "outletLeads": [
+        {
+          "name": "Bianet",
+          "publisherUrl": "https://bianet.org/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Cumhuriyet",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "TM",
+      "country": "Turkmenistan",
+      "note": "do not assume editorial independence from different names",
+      "outletLeads": [
+        {
+          "name": "Orient",
+          "publisherUrl": "https://orient.tm/en/news",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Turkmenistan State News Agency",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "AE",
+      "country": "United Arab Emirates",
+      "outletLeads": [
+        {
+          "name": "The National",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Gulf News",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "UZ",
+      "country": "Uzbekistan",
+      "outletLeads": [
+        {
+          "name": "Gazeta.uz",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Kun.uz",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "VN",
+      "country": "Vietnam",
+      "outletLeads": [
+        {
+          "name": "VnExpress",
+          "access": "unverified_seed"
+        },
+        {
+          "name": "Tuổi Trẻ",
+          "access": "unverified_seed"
+        }
+      ]
+    },
+    {
+      "iso2": "YE",
+      "country": "Yemen",
+      "note": "latter is an analysis and field-monitoring source; select only original reporting where eligible",
+      "outletLeads": [
+        {
+          "name": "Al-Masdar Online",
+          "publisherUrl": "https://almasdaronline.com/",
+          "access": "publisher_site_checked",
+          "checkedOn": "2026-12-10"
+        },
+        {
+          "name": "Sana’a Center for Strategic Studies",
+          "access": "unverified_seed"
+        }
+      ]
+    }
+  ],
+  "otherAreas": [
+    {
+      "iso2": "PS",
+      "area": "Palestine",
+      "note": "UN observer state",
+      "outletLeads": [
+        {
+          "name": "WAFA",
+          "publisherUrl": "https://english.wafa.ps/",
+          "access": "publisher_site_checked",
+          "note": "official news agency"
+        },
+        {
+          "name": "Al-Quds",
+          "publisherUrl": "https://alquds.com/ar/",
+          "access": "publisher_site_checked"
+        }
+      ]
+    },
+    {
+      "iso2": "TW",
+      "area": "Taiwan",
+      "note": "Separate operational sampling area; not counted as a UN member",
+      "outletLeads": [
+        {
+          "name": "Central News Agency",
+          "publisherUrl": "https://www.cna.com.tw/",
+          "access": "listing_readable"
+        },
+        {
+          "name": "Taipei Times",
+          "publisherUrl": "https://www.taipeitimes.com/",
+          "access": "publisher_site_checked"
+        }
+      ]
+    }
+  ]
+}

@@ -128,7 +128,9 @@
       "outletLeads": [
         {
           "name": "Banouto",
-          "access": "unverified_seed"
+          "publisherUrl": "https://www.banouto.bj/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
         },
         {
           "name": "La Nouvelle Tribune",
@@ -212,7 +214,9 @@
         },
         {
           "name": "MyJoyOnline",
-          "access": "unverified_seed"
+          "publisherUrl": "https://www.myjoyonline.com/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
         }
       ]
     },
@@ -347,6 +351,12 @@
         {
           "name": "Dakaractu",
           "access": "unverified_seed"
+        },
+        {
+          "name": "Leral.net",
+          "publisherUrl": "https://www.leral.net/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
         }
       ]
     },
@@ -912,7 +922,9 @@
         },
         {
           "name": "Daily Maverick",
-          "access": "unverified_seed"
+          "publisherUrl": "https://www.dailymaverick.co.za/",
+          "access": "listing_readable",
+          "checkedOn": "2026-12-10"
         }
       ]
     }
@@ -925,5 +937,6 @@
       "outletLeads": [],
       "note": "Track separately; source attribution and newsroom base need verification."
     }
-  ]
+  ],
+  "region": "Africa"
 }
