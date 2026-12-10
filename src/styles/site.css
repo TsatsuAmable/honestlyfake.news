@@ -47,3 +47,7 @@
   .site-footer .disclaimer>.disclaimer-list{columns:2;column-gap:2.5rem}
   .site-footer .disclaimer>.disclaimer-list li{break-inside:avoid}
 }
+
+@media(min-width:52rem){
+  .brand-sidebar .tag{display:inline-block;white-space:nowrap}
+}

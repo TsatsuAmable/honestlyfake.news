@@ -47,6 +47,10 @@ test('homepage shows its masthead and gets to the stories promptly', async ({ pa
       return e.closest('aside').getBoundingClientRect().right - range.getBoundingClientRect().right;
     });
     expect(clearance, 'wordmark must not run into the divider').toBeGreaterThan(8);
+    const bubbleClearance = await masthead.locator('.tag').evaluate(e =>
+      e.closest('aside').getBoundingClientRect().right - e.getBoundingClientRect().right
+    );
+    expect(bubbleClearance, 'the one-line bubble stays clear of the divider').toBeGreaterThan(6);
   }
   await expectNoHorizontalScroll(page);
 });
