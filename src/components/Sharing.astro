@@ -20,7 +20,8 @@
     closeShareMenus();
     const id = location.hash.slice(1);
     const target = document.getElementById(id);
-    if (!target || !([...document.querySelectorAll("[data-share]")].some(el=>el.dataset.share===id))) return;
+    // Links already sent for section headings must still expand their panels.
+    if (!target || (!target.hasAttribute("data-legacy-share-target") && !shareMenus.some(el => el.dataset.share === id))) return;
     for(let el=target;el;el=el.parentElement) if(el.tagName==="DETAILS") el.open=true;
     requestAnimationFrame(() => target.scrollIntoView({block:"start"}));
   }
@@ -33,7 +34,7 @@
     const url = new URL(location.href); url.search=""; url.hash=tools.dataset.share;
     const kind = tools.dataset.kind;
     const label = kind === "analysis" ? "Analysis of a satirical story"
-      : kind === "comparison" ? "Satire and real reporting" : "Satire";
+      : kind === "comparison" ? "Satire vs. the original report" : "Satire";
     const headline = label + ": " + tools.dataset.title;
     const data={title:headline, text:headline, url:url.href};
     const whatsappUrl = tools.dataset.whatsappPreview ? new URL(tools.dataset.whatsappPreview, location.origin).href : url.href;
