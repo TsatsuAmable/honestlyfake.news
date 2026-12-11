@@ -112,6 +112,9 @@ test('plain share text leads with a cue and has just one destination URL', () =>
     ])];
     const native = [];
     const menus = defs.map(dataset => {
+      const pilot = slug === 'venezuela' && dataset.share === 'evidence-rescue';
+      const attrs = story.match(/<details[^>]*data-share="evidence-rescue"[^>]*>/)?.[0];
+      if (pilot) dataset.whatsappPreview = attrs?.match(/data-whatsapp-preview="([^"]+)"/)?.[1];
       const links = ['x','bluesky','whatsapp'].map(platform => ({ dataset: {platform} }));
       const selectors = {};
       const node = selector => selectors[selector] ??= { addEventListener: () => {} };
@@ -134,7 +137,10 @@ test('plain share text leads with a cue and has just one destination URL', () =>
           assert.equal(params.get('text'), expectedTitle);
           assert.equal(params.get('url'), expectedUrl);
         } else {
-          assert.equal(params.get('text'), expectedTitle + '\n' + expectedUrl);
+          const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
+          const target = slug === 'venezuela' && menu.dataset.share === 'evidence-rescue' && link.dataset.platform === 'whatsapp'
+            ? location.origin + base + 'share/venezuela/evidence-rescue/' : expectedUrl;
+          assert.equal(params.get('text'), expectedTitle + '\n' + target);
         }
       }
       menu.querySelector('[data-native]').click();
@@ -143,6 +149,27 @@ test('plain share text leads with a cue and has just one destination URL', () =>
       assert.equal(native.at(-1).url, expectedUrl);
     }
   }
+});
+
+test('one Venezuela evidence card has a dedicated preview and an exact onward link', () => {
+  const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
+  const article = readFileSync('dist/cases/venezuela/index.html', 'utf8');
+  const pilot = base + 'share/venezuela/evidence-rescue/';
+  const point = cases.find(story => story.slug === 'venezuela').data.points.find(item => item.id === 'rescue');
+  assert.match(article, new RegExp('data-share="evidence-rescue"[^>]*data-whatsapp-preview="' + pilot + '"'));
+  assert.equal([...article.matchAll(/data-whatsapp-preview=/g)].length, 1);
+  const html = readFileSync('dist/share/venezuela/evidence-rescue/index.html', 'utf8');
+  assert.ok(html.includes('property="og:title" content="' + point.question + '"'));
+  assert.match(html, /property="og:description" content="Evidence behind the satire\./);
+  assert.match(html, /name="robots" content="noindex,nofollow"/);
+  for (const [property, path] of [['url', pilot], ['image', base + 'social/venezuela-evidence-rescue-v1.jpg']]) {
+    const metadata = html.match(new RegExp('property="og:' + property + '" content="([^"]+)"'))?.[1];
+    assert.ok(metadata);
+    assert.equal(new URL(metadata).pathname, path);
+  }
+  assert.ok(html.includes('href="' + base + 'cases/venezuela/#evidence-rescue"'));
+  assert.deepEqual([...readFileSync('dist/social/venezuela-evidence-rescue-v1.jpg').subarray(0,3)], [255,216,255]);
+  assert.doesNotMatch(readFileSync('dist/archive/index.html', 'utf8'), /share\/venezuela\/evidence-rescue/);
 });
 
 test('public methods expose the selection, evidence and detached-share safeguards', () => {

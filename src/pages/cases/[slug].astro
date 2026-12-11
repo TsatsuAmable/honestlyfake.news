@@ -87,7 +87,7 @@ const meta = 'Satire. ' + c.summary;
 <aside class="bubble comparison-note"><p><strong>Margin note</strong> {p.note}</p><p class="card-jump"><a href={`#evidence-${p.id}`}>Go to our analysis <span aria-hidden="true">↗</span></a></p></aside>
 <section class="panel analysis-panel" id={`evidence-${p.id}`} aria-labelledby={`analysis-question-${p.id}`}>
 <p class="label">Our analysis</p>
-<div class="pair-top"><h4 id={`analysis-question-${p.id}`}>{p.question}</h4><Share target={`evidence-${p.id}`} kind="analysis" title={p.question} /></div>
+<div class="pair-top"><h4 id={`analysis-question-${p.id}`}>{p.question}</h4><Share target={`evidence-${p.id}`} kind="analysis" title={p.question} whatsappPreview={entry.id === 'venezuela' && p.id === 'rescue' ? import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'share/venezuela/evidence-rescue/' : undefined} /></div>
 <p class="note">{p.context}</p>
 <p class="assumption"><strong>The assumption:</strong> {p.assumption}</p>
 <p><strong>Our take:</strong> {p.take}</p>
