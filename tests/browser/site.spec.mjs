@@ -336,3 +336,31 @@ test('dated cards show one primary region and keep all archive filters', async (
     await expectNoHorizontalScroll(page);
   }
 });
+
+test('archive art appears beside desktop stories without downloading it on phones', async ({ page, isMobile }) => {
+  const imageRequests = [];
+  page.on('request', req => {
+    if (req.resourceType() === 'image' && new URL(req.url()).pathname.includes('/illustrations/')) imageRequests.push(req.url());
+  });
+  for (const url of ['/archive/', '/archive/?q=Chagos']) {
+    await page.goto(url);
+    if (url.includes('?')) await expect(page.locator('#arc-status')).toContainText('found.');
+    const rows = page.locator('#arc-results > li');
+    const row = rows.first();
+    const img = row.locator('.arc-thumb img');
+    if (isMobile) {
+      await expect(img).toBeHidden();
+      expect(imageRequests).toEqual([]);
+    } else {
+      await expect(rows.locator('.arc-thumb img')).toHaveCount(await rows.count());
+      await expect(img).toBeVisible();
+      await expect.poll(() => img.evaluate(e => e.naturalWidth)).toBeGreaterThan(1);
+      await expect(img).toHaveAttribute('alt', '');
+      const art = await img.boundingBox();
+      const text = await row.locator('.arc-story').boundingBox();
+      expect(art.x).toBeGreaterThanOrEqual(text.x + text.width);
+      expect(art.width).toBeLessThanOrEqual(160);
+    }
+    await expectNoHorizontalScroll(page);
+  }
+});
