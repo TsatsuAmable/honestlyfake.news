@@ -105,7 +105,7 @@ for (const { slug, data } of published) {
 
     const comparison = page.locator('details#compare');
     await expect(comparison.getByRole('heading', { name: 'The original reporting' })).toBeHidden();
-    await comparison.getByText('Compare the stories', { exact: true }).click();
+    await comparison.getByText('Compare with the source report', { exact: true }).click();
     await expect(comparison.getByRole('heading', { name: 'The original reporting' })).toBeVisible();
     for (const { id } of data.points) {
       await expect(comparison.locator('#share-' + id)).toBeVisible();
