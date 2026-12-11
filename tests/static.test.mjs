@@ -129,7 +129,7 @@ test('plain share text leads with a cue and has just one destination URL', () =>
     });
     for (const menu of menus) {
       const expectedUrl = location.href + (menu.dataset.share ? '#' + menu.dataset.share : '');
-      const label = { fiction: 'Satire', analysis: 'Analysis of a satirical story', comparison: 'Satire and real reporting' }[menu.dataset.kind];
+      const label = { fiction: 'Satire', analysis: 'Analysis of a satirical story', comparison: 'Satire vs. the original report' }[menu.dataset.kind];
       const expectedTitle = label + ': ' + menu.dataset.title;
       for(const link of menu.links) {
         const params = new URL(link.href).searchParams;
@@ -147,6 +147,19 @@ test('plain share text leads with a cue and has just one destination URL', () =>
       assert.equal(native.at(-1).text, expectedTitle);
       assert.equal(native.at(-1).title, expectedTitle);
       assert.equal(native.at(-1).url, expectedUrl);
+    }
+  }
+});
+
+test('article share controls appear only on the whole article and distinct cards', () => {
+  for (const { slug, data } of cases.filter(({ data }) => visible(data))) {
+    const html = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
+    const targets = [...html.matchAll(/<details[^>]*?\sdata-share(?:="([^"]*)")?(?=\s|>)/g)]
+      .map(match => match[1] ?? '');
+    assert.deepEqual(targets, ['', ...data.points.flatMap(({ id }) => ['share-' + id, 'evidence-' + id])], slug);
+    assert.match(html, /id="investigate-title">What the framing suggests<\/h2>/);
+    for (const target of ['compare', 'investigate', 'toolkit', ...(data.interpretation?.length ? ['interpretation'] : [])]) {
+      assert.match(html, new RegExp('id="' + target + '" data-legacy-share-target(?=\\s|=|>)'));
     }
   }
 });
@@ -219,7 +232,7 @@ test('comparison rows keep matched quotes and related evidence together', () => 
 test('comparison reveal uses a descriptive label and groups the source with the introduction', () => {
   for (const { slug, data } of cases.filter(({ data }) => visible(data))) {
     const html = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
-    assert.match(html, /id="compare"><summary>Compare the stories<\/summary>/);
+    assert.match(html, /id="compare" data-legacy-share-target><summary>Compare the stories<\/summary>/);
     assert.doesNotMatch(html, /fine print|Compare the wording|Share any comparison or analysis|We changed the names|Tap a quote to find it|Read the source in its own words|Select Compare the stories to see/i);
     assert.match(html, /id="compare-title">The original reporting<\/h2>/);
     assert.match(html, /class="reveal-lead"[\s\S]*?id="compare-title"[\s\S]*?class="source"[\s\S]*?id="investigate"/);

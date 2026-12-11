@@ -73,12 +73,12 @@ const meta = 'Satire. ' + c.summary;
 </article></section>
 <div class="opening-actions">
 <Share title={c.title} />
-<details class="gate outer" id="compare"><summary>Compare the stories</summary>
+<details class="gate outer" id="compare" data-legacy-share-target><summary>Compare the stories</summary>
 <section class="reveal" aria-labelledby="compare-title">
-<div class="reveal-lead"><div class="intro"><div class="pair-top"><h2 id="compare-title">The original reporting</h2><Share target="compare" kind="comparison" title="The original reporting" /></div><p>{c.reveal}</p></div>
+<div class="reveal-lead"><div class="intro"><div class="pair-top"><h2 id="compare-title">The original reporting</h2></div><p>{c.reveal}</p></div>
 <div class="source"><p><strong>The original:</strong> <a href={c.source.url}>{c.source.title}</a></p><p class="note">{c.source.credit}</p><p><a href={c.source.url}>Read the full original at {c.source.publication} ↗</a></p></div></div>
-<section class="comparison-section" id="investigate" aria-labelledby="investigate-title">
-<div class="intro"><div class="pair-top"><h2 id="investigate-title">What the story leaves out</h2><Share target="investigate" kind="analysis" title="What the story leaves out"/></div></div>
+<section class="comparison-section" id="investigate" data-legacy-share-target aria-labelledby="investigate-title">
+<div class="intro"><div class="pair-top"><h2 id="investigate-title">What the framing suggests</h2></div></div>
 {c.points.map((p,i) => { const challenge = challengesFor(entry.id, p.id); const keySource = keySources?.[p.id]; return <div class="challenge-layout"><article id={`share-${p.id}`} class="pair comparison-row">
 <div class="pair-top comparison-heading"><h3><span>{i+1}.</span> {p.headline}</h3><Share target={`share-${p.id}`} kind="comparison" title={p.headline}/></div>
 <div class:list={['comic-duo', 'comparison-grid', { 'long-quotes': Math.max(p.fictionQuote.length, p.sourceQuote.length) > 100 }]}>
@@ -100,8 +100,8 @@ const meta = 'Satire. ' + c.summary;
 <ReaderChallenges point={p.id} {...challenge} />
 </div>; })}
 {reflection && <p class="comparison-reflection">{reflection}</p>}
-{c.interpretation?.length ? <details class="gate invest" id="interpretation"><summary>Our reading, if you want it</summary><div class="intro section-gap"><div class="pair-top"><h3>Our reading</h3><Share target="interpretation" kind="analysis" title="Our reading" /></div>{c.interpretation.map(p => <p><strong>{p.label}</strong> <Inline parts={p.body} /></p>)}</div></details> : null}
-<section class="toolkit" id="toolkit" aria-labelledby="toolkit-title"><div class="pair-top"><h3 id="toolkit-title">Questions worth keeping</h3><Share target="toolkit" kind="analysis" title="Questions worth keeping" /></div><ul>{c.questions.map(question => <li>{question}</li>)}</ul></section>
+{c.interpretation?.length ? <details class="gate invest" id="interpretation" data-legacy-share-target><summary>Our reading, if you want it</summary><div class="intro section-gap"><div class="pair-top"><h3>Our reading</h3></div>{c.interpretation.map(p => <p><strong>{p.label}</strong> <Inline parts={p.body} /></p>)}</div></details> : null}
+<section class="toolkit" id="toolkit" data-legacy-share-target aria-labelledby="toolkit-title"><div class="pair-top"><h3 id="toolkit-title">Questions worth keeping</h3></div><ul>{c.questions.map(question => <li>{question}</li>)}</ul></section>
 </section></section></details></div></main>
 <MoreStories stories={recommendations} />
 <Sharing />

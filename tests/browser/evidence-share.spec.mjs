@@ -24,3 +24,16 @@ test('the pilot has a usable link without JavaScript', async ({ browser, baseURL
     await context.close();
   }
 });
+
+test('legacy section links still open the right section without a Share button', async ({ page }) => {
+  for (const target of ['compare', 'investigate', 'interpretation', 'toolkit']) {
+    // Open a clean page each time to exercise a directly received share URL.
+    await page.goto('about:blank');
+    await page.goto('/cases/venezuela/#' + target);
+    const section = page.locator('#' + target);
+    await expect(page.locator('details#compare')).toHaveJSProperty('open', true);
+    await expect(section).toBeInViewport();
+    await expect(page.locator(`[data-share="${target}"]`)).toHaveCount(0);
+    if (target === 'interpretation') await expect(section).toHaveJSProperty('open', true);
+  }
+});
