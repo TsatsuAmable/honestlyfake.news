@@ -40,7 +40,21 @@ const dateLabel = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZo
     </section>
     <p id="arc-status" role="status"></p>
     <div id="arc-empty" hidden>
-      <p id="arc-empty-note"></p>
+      <div class="arc-empty-copy">
+        <p id="arc-empty-note"></p>
+        <svg class="arc-empty-art" viewBox="0 0 100 76" aria-hidden="true" focusable="false">
+          <g stroke="#30251d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+            <path fill="#d8e5e5" d="M7 38 24 17l54 1 15 24-5 15-70 1z" />
+            <path fill="#fffaf2" d="m18 38 12-14 43 1 10 14-52 2z" />
+            <path fill="#bfd2d3" d="m7 38 22 3 10 1 5 5 10 1 5-6 34-1-5 16-70 1z" />
+            <path d="m25 34 7-7m5 9 8-8m-2 9 6-7" fill="none" opacity=".26" stroke-width="1.5" />
+            <path fill="#cc8e31" d="m72 48-5 20 8-3 4 7 4-19m-4-1 10 17 2-8 8-1-12-15" />
+            <path fill="#f5c359" d="m78 34 3 3 4-1 2 4 4 1-1 4 2 4-4 2-1 4-4-1-4 3-3-3-4 1-1-4-4-2 2-4-1-4 4-1 2-4 4 1z" />
+            <circle fill="#ffd978" cx="79.5" cy="45.5" r="6" stroke-width="1.5" />
+            <path d="m77 45 2 2 3-4" fill="none" stroke-width="1.4" />
+          </g>
+        </svg>
+      </div>
       <div id="arc-empty-actions"></div>
     </div>
     <ul id="arc-results">
@@ -75,7 +89,11 @@ h1{margin:0;font:700 1.6rem/1.15 var(--serif)}form label{display:block}
 #arc-filter-links :global(a){display:inline-flex;align-items:center;gap:.4em;min-height:32px;padding:.15rem .55rem;border:1px solid var(--border);border-radius:1rem;color:var(--ink);text-decoration:none}
 #arc-filter-links :global(a:hover){text-decoration:underline}
 #arc-empty{background:var(--cream);border-left:3px solid var(--border);padding:.65rem 1rem;margin:.55rem 0 1rem}
+.arc-empty-copy{display:flex;align-items:center;gap:.5rem}
 #arc-empty p{margin:0 0 .3rem;max-width:62ch}
+.arc-empty-art{display:none;flex:none;width:3rem;height:auto;order:-1}
+@media(min-width:375px){#arc-empty[data-reason="filters"] .arc-empty-art{display:block}}
+@media(min-width:52rem){.arc-empty-copy{gap:.7rem}.arc-empty-art{width:4rem}}
 #arc-empty-actions :global(a){display:inline-flex;align-items:center;min-height:36px}
 #arc-results{list-style:none;margin:0;padding:0}
 #arc-results :global(li){padding:.9rem 0;border-bottom:1px solid var(--border)}

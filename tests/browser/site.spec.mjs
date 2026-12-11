@@ -373,7 +373,12 @@ test('archive distinguishes filters that excluded matches from words with no mat
   await expect(applied.getByRole('link', { name: 'Remove region: Asia' })).toBeVisible();
   await expect(applied.getByRole('link', { name: 'Remove theme: Security' })).toBeVisible();
   await expect(page.locator('#arc-status')).toHaveText('No stories match these filters.');
-  await expect(empty).toContainText('It is right that we respect your filters.');
+  await expect(empty).toContainText('We’re pleased to report that not a single story got through.');
+  const art = empty.locator('.arc-empty-art');
+  if (page.viewportSize().width >= 375) await expect(art).toBeVisible();
+  else await expect(art).toBeHidden();
+  await expect(art).toHaveAttribute('aria-hidden', 'true');
+  await expect(empty.getByRole('link', { name: 'Clear filters' })).toBeInViewport();
   await expectNoHorizontalScroll(page);
   await applied.getByRole('link', { name: 'Remove region: Asia' }).click();
   await expect(page.locator('#arc-status')).toContainText('found.');
@@ -388,6 +393,7 @@ test('archive distinguishes filters that excluded matches from words with no mat
   await page.goto('/archive/?q=zzzznoarchivehits&region=Asia');
   await expect(page.locator('#arc-status')).toHaveText('No stories match that search.');
   await expect(empty).not.toContainText('It is right');
+  await expect(art).toBeHidden();
   await empty.getByRole('link', { name: 'Edit search' }).click();
   await expect(page.getByRole('searchbox')).toBeFocused();
   await empty.getByRole('link', { name: 'Browse all stories' }).click();

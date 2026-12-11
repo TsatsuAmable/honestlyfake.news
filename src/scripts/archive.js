@@ -132,6 +132,7 @@ async function filter() {
       status.textContent = hits.length + (hits.length === 1 ? ' story found.' : ' stories found.');
     } else if (matches.length && (active.region || active.theme)) {
       clear.hidden = true;
+      empty.dataset.reason = 'filters';
       showEmpty('No stories match these filters.',
         "It is right that we respect your filters. We’re pleased to report that not a single story got through.",
         link('Clear filters', clearHref));
