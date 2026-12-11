@@ -5,9 +5,15 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 <Site title="Page not found · HonestlyFake.news" description="This page could not be found. See the latest stories or search the archive." hideFooter>
   <main class="missing" id="main-content" tabindex="-1">
     <article class="opening" aria-labelledby="missing-headline">
-      <p class="label">404 · Page not found</p>
-      <h1 id="missing-headline">Missing page referred to another department</h1>
+      <h1 id="missing-headline">404: Page not found</h1>
+      <h2>Missing page referred to another department</h2>
       <p class="standfirst">Officials confirmed receipt of the request. The page itself remains unavailable.</p>
+      <img class="briefing-photo"
+        src={base + 'illustrations/missing-page-briefing-480.webp'}
+        srcset={base + 'illustrations/missing-page-briefing-480.webp 480w, ' + base + 'illustrations/missing-page-briefing-960.webp 960w'}
+        sizes="(max-width: 48rem) calc(100vw - 2rem), 46rem"
+        width="960" height="540" decoding="async"
+        alt="Illustration of a press microphone, a stack of paperwork and an empty file tray." />
       <p>Asked why the link was there, a spokesperson noted that other websites had broken links too. “We never described it as a working link,” they said.</p>
       <nav aria-label="Find another story">
         <a href={base}>Back to Latest</a>
@@ -19,7 +25,11 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 <style>
   .missing{width:min(100% - 2rem,46rem)}
   .missing .opening{padding-block:clamp(1.65rem,5vw,4.5rem)}
-  h1{font-size:clamp(2.5rem,7vw,5.2rem);max-width:17ch}
+  h1{font-size:clamp(2.25rem,6vw,4.4rem);max-width:none;margin-block:.25rem .65rem}
+  h2{font-size:clamp(1.35rem,4vw,2rem);line-height:1.15;margin-block:0 .4rem;letter-spacing:-.025em}
+  .missing .opening .standfirst{margin-block:.55rem .85rem;font-size:clamp(1rem,2.5vw,1.25rem)}
+  .briefing-photo{display:block;width:100%;height:auto;aspect-ratio:12/5;max-height:230px;object-fit:cover;object-position:center 54%;border:1px solid var(--border)}
+  @media(max-width:30rem){.missing .opening{padding-block:1.25rem}}
   nav{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;border-top:1px solid var(--border);padding-top:.55rem}
   nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 </style>
