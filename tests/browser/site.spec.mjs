@@ -143,6 +143,27 @@ test.describe('story recommendations without JavaScript', () => {
     expect(y).toBeGreaterThanOrEqual(articleBottom);
     expect(y + height).toBeLessThanOrEqual(footerTop);
     await expectNoHorizontalScroll(page);
+    const rail = panel.locator('.story-rail');
+    await expect(cardLinks.locator('img')).toHaveCount(await cardLinks.count());
+    const firstImage = cardLinks.first().locator('img');
+    await firstImage.scrollIntoViewIfNeeded();
+    await expect.poll(() => firstImage.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    const blurbs = await cardLinks.locator('.card-teaser').allTextContents();
+    expect(blurbs.every(text => text.trim().length >= 30 && !text.startsWith('From the office'))).toBe(true);
+    if (await cardLinks.count() > 1) {
+      if (page.viewportSize().width < 600) {
+        const peek = await rail.boundingBox();
+        const second = await cardLinks.nth(1).boundingBox();
+        expect(second.x).toBeLessThan(peek.x + peek.width);
+        expect(second.x + second.width).toBeGreaterThan(peek.x + peek.width);
+        await rail.focus();
+        await page.keyboard.press('ArrowRight');
+        await expect.poll(() => rail.evaluate(node => node.scrollLeft)).toBeGreaterThan(0);
+        await cardLinks.last().focus();
+      } else {
+        expect(await rail.evaluate(node => node.scrollWidth - node.clientWidth)).toBeLessThan(2);
+      }
+    }
     const next = await cardLinks.first().getAttribute('href');
     expect(next).not.toBe('/cases/' + current + '/');
     await cardLinks.first().click();

@@ -270,7 +270,9 @@ test('story recommendations sit before the footer and only link to other approve
     assert.ok(panel, slug + ': missing story recommendations');
     assert.ok(html.indexOf('</main>') < html.indexOf(panel) && html.indexOf(panel) < html.indexOf('<footer'), 'Panel must appear between the story and footer');
     assert.match(panel, /<h2[^>]*id="more-stories-heading"[^>]*>More stories<\/h2>/);
-    assert.doesNotMatch(panel, /<script|<img|target="_blank"/);
+    assert.doesNotMatch(panel, /<script|target="_blank"/);
+    assert.equal((panel.match(/<img\b/g) ?? []).length, count);
+    assert.equal((panel.match(/<p\b/g) ?? []).length, count);
     const links = [...panel.matchAll(/href="([^"]+)"/g)].map(([, href]) => href);
     assert.equal(links.length, count);
     assert.equal(new Set(links).size, count, 'Do not repeat suggestions');
@@ -280,6 +282,11 @@ test('story recommendations sit before the footer and only link to other approve
       assert.notEqual(candidate, slug, 'Do not recommend this article');
       assert.ok(approved.has(candidate), 'Do not recommend drafts: ' + candidate);
       assert.ok(existsSync('dist/cases/' + candidate + '/index.html'));
+      const art = artFor(cases.find(entry => entry.slug === candidate));
+      assert.ok(panel.includes('src="' + base + art.path + '"'), 'Reuse the article lead art');
+      for (const width of illustrationVariants[art.path] ?? []) {
+        assert.ok(panel.includes(base + art.path.replace(/\.jpg$/, '-' + width + '.webp') + ' ' + width + 'w'));
+      }
     }
     if (data.editorial.status === 'approved') linksFor.set(slug, links);
   }
