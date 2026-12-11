@@ -373,7 +373,7 @@ test('archive distinguishes filters that excluded matches from words with no mat
   await expect(applied.getByRole('link', { name: 'Remove region: Asia' })).toBeVisible();
   await expect(applied.getByRole('link', { name: 'Remove theme: Security' })).toBeVisible();
   await expect(page.locator('#arc-status')).toHaveText('No stories match these filters.');
-  await expect(empty).toContainText('We’re pleased to report that not a single story got through.');
+  await expect(empty).toContainText('However, we are pleased to report that not a single story got through.');
   const art = empty.locator('.arc-empty-art');
   if (page.viewportSize().width >= 375) await expect(art).toBeVisible();
   else await expect(art).toBeHidden();

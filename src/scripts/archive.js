@@ -134,7 +134,7 @@ async function filter() {
       clear.hidden = true;
       empty.dataset.reason = 'filters';
       showEmpty('No stories match these filters.',
-        "It is right that we respect your filters. We’re pleased to report that not a single story got through.",
+        "It is right that we respect your filters. However, we are pleased to report that not a single story got through.",
         link('Clear filters', clearHref));
     } else if (q) {
       showEmpty('No stories match that search.', 'Try a shorter search, a topic or a place.',
