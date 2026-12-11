@@ -101,7 +101,10 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
   .listing-bar{padding-bottom:.5rem;margin-bottom:.7rem}
 }
 @media(max-width:22.5rem){
-  .home-menu .brand-sidebar :global(.tag){font-size:.69rem;padding-inline:.3rem;column-gap:.2rem}
+  .home-menu .brand-sidebar :global(.tag){font-size:.67rem;padding-inline:.25rem;column-gap:.18rem}
+}
+@media(min-width:20rem) and (max-width:22.5rem){
+  .home-menu .brand-sidebar :global(.tag){flex-wrap:nowrap;max-inline-size:none}
   .mobile-browse{margin-inline-end:-.5rem}
 }
 @media(min-width:52rem){
