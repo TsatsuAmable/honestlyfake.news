@@ -74,7 +74,7 @@ const meta = 'Satire. ' + c.summary;
 </article></section>
 <div class="opening-actions">
 <Share title={c.title} />
-<details class="gate outer" id="compare" data-legacy-share-target><summary>Compare with the source report</summary>
+<details class="gate outer" id="compare" data-legacy-share-target><summary aria-label="Compare with the source report">Compare</summary>
 <section class="reveal" aria-labelledby="compare-title">
 <div class="reveal-lead"><div class="intro"><div class="pair-top"><h2 id="compare-title">The original reporting</h2></div><p>{c.reveal}</p></div>
 <div class="source"><p><strong>The original:</strong> <a href={c.source.url}>{c.source.title}</a></p><p class="note">{c.source.credit}</p><p><a href={c.source.url}>Read the full original at {c.source.publication} ↗</a></p></div></div>
