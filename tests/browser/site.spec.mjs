@@ -197,7 +197,7 @@ test('keyboard can skip the masthead on each public template', async ({ page }) 
   }
 });
 
-test('missing article routes offer a way back to the archive', async ({ page }) => {
+test('missing article routes offer a way back to the archive', async ({ page, isMobile }) => {
   const response = await page.goto('/cases/missing-article-for-test/');
   expect(response.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('404: Page not found');
@@ -205,9 +205,16 @@ test('missing article routes offer a way back to the archive', async ({ page }) 
   const drawing = page.locator('img.missing-spot');
   await expect(drawing).toBeVisible();
   await expect.poll(() => drawing.evaluate(e => e.naturalWidth)).toBeGreaterThan(0);
-  const artWidth = (await drawing.boundingBox()).width;
-  expect(artWidth).toBeGreaterThanOrEqual(160);
-  expect(artWidth).toBeLessThanOrEqual(260);
+  const art = await drawing.boundingBox();
+  expect(art.width).toBeGreaterThanOrEqual(isMobile ? 125 : 160);
+  expect(art.width).toBeLessThanOrEqual(260);
+  if (isMobile) {
+    const standfirst = await page.locator('.missing .standfirst').boundingBox();
+    const body = await page.getByText('Asked why the link was there,', { exact: false }).boundingBox();
+    expect(art.x + art.width).toBeLessThan(standfirst.x);
+    expect(Math.abs((art.y + art.height / 2) - (standfirst.y + standfirst.height / 2))).toBeLessThan(4);
+    expect(body.y).toBeGreaterThanOrEqual(Math.max(art.y + art.height, standfirst.y + standfirst.height));
+  }
   await expectNoHorizontalScroll(page);
   const comparison = page.locator('.missing-comparison');
   const cards = comparison.locator('.panel');
@@ -216,7 +223,8 @@ test('missing article routes offer a way back to the archive', async ({ page }) 
   await expect(cards.nth(1)).toContainText('Technically true');
   await expect(cards.nth(0)).toHaveClass(/\bfictional\b/);
   await expect(cards.nth(1)).toHaveClass(/\boriginal-panel\b/);
-  const postscript = page.locator('.missing-postscript');
+  const postscript = page.getByRole('complementary', { name: 'Postscript' });
+  await expect(postscript).toHaveClass(/\bbubble\b/);
   await expect(postscript).toContainText('Officials promised an inquiry into why you clicked the link.');
   expect(await postscript.evaluate(e => !!(e.previousElementSibling?.classList.contains('missing-comparison')))).toBe(true);
   await expect(comparison.getByText('The server answered.', { exact: true })).toBeVisible();

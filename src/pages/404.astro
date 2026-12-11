@@ -7,17 +7,19 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <article class="opening" aria-labelledby="missing-headline">
       <h1 id="missing-headline">404: Page not found</h1>
       <h2>Missing page referred to another department</h2>
-      <p class="standfirst">Officials confirmed receipt of the request. The page itself remains unavailable.</p>
-      <div class="briefing">
-        <img class="missing-spot" src={base + 'illustrations/missing-page-spot.webp'}
-          width="512" height="512" decoding="async" alt="Cartoon of an official stamping paperwork while looking away from a broken chain link." />
-        <p>Asked why the link was there, a spokesperson noted that other websites had broken links too. “We never described it as a working link,” they said.</p>
+      <div class="dispatch">
+        <p class="standfirst">Officials confirmed receipt of the request. The page itself remains unavailable.</p>
+        <div class="briefing">
+          <img class="missing-spot" src={base + 'illustrations/missing-page-spot.webp'}
+            width="512" height="512" decoding="async" alt="Cartoon of an official stamping paperwork while looking away from a broken chain link." />
+          <p>Asked why the link was there, a spokesperson noted that other websites had broken links too. “We never described it as a working link,” they said.</p>
+        </div>
       </div>
       <dl class="comic-duo missing-comparison" aria-label="The spin and the response">
         <div class="panel fictional"><dt class="label">Honestly fake</dt><dd>The matter is resolved.</dd></div>
         <div class="panel original-panel"><dt class="label">Technically true</dt><dd>The server answered.</dd></div>
       </dl>
-      <p class="missing-postscript"><strong>P.S.</strong> Officials promised an inquiry into why you clicked the link.</p>
+      <aside class="bubble missing-postscript" aria-label="Postscript"><p>Officials promised an inquiry into why you clicked the link.</p></aside>
       <nav aria-label="Find another story">
         <a href={base}>Back to Latest</a>
         <a href={base + 'archive/'}>Browse all stories</a>
@@ -37,11 +39,12 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   .missing-comparison{margin:.25rem 0 1rem}
   .missing-comparison dd{margin:0}
   .missing-comparison .label{min-height:0}
-  .missing-postscript{margin:1rem 0}
+  .missing-postscript{margin:1.25rem 0 1.1rem auto}
   @media(max-width:34rem){
     .missing .opening{padding-block:1.25rem}
-    .briefing{grid-template-columns:minmax(0,1fr);grid-template-areas:"spot" "copy";gap:.65rem}
-    .missing-spot{width:11.5rem;max-width:100%;justify-self:center}
+    .dispatch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"spot standfirst" "copy copy";gap:.75rem;align-items:center;margin:.85rem 0 1rem}
+    .briefing{display:contents}
+    .missing .opening .standfirst{grid-area:standfirst;margin:0}
   }
   nav{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;border-top:1px solid var(--border);padding-top:.55rem}
   nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
