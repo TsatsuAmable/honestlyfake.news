@@ -202,10 +202,15 @@ test('missing article routes offer a way back to the archive', async ({ page }) 
   expect(response.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('404: Page not found');
   await expect(page.getByRole('heading', { level: 2 })).toHaveText('Missing page referred to another department');
-  const photo = page.getByRole('img', { name: /press microphone/i });
-  await expect(photo).toBeVisible();
-  await expect.poll(() => photo.evaluate(e => e.naturalWidth)).toBeGreaterThan(0);
+  const drawing = page.locator('img.missing-spot');
+  await expect(drawing).toBeVisible();
+  await expect.poll(() => drawing.evaluate(e => e.naturalWidth)).toBeGreaterThan(0);
+  expect((await drawing.boundingBox()).width).toBeLessThanOrEqual(144);
+  await expect(page.getByText('Officials promised an inquiry into why you clicked the link.', { exact: true })).toBeVisible();
   await expectNoHorizontalScroll(page);
+  const comparison = page.locator('.missing-comparison');
+  await expect(comparison.getByText('The server answered.', { exact: true })).toBeVisible();
+  await expect(comparison.getByText('The matter is resolved.', { exact: true })).toBeVisible();
   await expect(page.getByRole('contentinfo')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Honestly fake: about the fiction' })).toHaveAttribute('href', '/#honestly-fake');
   await page.getByRole('link', { name: 'Browse all stories' }).click();

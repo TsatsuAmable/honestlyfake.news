@@ -317,8 +317,9 @@ test('missing pages have a branded 404 with base-safe recovery links', () => {
   const links = new Map([...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(([, href, label]) => [label, href]));
   assert.match(html, /<h1[^>]*>404: Page not found<\/h1>/);
   assert.match(html, /<h2[^>]*>Missing page referred to another department<\/h2>/);
-  assert.ok(html.includes('src="' + base + 'illustrations/missing-page-briefing-480.webp"'));
-  assert.ok(html.includes(base + 'illustrations/missing-page-briefing-960.webp 960w'));
+  assert.ok(html.includes('src="' + base + 'illustrations/missing-page-spot.webp"'));
+  assert.match(html, /Officials promised an inquiry into why you clicked the link\./);
+  assert.doesNotMatch(html, /missing-page-briefing/);
   assert.doesNotMatch(html, /<footer\b/);
   for (const fragment of ['honestly-fake', 'technically-true']) {
     assert.ok(html.includes('href="' + base + '#' + fragment + '"'), 'Missing working masthead link: ' + fragment);

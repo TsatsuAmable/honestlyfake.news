@@ -8,13 +8,18 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       <h1 id="missing-headline">404: Page not found</h1>
       <h2>Missing page referred to another department</h2>
       <p class="standfirst">Officials confirmed receipt of the request. The page itself remains unavailable.</p>
-      <img class="briefing-photo"
-        src={base + 'illustrations/missing-page-briefing-480.webp'}
-        srcset={base + 'illustrations/missing-page-briefing-480.webp 480w, ' + base + 'illustrations/missing-page-briefing-960.webp 960w'}
-        sizes="(max-width: 48rem) calc(100vw - 2rem), 46rem"
-        width="960" height="540" decoding="async"
-        alt="Illustration of a press microphone, a stack of paperwork and an empty file tray." />
-      <p>Asked why the link was there, a spokesperson noted that other websites had broken links too. “We never described it as a working link,” they said.</p>
+      <div class="briefing">
+        <div>
+          <p>Asked why the link was there, a spokesperson noted that other websites had broken links too. “We never described it as a working link,” they said.</p>
+          <p>Officials promised an inquiry into why you clicked the link.</p>
+        </div>
+        <img class="missing-spot" src={base + 'illustrations/missing-page-spot.webp'}
+          width="320" height="240" decoding="async" alt="Cartoon of a suited official painting over a crack in a web page." />
+      </div>
+      <dl class="missing-comparison" aria-label="The response and the spin">
+        <div><dt class="technical">Technically true</dt><dd>The server answered.</dd></div>
+        <div><dt class="fiction">Honestly fake</dt><dd>The matter is resolved.</dd></div>
+      </dl>
       <nav aria-label="Find another story">
         <a href={base}>Back to Latest</a>
         <a href={base + 'archive/'}>Browse all stories</a>
@@ -28,7 +33,15 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   h1{font-size:clamp(2.25rem,6vw,4.4rem);max-width:none;margin-block:.25rem .65rem}
   h2{font-size:clamp(1.35rem,4vw,2rem);line-height:1.15;margin-block:0 .4rem;letter-spacing:-.025em}
   .missing .opening .standfirst{margin-block:.55rem .85rem;font-size:clamp(1rem,2.5vw,1.25rem)}
-  .briefing-photo{display:block;width:100%;height:auto;aspect-ratio:12/5;max-height:270px;object-fit:cover;object-position:center 54%;border:1px solid var(--border)}
+  .briefing{display:grid;grid-template-columns:minmax(0,1fr) clamp(4.5rem,23vw,9rem);gap:clamp(.65rem,2vw,1.25rem);align-items:start}
+  .briefing p:first-child{margin-top:0}
+  .missing-spot{display:block;width:100%;height:auto;margin-block:.15rem .65rem}
+  .missing-comparison{display:flex;flex-wrap:wrap;gap:.35rem 1.15rem;margin:.15rem 0 .85rem;font-size:.9rem}
+  .missing-comparison div{display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem .4rem}
+  .missing-comparison dt{font-weight:750;border-radius:.2rem;padding:0 .35rem}
+  .missing-comparison dd{margin:0}
+  .technical{background:var(--blue)}
+  .fiction{background:var(--yellow)}
   @media(max-width:30rem){.missing .opening{padding-block:1.25rem}}
   nav{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;border-top:1px solid var(--border);padding-top:.55rem}
   nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
