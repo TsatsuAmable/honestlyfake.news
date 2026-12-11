@@ -73,12 +73,9 @@ test('archive search finds a story by its real-world subject', async ({ page, is
   if (isMobile) {
     await page.getByRole('link', { name: 'Search and browse stories' }).click();
     await expect(page).toHaveURL(/\/archive\//);
-    await expect(page.getByLabel('Regions')).toBeHidden();
-    await page.getByText('Filters', { exact: true }).click();
-    await expect(page.getByLabel('Regions')).toBeVisible();
-    await page.getByText('Filters', { exact: true }).click();
+
   }
-  const search = page.getByRole('searchbox', { name: isMobile ? 'Search the archive' : 'Find a story' });
+  const search = page.getByRole('searchbox', { name: isMobile ? 'Search & filter' : 'Find a story' });
   await search.fill('Chagos');
   await search.press('Enter');
   await expect(page).toHaveURL(/\/archive\/\?.*\bq=Chagos/);
@@ -270,7 +267,7 @@ test('article header search sits beside the tagline and opens the archive', asyn
   await expect(search).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/archive\/$/);
-  await expect(page.getByRole('searchbox', { name: 'Search the archive' })).toBeVisible();
+  await expect(page.getByRole('searchbox', { name: 'Search & filter' })).toBeVisible();
 });
 
 test('a key source is available without expanding the rest of the evidence', async ({ page }) => {
@@ -420,4 +417,45 @@ test('archive filter and search state survives pagination in a 300-story index',
   await page.getByRole('region', { name: 'Active filters' }).getByRole('link', { name: 'Clear filters', exact: true }).click();
   await expect(page).toHaveURL(/\?q=signal$/);
   await expect(rows.first()).toContainText('Fixture signal 1');
+});
+
+test('archive search reveals Latest and filters without blocking ordinary search', async ({ page }) => {
+  await page.goto('/archive/');
+  const field = page.getByRole('searchbox', { name: 'Search & filter' });
+  const region = page.getByLabel('Region', { exact: true });
+  const theme = page.getByLabel('Theme', { exact: true });
+  const latest = page.getByRole('link', { name: 'Latest stories' });
+  const toggle = page.locator('#archive-filters summary');
+  await expect(field).toBeVisible();
+  const allowedHeadingSize = 20;
+  expect(await page.getByRole('heading', {name:'All stories'}).evaluate(e => parseFloat(getComputedStyle(e).fontSize))).toBeLessThanOrEqual(allowedHeadingSize);
+  expect((await page.locator('label[for="arc-q"]').boundingBox()).height).toBeLessThanOrEqual(1);
+  await expect(region).toBeHidden();
+  const firstStory = page.locator('#arc-results > li').first();
+  const before = (await firstStory.boundingBox()).y;
+  await field.click();
+  await expect(latest).toHaveAttribute('href', '/');
+  const after = (await firstStory.boundingBox()).y;
+  if (page.viewportSize().width >= 832) expect(after).toBeCloseTo(before, 0);
+  else expect(after).toBeGreaterThan(before);
+  await expect(region).toBeVisible();
+  await expect(theme).toBeVisible();
+  await field.fill('Chagos');
+  await field.press('Escape');
+  await expect(region).toBeHidden();
+  await expect(field).toHaveValue('Chagos');
+  await toggle.click();
+  await region.selectOption('Europe');
+  await theme.selectOption('Security');
+  await page.getByRole('button', { name: 'Apply filters' }).click();
+  await expect(page).toHaveURL(/\?q=Chagos&region=Europe&theme=Security$/);
+  await expect(page.getByRole('region', { name: 'Active filters' })).toContainText('Europe');
+  await expect(page.locator('#arc-results a[href="/cases/island-return-agreement/"]')).toBeVisible();
+  await expect(region).toBeHidden();
+  await field.focus();
+  await expect(region).toBeVisible();
+  await expect(region).toHaveValue('Europe');
+  await page.getByRole('heading', { name: 'All stories' }).click();
+  await expect(region).toBeHidden();
+  await expectNoHorizontalScroll(page);
 });

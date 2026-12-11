@@ -1,10 +1,6 @@
 const area = document.querySelector('[data-archive]');
 const api = area.dataset.archive;
 const filters = document.getElementById('archive-filters');
-const desktop = matchMedia('(min-width:52rem)');
-const sizeFilters = () => { filters.open = desktop.matches; };
-sizeFilters();
-desktop.addEventListener('change', sizeFilters);
 const query = new URLSearchParams(location.search);
 const q = (query.get('q') || '').trim().slice(0, 160);
 const region = query.get('region') || '';
@@ -12,6 +8,23 @@ const theme = query.get('theme') || '';
 const input = document.getElementById('arc-q');
 const regionField = document.getElementById('arc-region');
 const themeField = document.getElementById('arc-theme');
+const toggle = filters.querySelector('summary');
+const reveal = () => { filters.open = true; };
+input.addEventListener('focus', reveal);
+input.addEventListener('click', reveal);
+const outsideForm = target => target instanceof Node && !input.form.contains(target);
+document.addEventListener('click', event => {
+  if (filters.open && outsideForm(event.target)) filters.open = false;
+});
+input.form.addEventListener('focusout', event => {
+  if (filters.open && matchMedia('(min-width:52rem)').matches && outsideForm(event.relatedTarget)) filters.open = false;
+});
+input.form.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !filters.open) return;
+  event.preventDefault();
+  filters.open = false;
+  if (filters.contains(document.activeElement) && document.activeElement !== toggle) toggle.focus();
+});
 input.value = q;
 if ([...regionField.options].some(item => item.value === region)) regionField.value = region;
 if ([...themeField.options].some(item => item.value === theme)) themeField.value = theme;
