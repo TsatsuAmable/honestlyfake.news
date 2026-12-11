@@ -1,0 +1,51 @@
+---
+import Site from '../layouts/Site.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Site title="Page not found · HonestlyFake.news" description="This page could not be found. See the latest stories or search the archive." hideFooter>
+  <main class="missing" id="main-content" tabindex="-1">
+    <article class="opening" aria-labelledby="missing-headline">
+      <h1 id="missing-headline">404: Page not found</h1>
+      <h2>Missing page referred to another department</h2>
+      <div class="dispatch">
+        <p class="standfirst">Officials confirmed receipt of the request. The page itself remains unavailable.</p>
+        <div class="briefing">
+          <img class="missing-spot" src={base + 'illustrations/missing-page-spot.webp'}
+            width="512" height="512" decoding="async" alt="Cartoon of an official stamping paperwork while looking away from a broken chain link." />
+          <p>Asked why the link was there, a spokesperson noted that other websites had broken links too. “We never described it as a working link,” they said.</p>
+        </div>
+      </div>
+      <dl class="comic-duo missing-comparison" aria-label="The spin and the response">
+        <div class="panel fictional"><dt class="label">Honestly fake</dt><dd>The matter is resolved.</dd></div>
+        <div class="panel original-panel"><dt class="label">Technically true</dt><dd>The server answered.</dd></div>
+      </dl>
+      <p class="missing-postscript"><strong>P.S.</strong> Officials promised an inquiry into why you clicked the link.</p>
+      <nav aria-label="Find another story">
+        <a href={base}>Back to Latest</a>
+        <a href={base + 'archive/'}>Browse all stories</a>
+      </nav>
+    </article>
+  </main>
+</Site>
+<style>
+  .missing{width:min(100% - 2rem,46rem)}
+  .missing .opening{padding-block:clamp(1.65rem,5vw,4.5rem)}
+  h1{font-size:clamp(2.25rem,6vw,4.4rem);max-width:none;margin-block:.25rem .65rem}
+  h2{font-size:clamp(1.35rem,4vw,2rem);line-height:1.15;margin-block:0 .4rem;letter-spacing:-.025em}
+  .missing .opening .standfirst{margin-block:.55rem .85rem;font-size:clamp(1rem,2.5vw,1.25rem)}
+  .briefing{display:grid;grid-template-columns:minmax(0,1fr) 16rem;grid-template-areas:"copy spot";gap:.4rem 1.25rem;align-items:center;margin:.25rem 0 .85rem}
+  .briefing p{grid-area:copy;margin:0}
+  .missing-spot{grid-area:spot;display:block;width:100%;height:auto}
+  .missing-comparison{margin:.25rem 0 1rem}
+  .missing-comparison dd{margin:0}
+  .missing-comparison .label{min-height:0}
+  .missing-postscript{margin:1rem 0}
+  @media(max-width:34rem){
+    .missing .opening{padding-block:1.25rem}
+    .dispatch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"spot standfirst" "copy copy";gap:.75rem;align-items:center;margin:.85rem 0 1rem}
+    .briefing{display:contents}
+    .missing .opening .standfirst{grid-area:standfirst;margin:0}
+  }
+  nav{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;border-top:1px solid var(--border);padding-top:.55rem}
+  nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+</style>

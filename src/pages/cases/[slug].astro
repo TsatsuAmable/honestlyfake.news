@@ -57,7 +57,7 @@ const reflection = c.reflection.replace(/^Read the source in its own words\.\s*/
 const meta = 'Fictional story. ' + c.summary;
 ---
 <Site title={`HonestlyFake.news | Fiction: ${c.title}`} description={meta} type="article" aiDisclosure={c.aiDisclosure} shareImage={c.shareImage}>
-<main class="story-layout"><section class="opening" aria-labelledby="headline"><article>
+<main class="story-layout" id="main-content" tabindex="-1"><section class="opening" aria-labelledby="headline"><article>
 <p class="label">In a parallel universe</p>
 <h1 id="headline"><Inline parts={c.headline} /></h1>
 <p class="standfirst">{c.standfirst}</p>

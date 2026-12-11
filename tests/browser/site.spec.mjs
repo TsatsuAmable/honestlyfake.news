@@ -184,3 +184,61 @@ test.describe('story recommendations without JavaScript', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 });
+
+test('keyboard can skip the masthead on each public template', async ({ page }) => {
+  for (const route of ['/', '/archive/', '/cases/venezuela/', '/methods/']) {
+    await page.goto(route);
+    const link = page.getByRole('link', { name: 'Skip to content' });
+    await page.keyboard.press('Tab');
+    await expect(link).toBeFocused();
+    await expect(link).toBeInViewport();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('main')).toBeFocused();
+  }
+});
+
+test('missing article routes offer a way back to the archive', async ({ page, isMobile }) => {
+  const response = await page.goto('/cases/missing-article-for-test/');
+  expect(response.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('404: Page not found');
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText('Missing page referred to another department');
+  const drawing = page.locator('img.missing-spot');
+  await expect(drawing).toBeVisible();
+  await expect.poll(() => drawing.evaluate(e => e.naturalWidth)).toBeGreaterThan(0);
+  const art = await drawing.boundingBox();
+  expect(art.width).toBeGreaterThanOrEqual(isMobile ? 125 : 160);
+  expect(art.width).toBeLessThanOrEqual(260);
+  if (isMobile) {
+    const standfirst = await page.locator('.missing .standfirst').boundingBox();
+    const body = await page.getByText('Asked why the link was there,', { exact: false }).boundingBox();
+    expect(art.x + art.width).toBeLessThan(standfirst.x);
+    expect(Math.abs((art.y + art.height / 2) - (standfirst.y + standfirst.height / 2))).toBeLessThan(4);
+    expect(body.y).toBeGreaterThanOrEqual(Math.max(art.y + art.height, standfirst.y + standfirst.height));
+  }
+  await expectNoHorizontalScroll(page);
+  const comparison = page.locator('.missing-comparison');
+  const cards = comparison.locator('.panel');
+  await expect(cards).toHaveCount(2);
+  await expect(cards.nth(0)).toContainText('Honestly fake');
+  await expect(cards.nth(1)).toContainText('Technically true');
+  await expect(cards.nth(0)).toHaveClass(/\bfictional\b/);
+  await expect(cards.nth(1)).toHaveClass(/\boriginal-panel\b/);
+  const postscript = page.locator('p.missing-postscript');
+  await expect(postscript.locator('strong')).toHaveText('P.S.');
+  await expect(postscript).toContainText('Officials promised an inquiry into why you clicked the link.');
+  expect(await postscript.evaluate(e => !!(e.previousElementSibling?.classList.contains('missing-comparison')))).toBe(true);
+  await expect(comparison.getByText('The server answered.', { exact: true })).toBeVisible();
+  await expect(comparison.getByText('The matter is resolved.', { exact: true })).toBeVisible();
+  await expect(page.getByRole('contentinfo')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Honestly fake: about the fiction' })).toHaveAttribute('href', '/#honestly-fake');
+  await page.getByRole('link', { name: 'Browse all stories' }).click();
+  await expect(page).toHaveURL(/\/archive\/$/);
+});
+
+test('archive sidebar links provide roomy tap targets on desktop', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'The methods sidebar link is desktop-only');
+  await page.goto('/archive/');
+  const methodsLink = page.getByRole('navigation', { name: 'Browse stories' })
+    .getByRole('link', { name: 'How we choose stories' });
+  expect((await methodsLink.boundingBox()).height).toBeGreaterThanOrEqual(44);
+});
