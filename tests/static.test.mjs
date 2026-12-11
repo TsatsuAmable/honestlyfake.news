@@ -69,10 +69,10 @@ test('mode controls both directory listings and direct article routes', () => {
 test('each visible story preserves disclosure, anchors and sharing', () => {
   for (const { slug, data } of cases.filter(({ data }) => visible(data))) {
     const story = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
-    assert.match(story, /<p class="label">Satire · In a parallel universe<\/p>\s*<h1[^>]*id="headline"/);
+    assert.match(story, /<p class="label">Satire · From a parallel universe<\/p>\s*<h1[^>]*id="headline"/);
     assert.match(story, /property="og:title" content="Satire: /);
     assert.match(story, /name="twitter:title" content="Satire: /);
-    assert.match(story, /property="og:description" content="Satire\. /);
+    assert.match(story, /property="og:description" content="Satire · From a parallel universe\. /);
     assert.doesNotMatch(story, /data-share="disclaimer"/);
     if (data.aiDisclosure) assert.match(story, /How this was made/);
     if (preview) assert.match(story, /noindex,nofollow/);
@@ -100,10 +100,10 @@ test('stories with teaser art expose a large card and a real JPEG', () => {
 });
 
 test('plain share text leads with a cue and has just one destination URL', () => {
-  const script = readFileSync('src/components/Sharing.astro', 'utf8').match(/<script is:inline>([\s\S]+)<\/script>/)?.[1];
-  assert.ok(script);
   for (const { slug, data } of cases.filter(({ data }) => visible(data))) {
     const story = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
+    const script = [...story.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(([, body]) => body.includes('const shareMenus ='))?.[1];
+    assert.ok(script, 'Rendered sharing script');
     const actualTitle = story.match(/<details[^>]*data-share(?:="")?(?=\s|>)[^>]*data-title="([^"]+)"/)?.[1];
     assert.equal(actualTitle && decode(actualTitle), data.title, 'Whole-article share uses the story headline');
     const defs = [{ share: '', title: data.title, kind: 'fiction' }, ...data.points.flatMap(point => [
@@ -129,7 +129,7 @@ test('plain share text leads with a cue and has just one destination URL', () =>
     });
     for (const menu of menus) {
       const expectedUrl = location.href + (menu.dataset.share ? '#' + menu.dataset.share : '');
-      const label = { fiction: 'Satire', analysis: 'Analysis of a satirical story', comparison: 'Satire vs. the original report' }[menu.dataset.kind];
+      const label = { fiction: 'Satire · From a parallel universe', analysis: 'Analysis of a satirical story', comparison: 'Satire vs. the original report' }[menu.dataset.kind];
       const expectedTitle = label + ': ' + menu.dataset.title;
       for(const link of menu.links) {
         const params = new URL(link.href).searchParams;
@@ -286,7 +286,7 @@ test('lead illustrations retain alt text without boilerplate or empty captions',
     assert.match(figure, /alt="[^"]+"/);
     assert.doesNotMatch(figure, /Illustration of the fictional scenario\./);
     if (!artFor({slug, data}).caption) assert.doesNotMatch(figure, /<figcaption/);
-    assert.match(html, /class="label">Satire · In a parallel universe<\/p>/);
+    assert.match(html, /class="label">Satire · From a parallel universe<\/p>/);
   }
 });
 
