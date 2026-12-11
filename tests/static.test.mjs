@@ -68,7 +68,10 @@ test('mode controls both directory listings and direct article routes', () => {
 test('each visible story preserves disclosure, anchors and sharing', () => {
   for (const { slug, data } of cases.filter(({ data }) => visible(data))) {
     const story = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
-    assert.match(story, /<p class="label">In a parallel universe<\/p>\s*<h1[^>]*id="headline"/);
+    assert.match(story, /<p class="label">Satire · In a parallel universe<\/p>\s*<h1[^>]*id="headline"/);
+    assert.match(story, /property="og:title" content="Satire: /);
+    assert.match(story, /name="twitter:title" content="Satire: /);
+    assert.match(story, /property="og:description" content="Satire\. /);
     assert.doesNotMatch(story, /data-share="disclaimer"/);
     if (data.aiDisclosure) assert.match(story, /How this was made/);
     if (preview) assert.match(story, /noindex,nofollow/);
@@ -95,7 +98,7 @@ test('stories with teaser art expose a large card and a real JPEG', () => {
   }
 });
 
-test('plain share text leads with the article or card headline', () => {
+test('plain share text leads with a cue appropriate to the article or card', () => {
   const script = readFileSync('src/components/Sharing.astro', 'utf8').match(/<script is:inline>([\s\S]+)<\/script>/)?.[1];
   assert.ok(script);
   for (const { slug, data } of cases.filter(({ data }) => visible(data))) {
@@ -103,7 +106,10 @@ test('plain share text leads with the article or card headline', () => {
     const decode = value => value.replace(/&(amp|quot|apos|lt|gt|#39);/g, (_, key) => ({amp:'&',quot:'"',apos:"'",'#39':"'",lt:'<',gt:'>'})[key]);
     const actualTitle = story.match(/<details[^>]*data-share(?:="")?(?=\s|>)[^>]*data-title="([^"]+)"/)?.[1];
     assert.equal(actualTitle && decode(actualTitle), data.title, 'Whole-article share uses the story headline');
-    const defs = [{ share: '', title: data.title, kind: 'fiction' }, ...data.points.map(point => ({ share: 'evidence-' + point.id, title: point.question, kind: 'analysis' }))];
+    const defs = [{ share: '', title: data.title, kind: 'fiction' }, ...data.points.flatMap(point => [
+      { share: 'evidence-' + point.id, title: point.question, kind: 'analysis' },
+      { share: 'share-' + point.id, title: point.headline, kind: 'comparison' },
+    ])];
     const native = [];
     const menus = defs.map(dataset => {
       const links = ['x','bluesky','whatsapp'].map(platform => ({ dataset: {platform} }));
@@ -120,15 +126,18 @@ test('plain share text leads with the article or card headline', () => {
     });
     for (const menu of menus) {
       const expectedUrl = location.href + (menu.dataset.share ? '#' + menu.dataset.share : '');
+      const label = { fiction: 'Satire', analysis: 'Analysis of a satirical story', comparison: 'Satire and real reporting' }[menu.dataset.kind];
+      const expectedTitle = label + ': ' + menu.dataset.title;
       for(const link of menu.links) {
         const params = new URL(link.href).searchParams;
-        assert.equal(params.get('text').split('\n')[0], menu.dataset.title);
-        assert.match(params.get('text'), /fictional/i);
+        assert.equal(params.get('text').split('\n')[0], expectedTitle);
+        assert.doesNotMatch(params.get('text'), /role reversal/i);
         if (link.dataset.platform === 'x') assert.equal(params.get('url'), expectedUrl);
         else assert.deepEqual(params.get('text').match(/https?:\/\/[^\s]+/g), [expectedUrl]);
       }
       menu.querySelector('[data-native]').click();
-      assert.equal(native.at(-1).text.split('\n')[0], menu.dataset.title);
+      assert.equal(native.at(-1).text.split('\n')[0], expectedTitle);
+      assert.equal(native.at(-1).title, expectedTitle + ' | HonestlyFake.news');
       assert.equal(native.at(-1).url, expectedUrl);
     }
   }
@@ -216,7 +225,7 @@ test('lead illustrations retain alt text without boilerplate or empty captions',
     assert.match(figure, /alt="[^"]+"/);
     assert.doesNotMatch(figure, /Illustration of the fictional scenario\./);
     if (!artFor({slug, data}).caption) assert.doesNotMatch(figure, /<figcaption/);
-    assert.match(html, /class="label">In a parallel universe<\/p>/);
+    assert.match(html, /class="label">Satire · In a parallel universe<\/p>/);
   }
 });
 

@@ -31,11 +31,12 @@
     const actions=tools.querySelector(".share-actions"), status=tools.querySelector(".share-status");
     const manual=tools.querySelector(".share-manual"), native=tools.querySelector("[data-native]");
     const url = new URL(location.href); url.search=""; url.hash=tools.dataset.share;
-    const point=tools.dataset.share;
-    const headline = tools.dataset.title;
+    const kind = tools.dataset.kind;
+    const label = kind === "analysis" ? "Analysis of a satirical story"
+      : kind === "comparison" ? "Satire and real reporting" : "Satire";
+    const headline = label + ": " + tools.dataset.title;
     const title = headline + " | HonestlyFake.news";
-    const context=tools.dataset.kind==="analysis" ? "Source notes and analysis for an Honestly Fake News fictional role reversal." : "A fictional role reversal with real sources, by Honestly Fake News.";
-    const description=headline+"\n"+context;
+    const description = headline + "\nHonestlyFake.news";
     const data={title, text:description, url:url.href};
     const destinations={
       x:"https://twitter.com/intent/tweet?"+new URLSearchParams({text:description,url:url.href}),

@@ -61,11 +61,11 @@ const illustration = (articleArt as Record<string, typeof c.illustration>)[entry
 const illustrationWidths = illustration ? (illustrationVariants as Record<string, number[]>)[illustration.path] : undefined;
 const illustrationSrcset = illustration && illustrationWidths?.map(width => base + illustration.path.replace(/\.jpg$/, '-' + width + '.webp') + ' ' + width + 'w').join(', ');
 const reflection = c.reflection.replace(/^Read the source in its own words\.\s*/i, '').trim();
-const meta = 'Fictional story. ' + c.summary;
+const meta = 'Satire. ' + c.summary;
 ---
-<Site title={`HonestlyFake.news | Fiction: ${c.title}`} description={meta} type="article" showArchiveSearch aiDisclosure={c.aiDisclosure} shareImage={c.shareImage}>
+<Site title={`HonestlyFake.news | Fiction: ${c.title}`} socialTitle={`Satire: ${c.title} | HonestlyFake.news`} description={meta} type="article" showArchiveSearch aiDisclosure={c.aiDisclosure} shareImage={c.shareImage}>
 <main class="story-layout" id="main-content" tabindex="-1"><section class="opening" aria-labelledby="headline"><article>
-<p class="label">In a parallel universe</p>
+<p class="label">Satire · In a parallel universe</p>
 <h1 id="headline"><Inline parts={c.headline} /></h1>
 <p class="standfirst">{c.standfirst}</p>
 {illustration && <figure class="lead-illustration"><picture>{illustrationSrcset && <source type="image/webp" srcset={illustrationSrcset} sizes="(max-width: 48rem) calc(100vw - 2rem), 46rem" />}<img src={base + illustration.path} width={illustration.width} height={illustration.height} alt={illustration.alt} decoding="async" fetchpriority="high" /></picture>{illustration.caption && <figcaption>{illustration.caption}</figcaption>}</figure>}
@@ -75,12 +75,12 @@ const meta = 'Fictional story. ' + c.summary;
 <Share title={c.title} />
 <details class="gate outer" id="compare"><summary>Compare the stories</summary>
 <section class="reveal" aria-labelledby="compare-title">
-<div class="reveal-lead"><div class="intro"><div class="pair-top"><h2 id="compare-title">The original reporting</h2><Share target="compare" title="The original reporting" /></div><p>{c.reveal}</p></div>
+<div class="reveal-lead"><div class="intro"><div class="pair-top"><h2 id="compare-title">The original reporting</h2><Share target="compare" kind="comparison" title="The original reporting" /></div><p>{c.reveal}</p></div>
 <div class="source"><p><strong>The original:</strong> <a href={c.source.url}>{c.source.title}</a></p><p class="note">{c.source.credit}</p><p><a href={c.source.url}>Read the full original at {c.source.publication} ↗</a></p></div></div>
 <section class="comparison-section" id="investigate" aria-labelledby="investigate-title">
 <div class="intro"><div class="pair-top"><h2 id="investigate-title">What the story leaves out</h2><Share target="investigate" kind="analysis" title="What the story leaves out"/></div></div>
 {c.points.map((p,i) => { const challenge = challengesFor(entry.id, p.id); const keySource = keySources?.[p.id]; return <div class="challenge-layout"><article id={`share-${p.id}`} class="pair comparison-row">
-<div class="pair-top comparison-heading"><h3><span>{i+1}.</span> {p.headline}</h3><Share target={`share-${p.id}`} title={p.headline}/></div>
+<div class="pair-top comparison-heading"><h3><span>{i+1}.</span> {p.headline}</h3><Share target={`share-${p.id}`} kind="comparison" title={p.headline}/></div>
 <div class:list={['comic-duo', 'comparison-grid', { 'long-quotes': Math.max(p.fictionQuote.length, p.sourceQuote.length) > 100 }]}>
 <div class="panel fictional"><p class="label">Honestly fake</p><p><a class="quote-link" href={`#the-${p.id}`} aria-label={p.fictionQuote + ' — highlight this in our story'}><mark class="match">{p.fictionQuote}</mark><span class="quote-direction" aria-hidden="true">↑</span></a></p></div>
 <div class="panel original-panel"><p class="label">Technically true</p><p><a class="quote-link" href={p.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={p.sourceQuote + ' — open the original source in a new tab'}><q><mark class="match">{p.sourceQuote}</mark></q><span class="quote-direction" aria-hidden="true">↗</span></a></p></div>
