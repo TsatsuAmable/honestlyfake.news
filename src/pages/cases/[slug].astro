@@ -1,6 +1,7 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Site from '../../layouts/Site.astro';
+import MoreStories from '../../components/MoreStories.astro';
 import Share from '../../components/Share.astro';
 import Sharing from '../../components/Sharing.astro';
 import Inline from '../../components/Inline.astro';
@@ -10,12 +11,34 @@ import ReaderChallenges from '../../components/ReaderChallenges.astro';
 import { challengesFor, validateChallengeTargets } from '../../lib/reader-challenges';
 
 export async function getStaticPaths() {
+  // Vary the sample by story, not by visitor; keep the static output reproducible.
+  function recommendationRank(current: string, candidate: string) {
+    let hash = 2166136261;
+    for (const character of current + ':' + candidate) {
+      hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
+    }
+    return (hash ^ (hash >>> 16)) >>> 0;
+  }
   const cases = await getCollection('cases');
   validateChallengeTargets(new Map(cases.map(entry => [entry.id, new Set(entry.data.points.map(point => point.id))])));
+  const approved = cases.filter(({ data }) => data.editorial.status === 'approved')
+    .map(({ id, data }) => ({ id, title: data.title }));
   return cases.filter(({ data }) => process.env.HFN_PREVIEW === '1' || data.editorial.status === 'approved')
-    .map(entry => ({ params: { slug: entry.id }, props: { entry } }));
+    .map(entry => ({
+      params: { slug: entry.id },
+      props: {
+        entry,
+        recommendations: approved.filter(({ id }) => id !== entry.id)
+          .map(story => ({ story, rank: recommendationRank(entry.id, story.id) }))
+          .sort((a, b) => a.rank - b.rank || a.story.id.localeCompare(b.story.id))
+          .slice(0, 3).map(({ story }) => story),
+      },
+    }));
 }
-const { entry } = Astro.props as { entry: CollectionEntry<'cases'> };
+const { entry, recommendations } = Astro.props as {
+  entry: CollectionEntry<'cases'>;
+  recommendations: { id: string; title: string }[];
+};
 const c = entry.data;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const illustration = (articleArt as Record<string, typeof c.illustration>)[entry.id] ?? c.illustration;
@@ -63,6 +86,7 @@ const meta = 'Fictional story. ' + c.summary;
 {c.interpretation?.length ? <details class="gate invest" id="interpretation"><summary>Our reading, if you want it</summary><div class="intro section-gap"><div class="pair-top"><h3>Our reading</h3><Share target="interpretation" kind="analysis" title="Our reading" /></div>{c.interpretation.map(p => <p><strong>{p.label}</strong> <Inline parts={p.body} /></p>)}</div></details> : null}
 <section class="toolkit" id="toolkit" aria-labelledby="toolkit-title"><div class="pair-top"><h3 id="toolkit-title">Questions worth keeping</h3><Share target="toolkit" kind="analysis" title="Questions worth keeping" /></div><ul>{c.questions.map(question => <li>{question}</li>)}</ul></section>
 </section></section></details></div></main>
+<MoreStories stories={recommendations} />
 <Sharing />
 </Site>
 

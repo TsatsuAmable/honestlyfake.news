@@ -126,3 +126,27 @@ for (const { slug, data } of published) {
     await expectNoHorizontalScroll(page);
   });
 }
+
+test.describe('story recommendations without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('readers can reach another published story from before the footer', async ({ page }) => {
+    const current = published[0]?.slug;
+    test.skip(!current || published.length < 2, 'Requires two published stories');
+    await page.goto('/cases/' + current + '/');
+    const panel = page.getByRole('navigation', { name: 'More stories' });
+    await expect(panel.getByRole('heading', { name: 'More stories', level: 2 })).toBeVisible();
+    const cardLinks = panel.getByRole('link');
+    await expect(cardLinks).toHaveCount(Math.min(3, published.length - 1));
+    const articleBottom = (await page.locator('main').boundingBox()).y + (await page.locator('main').boundingBox()).height;
+    const { y, height } = await panel.boundingBox();
+    const footerTop = (await page.locator('footer').boundingBox()).y;
+    expect(y).toBeGreaterThanOrEqual(articleBottom);
+    expect(y + height).toBeLessThanOrEqual(footerTop);
+    await expectNoHorizontalScroll(page);
+    const next = await cardLinks.first().getAttribute('href');
+    expect(next).not.toBe('/cases/' + current + '/');
+    await cardLinks.first().click();
+    await expect(page).toHaveURL(next);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  });
+});
