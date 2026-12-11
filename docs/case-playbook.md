@@ -8,6 +8,18 @@ Record the selection rule, why the story qualifies, how you searched for evidenc
 
 Choose the device after identifying the mechanism. Actor inversion can make a possible double standard visible, but cannot establish a reader effect without a separate test. Drop or narrow the swap if legal or geopolitical differences change the claim. Use scale contrast for a missing denominator, chronology for a missing action, bureaucratic translation when unequal obligations hide behind polite language, and genre parody when the format lends a claim more certainty than the evidence. The device is a tool, not the subject of the story. Don't use a swap simply because the last piece did.
 
+### Follow the incentive, one step at a time
+
+Use this when several rules or incentives sound reasonable in isolation, but together produce a result the reader can recognise as absurd or unfair.
+
+1. Start with one person trying to do something ordinary. Keep their goal in view as the scene develops.
+2. Let each step arise from the previous one. Add one documented rule or incentive at a time, and show what it changes for the person. In the oil story, the seller can ship, then learns which buyers qualify, then discovers they still need permission to spend the proceeds.
+3. End on a consequence or a reveal about who benefits. Let the reader make the connection. Don't have a character explain the joke.
+
+Check each step separately against a source. Distinguish a documented sequence from a fictional sequence that illustrates how the rules interact. Don't present optional or alternative outcomes as inevitable, combine rules that did not coexist, or imply someone intended the outcome unless the evidence supports it. If the ending only works with an invented rule, change the ending. On the cold read, ask where the ordinary task changed and who still had a choice.
+
+Craft reference: [“Daddy’s Muffin” by @noneofthisisok](https://www.instagram.com/p/Dgue3EyG2Vm/). Use it as an example of escalation, not as evidence or a template for the jokes, characters, or artwork.
+
 Cold-read only the headline, standfirst and brief, without the source or comparison. A reader should know who wants what, what stops them, and what they have to do next. If the absurdity only makes sense after the reveal, rewrite the scene. The deck belongs to the story, not to the joke or our explanation of it.
 
 ## The case file
