@@ -17,7 +17,9 @@
   ],
   "order": 7,
   "editorial": {
-    "status": "draft"
+    "status": "approved",
+    "approvedBy": "Tsatsu Amable",
+    "approvedAt": "2026-12-11T07:05:28.626Z"
   },
   "aiDisclosure": "AI helped draft the satire and analysis and generate the illustrations.",
   "paragraphs": [
