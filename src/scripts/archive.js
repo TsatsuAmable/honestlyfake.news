@@ -73,12 +73,45 @@ function card(story) {
   }
   return li;
 }
-function pageLink(page, label) {
-  const params = new URLSearchParams(query);
-  params.set('p', String(page));
-  const link = node('a', label);
-  link.href = api + '?' + params;
-  return link;
+const applied = document.getElementById('arc-applied');
+const filterLinks = document.getElementById('arc-filter-links');
+const clear = document.getElementById('arc-clear');
+const empty = document.getElementById('arc-empty');
+const emptyNote = document.getElementById('arc-empty-note');
+const emptyActions = document.getElementById('arc-empty-actions');
+const active = { q, region: regionField.value, theme: themeField.value };
+
+function archiveHref(overrides = {}) {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries({ ...active, ...overrides })) {
+    if (value) params.set(key, String(value));
+  }
+  const suffix = params.toString();
+  return suffix ? api + '?' + suffix : api;
+}
+function link(label, href) {
+  const anchor = node('a', label);
+  anchor.href = href;
+  return anchor;
+}
+const clearHref = archiveHref({ region: '', theme: '' });
+for (const key of ['region', 'theme']) {
+  if (!active[key]) continue;
+  const remove = link(active[key], archiveHref({ [key]: '' }));
+  remove.setAttribute('aria-label', 'Remove ' + key + ': ' + active[key]);
+  const cross = node('span', '×');
+  cross.setAttribute('aria-hidden', 'true');
+  remove.append(cross);
+  filterLinks.append(remove);
+}
+clear.href = clearHref;
+applied.hidden = !filterLinks.childElementCount;
+
+function showEmpty(statusText, note, ...actions) {
+  status.textContent = statusText;
+  emptyNote.textContent = note;
+  emptyActions.replaceChildren(...actions);
+  empty.hidden = false;
 }
 async function filter() {
   status.textContent = 'Searching…';
@@ -86,20 +119,35 @@ async function filter() {
     const response = await fetch(api + (terms.length ? 'search-index.json' : 'catalog.json'));
     if (!response.ok) throw new Error('Archive index unavailable');
     const records = await response.json();
-    const hits = records.filter(record => (!regionField.value || record.regions.includes(regionField.value)) &&
-      (!themeField.value || record.themes.includes(themeField.value)))
+    const matches = q && !terms.length ? [] : records
       .map((record, order) => ({ record, order, score: score(record) }))
-      .filter(hit => hit.score >= 0).sort((a,b) => b.score - a.score || a.order - b.order);
+      .filter(hit => hit.score >= 0);
+    const hits = matches.filter(({ record }) => (!active.region || record.regions.includes(active.region)) &&
+      (!active.theme || record.themes.includes(active.theme)))
+      .sort((a,b) => b.score - a.score || a.order - b.order);
     const size = 20, max = Math.max(1, Math.ceil(hits.length / size));
     const at = Math.max(1, Math.min(max, Number.parseInt(query.get('p'), 10) || 1));
     list.replaceChildren(...hits.slice((at - 1) * size, at * size).map(hit => card(hit.record)));
-    status.textContent = hits.length ? hits.length + (hits.length === 1 ? ' story found.' : ' stories found.') : 'No stories match. Try clearing a filter.';
+    if (hits.length) {
+      status.textContent = hits.length + (hits.length === 1 ? ' story found.' : ' stories found.');
+    } else if (matches.length && (active.region || active.theme)) {
+      clear.hidden = true;
+      empty.dataset.reason = 'filters';
+      showEmpty('No stories match these filters.',
+        "It is right that we respect your filters. However, we are pleased to report that not a single story got through.",
+        link('Clear filters', clearHref));
+    } else if (q) {
+      showEmpty('No stories match that search.', 'Try a shorter search, a topic or a place.',
+        link('Edit search', '#arc-q'), link('Browse all stories', api));
+    } else {
+      showEmpty('No stories are in the archive yet.', 'Check back after the next edition.');
+    }
     pagination.replaceChildren();
-    if (at > 1) pagination.append(pageLink(at - 1, '← Previous'));
+    if (at > 1) pagination.append(link('← Previous', archiveHref({ p: at - 1 })));
     if (max > 1) pagination.append(node('span', 'Page ' + at + ' of ' + max));
-    if (at < max) pagination.append(pageLink(at + 1, 'Next →'));
+    if (at < max) pagination.append(link('Next →', archiveHref({ p: at + 1 })));
   } catch {
     status.textContent = 'Search is unavailable. You can still browse the stories below.';
   }
 }
-if (q || regionField.value || themeField.value) filter();
+if (q || active.region || active.theme) filter();
