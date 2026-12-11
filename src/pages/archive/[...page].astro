@@ -91,8 +91,9 @@ h1{margin:0;font:700 1.6rem/1.15 var(--serif)}form label{display:block}
   .toolbar input{flex:1;min-width:0}
 }
 @media(min-width:52rem){
-  #arc-results :global(.arc-has-thumb){display:grid;grid-template-columns:minmax(0,1fr) 9rem;align-items:center;gap:1.25rem}
-  #arc-results :global(.arc-thumb){display:block}
+  #arc-results :global(.arc-has-thumb){display:grid;grid-template-columns:8rem minmax(0,1fr);grid-template-areas:"thumb story";align-items:center;gap:1rem}
+  #arc-results :global(.arc-story){grid-area:story}
+  #arc-results :global(.arc-thumb){display:block;grid-area:thumb}
   #arc-results :global(.arc-thumb img){display:block;width:100%;height:auto;aspect-ratio:2 / 1;object-fit:contain;background:var(--cream)}
 }
 @media(min-width:52rem){.archive{grid-template-columns:18rem minmax(0,1fr);gap:1.6rem}aside{border-right:1px solid var(--border);padding-right:1rem}aside nav,.facets{display:grid}.facets{margin-top:1rem}aside nav a{display:flex;align-items:center;min-height:44px}}

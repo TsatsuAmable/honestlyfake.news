@@ -358,7 +358,8 @@ test('archive art appears beside desktop stories without downloading it on phone
       await expect(img).toHaveAttribute('alt', '');
       const art = await img.boundingBox();
       const text = await row.locator('.arc-story').boundingBox();
-      expect(art.x).toBeGreaterThanOrEqual(text.x + text.width);
+      expect(art.x + art.width).toBeLessThanOrEqual(text.x);
+      expect(text.x - art.x - art.width).toBeLessThanOrEqual(24);
       expect(art.width).toBeLessThanOrEqual(160);
     }
     await expectNoHorizontalScroll(page);
