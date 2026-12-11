@@ -242,3 +242,33 @@ test('archive sidebar links provide roomy tap targets on desktop', async ({ page
     .getByRole('link', { name: 'How we choose stories' });
   expect((await methodsLink.boundingBox()).height).toBeGreaterThanOrEqual(44);
 });
+
+test('article header search sits beside the tagline and opens the archive', async ({ page }) => {
+  await page.goto('/cases/venezuela/');
+  const header = page.locator('.brand-header');
+  const search = header.getByRole('link', { name: 'Search and browse stories' });
+  await expect(search).toBeVisible();
+  await expect(search.locator('svg')).toBeVisible();
+  const target = await search.boundingBox();
+  const tag = await header.locator('.tag').boundingBox();
+  // The printed bubble is tilted. Measure the normal-flow rows, not the
+  // painted vertical displacement from that intentional rotation.
+  const rowOffset = await header.locator('.tag').evaluate(tag => {
+    const setup = tag.querySelector('.tag-setup');
+    const payoff = tag.querySelector('.tag-payoff');
+    if (setup.offsetParent !== payoff.offsetParent) throw new Error('Tagline halves must share a layout reference');
+    return Math.abs(setup.offsetTop - payoff.offsetTop);
+  });
+  expect(rowOffset, 'the tagline must stay on one layout row').toBeLessThanOrEqual(1);
+  expect(target.x).toBeGreaterThanOrEqual(tag.x + tag.width);
+  expect(Math.abs(target.y + target.height / 2 - tag.y - tag.height / 2)).toBeLessThan(4);
+  expect(target.width).toBeGreaterThanOrEqual(44);
+  expect(target.height).toBeGreaterThanOrEqual(44);
+  await expectNoHorizontalScroll(page);
+  await expect(page.locator('#compare')).not.toHaveAttribute('open', '');
+  await search.focus();
+  await expect(search).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/archive\/$/);
+  await expect(page.getByRole('searchbox', { name: 'Search the archive' })).toBeVisible();
+});

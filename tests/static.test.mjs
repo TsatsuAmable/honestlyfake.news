@@ -335,3 +335,14 @@ test('missing pages have a branded 404 with base-safe recovery links', () => {
   assert.equal(links.get('Back to Latest'), base);
   assert.equal(links.get('Browse all stories'), base + 'archive/');
 });
+
+test('article mastheads expose the searchable archive under the site base', () => {
+  const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
+  const article = readFileSync('dist/cases/venezuela/index.html', 'utf8');
+  const header = article.match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0];
+  assert.ok(header && header.includes('href="' + base + 'archive/" aria-label="Search and browse stories"'));
+  assert.match(header, /class="article-archive-search"[^>]*>\s*<svg[^>]*aria-hidden="true"/);
+  for (const path of ['404.html', 'methods/index.html', 'archive/index.html']) {
+    assert.doesNotMatch(readFileSync('dist/' + path, 'utf8'), /class="article-archive-search"/);
+  }
+});

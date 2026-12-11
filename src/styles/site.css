@@ -54,3 +54,20 @@
 
 .skip-link{position:fixed;inset-block-start:.75rem;inset-inline-start:1rem;z-index:100;padding:.5rem .8rem;min-height:44px;background:var(--cream);color:var(--ink);font-weight:700}
 .skip-link:not(:focus){width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Match the mobile homepage: a quiet archive shortcut beside the tagline. */
+.brand-header-with-search .brand-voice{flex-wrap:nowrap;gap:.35rem}
+.brand-header-with-search .brand-voice .tag{flex:none;white-space:nowrap}
+.article-archive-search{display:inline-grid;place-items:center;min-width:44px;min-height:44px;flex:none}
+.article-archive-search:hover{color:var(--ink)}
+@media(max-width:34rem){
+  .brand-header-with-search .brand-voice{width:100%;justify-content:space-between}
+}
+@media(max-width:22.5rem){
+  .brand-header-with-search .brand-voice .tag{font-size:.67rem;padding-inline:.25rem}
+  .article-archive-search{margin-inline-end:-.35rem}
+}
+@media(max-width:19.99rem){
+  .brand-header-with-search .brand-voice{flex-wrap:wrap}
+  .brand-header-with-search .brand-voice .tag{white-space:normal}
+}
