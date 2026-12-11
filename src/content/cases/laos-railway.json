@@ -33,11 +33,11 @@
     ],
     [
       {
-        "text": "At the anniversary ceremony, a company director described the line as a gift to the communities along the route.",
-        "id": "railway-benefit"
+        "text": "At the anniversary ceremony, a company director described the line as a gift to the communities along the route. Helen heard the remarks over the station loudspeaker on her way back. Daniel had taken the morning off to attend another meeting about his field. "
       },
       {
-        "text": " Helen heard the remarks over the station loudspeaker on her way back. Daniel had taken the morning off to attend another meeting about his field. The next meeting will be in six weeks. The next train is at 5:12."
+        "text": "The next meeting will be in six weeks. The next train is at 5:12.",
+        "id": "railway-benefit"
       }
     ]
   ],
@@ -52,15 +52,15 @@
   "points": [
     {
       "id": "railway-benefit",
-      "headline": "A gift to the people who supplied the land",
-      "fictionQuote": "At the anniversary ceremony, a company director described the line as a gift to the communities along the route.",
+      "headline": "The trains were running. Some land payments were still outstanding.",
+      "fictionQuote": "The next meeting will be in six weeks. The next train is at 5:12.",
       "sourceUrl": "https://en.ndrc.gov.cn/netcoo/achievements/202301/t20230131_1348782.html#:~:text=has%20brought%20great%20benefits%20to%20the%20Lao%20people",
       "sourceQuote": "has brought great benefits to the Lao people",
-      "note": "A timetable for the benefits. No timetable for the bill.",
-      "question": "Who was still waiting after the trains started running?",
-      "context": "A January 2023 Xinhua feature republished by China’s planning commission reports shorter journeys and new freight traffic, and presents those gains as a broad national success.",
-      "assumption": "The people whose lives the line improved stand in for everyone who had to make room for it.",
-      "take": "The anniversary report has a timetable for the people who gained time. It has no time for the people who gave up the land.",
+      "note": "A shorter journey for passengers and a wait for payment for landowners can both be true.",
+      "question": "Who gained time, and who gave up land?",
+      "context": "Xinhua’s January 2023 feature reports shorter journeys and new freight traffic, drawing in part on Lao leaders. It describes those gains as a benefit to Laos as a whole. It isn’t an account of how land compensation was handled.",
+      "assumption": "If the country gained, the people whose land was acquired must have gained too.",
+      "take": "The shorter journeys and new freight links were worth reporting. They don’t tell us how the people whose land was acquired fared. Some were still waiting for compensation. That matters when judging the project as a whole; it doesn’t show that Xinhua misled readers or that China owed the payments.",
       "evidence": [
         {
           "text": "The Laotian Times",
@@ -74,14 +74,21 @@
           "url": "https://www.rfa.org/english/news/laos/rail-06172021143750.html"
         },
         {
-          "text": ". Nor is this evidence that the freight or passenger benefits were false. A story about riders can legitimately stick to riders; Xinhua widened its own claim to what the railway meant for the Lao people. That’s where showing only one side of the ledger matters. This is about the launch and early years, not who still awaits payment now."
+          "text": ". "
+        },
+        {
+          "text": "The Lao News Agency",
+          "url": "https://kpl.gov.la/EN/detail.aspx?id=32075"
+        },
+        {
+          "text": " reported in 2018 that provincial officials in Laos would approve payments. That shows they had a role in administering compensation. It does not establish who funded or owed every outstanding payment. The evidence here concerns the project’s early years, not who is still waiting now."
         }
       ]
     }
   ],
   "questions": [
-    "Who gained time, and who supplied the land?",
-    "Is a story about one group’s gains being presented as a verdict on the whole project?"
+    "Who gained time, and who gave up land?",
+    "What does a well-supported claim about a project’s benefits leave unanswered about how its costs were shared?"
   ],
   "illustration": {
     "path": "illustrations/laos-railway.jpg",
@@ -92,5 +99,6 @@
   "shareImage": {
     "path": "social/laos-railway-v2.jpg",
     "alt": "A pocket watch whose chain turns into a railway track beside ploughed land."
-  }
+  },
+  "comparisonHeading": "Who gained and who bore the cost?"
 }
