@@ -286,3 +286,46 @@ test('a key source is available without expanding the rest of the evidence', asy
   await expect(source).toBeVisible();
   await expectNoHorizontalScroll(page);
 });
+
+test('homepage and archive use the same compact teaser', async ({ page, isMobile }) => {
+  if (isMobile) await page.setViewportSize({ width: page.viewportSize().width, height: 640 });
+  await page.goto('/');
+  const cards = page.locator('[data-case]');
+  const first = cards.first();
+  const headline = await first.getByRole('heading').innerText();
+  const teaser = await first.locator('.listing-teaser').innerText();
+  expect(teaser.length).toBeLessThanOrEqual(130);
+  if (isMobile && await cards.count() > 1) {
+    await expect(cards.nth(1).getByRole('heading')).toBeInViewport();
+  }
+  await page.goto('/archive/');
+  const row = page.locator('#arc-results li').filter({ has: page.getByRole('heading', { name: headline, exact: true }) });
+  await expect(row.locator('p')).toHaveText(teaser);
+});
+
+test('dated cards show the archive regions next to their publication date', async ({ page }) => {
+  async function check(metadata, data) {
+    await expect(metadata).toBeVisible();
+    await expect(metadata.locator('time')).toHaveAttribute('datetime', data.editorial.approvedAt);
+    await expect(metadata.locator('time')).toHaveText(new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(data.editorial.approvedAt)));
+    const regions = data.regions ?? [];
+    if (regions.length) await expect(metadata.locator('.card-regions')).toHaveText(regions.join(', '));
+    else await expect(metadata.locator('.card-regions')).toHaveCount(0);
+  }
+  await page.goto('/');
+  for (const card of await page.locator(homepageCard).all()) {
+    const href = await card.getByRole('heading').getByRole('link').getAttribute('href');
+    const story = published.find(({ slug }) => href.endsWith('/' + slug + '/'));
+    if (story) await check(card.locator('.card-date'), story.data);
+  }
+  await expectNoHorizontalScroll(page);
+
+  const multiRegion = published.find(({ data }) => data.regions?.length > 1);
+  for (const url of ['/archive/', '/archive/?region=' + encodeURIComponent(multiRegion.data.regions[0])]) {
+    await page.goto(url);
+    if (url.includes('?')) await expect(page.locator('#arc-status')).toContainText('found.');
+    const row = page.locator('#arc-results > li').filter({ has: page.getByRole('link', { name: multiRegion.data.title, exact: true }) });
+    await check(row.locator('.card-date'), multiRegion.data);
+    await expectNoHorizontalScroll(page);
+  }
+});

@@ -23,3 +23,5 @@ Apply the [editorial guardrails](docs/editorial-guardrails.md) to every new or m
 - Run `npm ci` and `npm test`. Open the actual homepage and article on narrow and desktop screens; verify quote targets, comparison/evidence round trips, section shares and no footer share.
 
 To surface a key source on an analysis card, add an optional entry to `src/data/key-sources.json` under the story slug and point ID. Give the link a short, specific label and reuse the exact URL already cited under that point’s evidence. Pick a source that supports a concrete claim in the card, not the one with the most familiar publisher; leave the slot empty if no single source is a useful starting point. The full evidence stays intact.
+
+Listing teasers live in `src/data/story-teasers.json`. Write a short, concrete hook (up to 130 characters) in the fictional story’s world. The homepage, archive and More stories use it without changing article prose or the original text used for search. Keep the source and the reveal out of the hook.

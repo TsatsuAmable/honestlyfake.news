@@ -37,7 +37,7 @@ const dateLabel = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZo
     <noscript><p>Search and filters need JavaScript. You can still browse all stories below.</p></noscript>
     <p id="arc-status" role="status"></p>
     <ul id="arc-results">
-      {page.data.map(story => <li><h2><a href={story.href}>{story.title}</a></h2><p>{story.summary}</p>{story.date && <time datetime={story.date}>{dateLabel.format(new Date(story.date))}</time>}</li>)}
+      {page.data.map(story => <li><h2><a href={story.href}>{story.title}</a></h2><p>{story.teaser}</p>{story.date && <span class="card-date"><time datetime={story.date}>{dateLabel.format(new Date(story.date))}</time>{story.regions.length ? <> · <span class="card-regions">{story.regions.join(', ')}</span></> : null}</span>}</li>)}
     </ul>
     <nav id="arc-pages" aria-label="Archive pages">
       {page.url.prev && <a rel="prev" href={withBase(page.url.prev)}>← Previous</a>}
@@ -62,7 +62,8 @@ h1{margin:0;font:700 1.6rem/1.15 var(--serif)}form label{display:block}
 #arc-results :global(h2){font:700 1.35rem/1.15 var(--serif);letter-spacing:-.02em;margin:0}
 #arc-results :global(h2 a){color:var(--ink)}
 #arc-results :global(p){margin:.25rem 0;max-width:68ch}
-#arc-results :global(time){font-size:.8rem;color:var(--muted)}
+#arc-results :global(.card-date){font-size:.8rem;color:var(--muted)}
+#arc-results :global(.card-date time){white-space:nowrap}
 #arc-pages{display:flex;gap:1rem;align-items:center;margin-top:1rem;font-size:.85rem}
 #archive-filters summary{min-height:44px;font-size:.88rem;font-weight:750;line-height:44px;cursor:pointer}
 @media(max-width:51.999rem){

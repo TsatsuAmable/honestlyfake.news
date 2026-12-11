@@ -1,5 +1,6 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { storyTeaser } from '../../lib/story-teaser';
 import Site from '../../layouts/Site.astro';
 import MoreStories from '../../components/MoreStories.astro';
 import Share from '../../components/Share.astro';
@@ -34,12 +35,7 @@ export async function getStaticPaths() {
   const approved = cases.filter(({ data }) => data.editorial.status === 'approved')
     .map(({ id, data }) => {
       const illustration = (articleArt as Record<string, typeof data.illustration>)[id] ?? data.illustration;
-      const standfirst = data.standfirst.trim();
-      // A letter's routing lines aren't a teaser; find its first substantive opening.
-      const opening = data.paragraphs.map(parts => parts.map(part => part.text ?? '').join('').trim())
-        .find(line => line.length >= 45 && !/^(to|from) the office\b/i.test(line));
-      const text = (standfirst.length >= 45 && !/^(to|from) the office\b/i.test(standfirst)) ? standfirst : opening ?? standfirst;
-      const teaser = text.length <= 160 ? text : text.slice(0, 157).replace(/\s+\S*$/, '').replace(/[,:;]$/, '') + '…';
+      const teaser = storyTeaser(id, data);
       return { id, title: data.title, teaser, illustration };
     });
   return cases.filter(({ data }) => process.env.HFN_PREVIEW === '1' || data.editorial.status === 'approved')

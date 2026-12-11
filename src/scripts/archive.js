@@ -39,11 +39,19 @@ function card(story) {
   const li = node('li', ''), heading = node('h2', ''), anchor = node('a', story.title);
   anchor.href = story.href;
   heading.append(anchor);
-  li.append(heading, node('p', story.summary));
+  li.append(heading, node('p', story.teaser ?? story.summary));
   if (story.date) {
     const date = node('time', dateLabel.format(new Date(story.date)));
     date.dateTime = story.date;
-    li.append(date);
+    const metadata = node('span', '');
+    metadata.className = 'card-date';
+    metadata.append(date);
+    if (story.regions.length) {
+      const regions = node('span', story.regions.join(', '));
+      regions.className = 'card-regions';
+      metadata.append(' · ', regions);
+    }
+    li.append(metadata);
   }
   return li;
 }
