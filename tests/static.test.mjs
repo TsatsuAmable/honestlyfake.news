@@ -326,8 +326,8 @@ test('missing pages have a branded 404 with base-safe recovery links', () => {
   const trueResponse = html.indexOf('The server answered.', cards);
   const postscript = html.indexOf('Officials promised an inquiry into why you clicked the link.', cards);
   assert.ok(cards < fake && fake < trueResponse && trueResponse < postscript);
-  assert.match(html, /<aside[^>]*class="bubble missing-postscript"[^>]*aria-label="Postscript"/);
-  assert.doesNotMatch(html, /<strong>P\.S\.<\/strong>/);
+  assert.match(html, /<p[^>]*class="missing-postscript"[^>]*>/);
+  assert.match(html, /<strong[^>]*>P\.S\.<\/strong>/);
   assert.doesNotMatch(html, /<footer\b/);
   for (const fragment of ['honestly-fake', 'technically-true']) {
     assert.ok(html.includes('href="' + base + '#' + fragment + '"'), 'Missing working masthead link: ' + fragment);

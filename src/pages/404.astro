@@ -19,7 +19,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
         <div class="panel fictional"><dt class="label">Honestly fake</dt><dd>The matter is resolved.</dd></div>
         <div class="panel original-panel"><dt class="label">Technically true</dt><dd>The server answered.</dd></div>
       </dl>
-      <aside class="bubble missing-postscript" aria-label="Postscript"><p>Officials promised an inquiry into why you clicked the link.</p></aside>
+      <p class="missing-postscript"><strong>P.S.</strong> Officials promised an inquiry into why you clicked the link.</p>
       <nav aria-label="Find another story">
         <a href={base}>Back to Latest</a>
         <a href={base + 'archive/'}>Browse all stories</a>
@@ -39,7 +39,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   .missing-comparison{margin:.25rem 0 1rem}
   .missing-comparison dd{margin:0}
   .missing-comparison .label{min-height:0}
-  .missing-postscript{margin:1.25rem 0 1.1rem auto}
+  .missing-postscript{margin:1rem 0}
   @media(max-width:34rem){
     .missing .opening{padding-block:1.25rem}
     .dispatch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"spot standfirst" "copy copy";gap:.75rem;align-items:center;margin:.85rem 0 1rem}

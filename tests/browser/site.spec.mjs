@@ -223,8 +223,8 @@ test('missing article routes offer a way back to the archive', async ({ page, is
   await expect(cards.nth(1)).toContainText('Technically true');
   await expect(cards.nth(0)).toHaveClass(/\bfictional\b/);
   await expect(cards.nth(1)).toHaveClass(/\boriginal-panel\b/);
-  const postscript = page.getByRole('complementary', { name: 'Postscript' });
-  await expect(postscript).toHaveClass(/\bbubble\b/);
+  const postscript = page.locator('p.missing-postscript');
+  await expect(postscript.locator('strong')).toHaveText('P.S.');
   await expect(postscript).toContainText('Officials promised an inquiry into why you clicked the link.');
   expect(await postscript.evaluate(e => !!(e.previousElementSibling?.classList.contains('missing-comparison')))).toBe(true);
   await expect(comparison.getByText('The server answered.', { exact: true })).toBeVisible();
