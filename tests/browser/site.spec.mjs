@@ -43,8 +43,12 @@ test('homepage shows its masthead and gets to the stories promptly', async ({ pa
     expect(target.width).toBeGreaterThanOrEqual(44);
     expect(target.height).toBeGreaterThanOrEqual(44);
     const mark = await masthead.getByRole('link', { name: 'honestlyfake.news' }).boundingBox();
-    expect(Math.abs(target.y + target.height / 2 - mark.y - mark.height / 2)).toBeLessThan(4);
-    expect(target.x).toBeGreaterThan(mark.x + mark.width);
+    const tagline = await masthead.locator('.tag').boundingBox();
+    expect(target.y + target.height / 2).toBeGreaterThan(mark.y + mark.height);
+    expect(Math.abs(target.y + target.height / 2 - tagline.y - tagline.height / 2)).toBeLessThan(4);
+    expect(target.x).toBeGreaterThanOrEqual(tagline.x + tagline.width);
+    await expect(archiveLink).toHaveCSS('border-top-width', '0px');
+    await expect(archiveLink).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     await expect(page.getByRole('searchbox', { name: 'Find a story' })).toBeHidden();
   } else {
     await expect(page.getByRole('link', { name: 'Search and browse stories' })).toBeHidden();

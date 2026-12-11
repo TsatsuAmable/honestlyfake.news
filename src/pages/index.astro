@@ -15,7 +15,18 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
 <Site title="HonestlyFake.news" description="Fictional news briefs from HonestlyFake.news." hideMasthead>
 <div class="home" id="top">
   <aside class="home-menu">
-    <div class="brand-sidebar"><a class="logo logo-link" href={base}>honestlyfake<b>.news</b></a><BrandTagline /></div>
+    <div class="brand-sidebar">
+      <a class="logo logo-link" href={base}>honestlyfake<b>.news</b></a>
+      <div class="brand-row">
+        <BrandTagline />
+        <a class="mobile-browse" href={base + 'archive/'} aria-label="Search and browse stories">
+          <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="m15.1 15.1 4.9 4.9" />
+          </svg>
+        </a>
+      </div>
+    </div>
     <nav class="desktop-nav" aria-label="Browse stories">
       <div class="views" id="home-views">
         <a href={base} data-view="latest">Latest</a>
@@ -29,12 +40,6 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
       <button class="browse-submit">Apply filters</button></form>
       <a href={base + 'methods/'}>How we choose stories</a>
     </nav>
-    <a class="mobile-browse" href={base + 'archive/'} aria-label="Search and browse stories">
-      <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <circle cx="10.5" cy="10.5" r="6.5" />
-        <path d="m15.1 15.1 4.9 4.9" />
-      </svg>
-    </a>
   </aside>
   <main class="story-list" id="browse" aria-labelledby="case-heading">
     <div class="listing-bar">
@@ -82,16 +87,25 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
 #home-archive{display:inline-block;margin-top:1rem}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 [hidden]{display:none!important}
+.brand-row{display:contents}
 .mobile-browse{display:none}
 @media(max-width:51.999rem){
   .home{gap:.6rem;padding-top:.65rem}
-  .home-menu{position:relative}
-  .home-menu .logo{display:block;align-content:center;width:max-content;max-width:calc(100% - 3.25rem);min-height:44px;margin-bottom:0}
+  .home-menu .logo{display:block;width:max-content;max-width:100%;margin-bottom:.25rem}
   .home-menu .brand-sidebar{min-width:0}
-  .home-menu .brand-sidebar :global(.brand-voice){margin:.25rem 0 0}
+  .brand-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .home-menu .brand-sidebar :global(.brand-voice){margin:0}
   .home-menu .desktop-nav,#case-filter{display:none}
-  .mobile-browse{position:absolute;inset-block-start:0;inset-inline-end:0;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--border);border-radius:.35rem;background:var(--cream)}
+  .mobile-browse{display:inline-grid;place-items:center;min-width:44px;min-height:44px}
+  .mobile-browse:hover{color:var(--ink)}
   .listing-bar{padding-bottom:.5rem;margin-bottom:.7rem}
+}
+@media(max-width:22.5rem){
+  .home-menu .brand-sidebar :global(.tag){font-size:.67rem;padding-inline:.25rem;column-gap:.18rem}
+}
+@media(min-width:20rem) and (max-width:22.5rem){
+  .home-menu .brand-sidebar :global(.tag){flex-wrap:nowrap;max-inline-size:none}
+  .mobile-browse{margin-inline-end:-.5rem}
 }
 @media(min-width:52rem){
   .listing-bar{align-items:flex-end}
