@@ -1,0 +1,62 @@
+{
+  "border-tariff-denominator": {
+    "denominator": {
+      "label": "Canada’s account of U.S. border seizure data",
+      "url": "https://www.canada.ca/en/natural-resources-canada/news/2025/02/speaking-remarks.html"
+    }
+  },
+  "cuba-tariff-order": {
+    "citation": {
+      "label": "Fourth Geneva Convention, Article 2 (scope)",
+      "url": "https://ihl-databases.icrc.org/en/ihl-treaties/gciv-1949/article-2"
+    }
+  },
+  "island-return-agreement": {
+    "benefit": {
+      "label": "Signed Chagos treaty, Articles 6 and 11",
+      "url": "https://www.gov.uk/government/publications/ukmauritius-agreement-concerning-the-chagos-archipelago-including-diego-garcia-cs-mauritius-no12025"
+    }
+  },
+  "laos-railway": {
+    "railway-benefit": {
+      "label": "The Laotian Times on outstanding compensation",
+      "url": "https://laotiantimes.com/2023/08/04/vientiane-residents-affected-by-laos-china-railway-project-still-await-compensation/"
+    }
+  },
+  "namibia-hall": {
+    "terms-of-redress": {
+      "label": "Draft joint declaration, paragraphs 15–20",
+      "url": "https://www.dngev.de/wp-content/uploads/2024/11/joint-declaration_2021-05.pdf#page=5"
+    }
+  },
+  "tuvalu-radio": {
+    "security-consent": {
+      "label": "Falepili Union treaty, Article 4(4)",
+      "url": "https://www.dfat.gov.au/geo/tuvalu/australia-tuvalu-falepili-union-treaty/treaty-text-falepili-union"
+    }
+  },
+  "venezuela": {
+    "rescue": {
+      "label": "U.S. Treasury oil licence (General License 46A)",
+      "url": "https://ofac.treasury.gov/media/935001/download?inline="
+    },
+    "custody": {
+      "label": "UN Charter, Articles 2(4) and 51",
+      "url": "https://www.un.org/en/about-us/un-charter/full-text"
+    },
+    "mandate": {
+      "label": "Survey: reactions to Maduro’s removal (figure 5)",
+      "url": "https://www.atlanticcouncil.org/wp-content/uploads/2026/02/02.06.2026-ENG-VZLA-Gold-Glove-PPTX.v3.nd-1-public-2-18-AC-1.pdf#page=5"
+    },
+    "halo": {
+      "label": "Survey: the question about Venezuela’s future",
+      "url": "https://www.atlanticcouncil.org/wp-content/uploads/2026/02/02.06.2026-ENG-VZLA-Gold-Glove-PPTX.v3.nd-1-public-2-18-AC-1.pdf#page=8"
+    }
+  },
+  "wine-duties": {
+    "bargain": {
+      "label": "Australia’s statement on ending its WTO case",
+      "url": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/resolution-wine-dispute-china"
+    }
+  }
+}

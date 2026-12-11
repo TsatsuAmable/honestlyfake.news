@@ -346,3 +346,13 @@ test('article mastheads expose the searchable archive under the site base', () =
     assert.doesNotMatch(readFileSync('dist/' + path, 'utf8'), /class="article-archive-search"/);
   }
 });
+
+test('a named source is visible before the extended evidence for the oil-sales analysis', () => {
+  const html = readFileSync('dist/cases/venezuela/index.html', 'utf8');
+  const start = html.indexOf('id="evidence-rescue"');
+  const end = html.indexOf('class="analysis-sources"', start);
+  const visibleEvidence = html.slice(start, end);
+  assert.match(visibleEvidence, /class="key-source"/);
+  assert.match(visibleEvidence, /href="https:\/\/ofac\.treasury\.gov\/media\/935001\/download\?inline="/);
+  assert.match(visibleEvidence, /U\.S\. Treasury oil licence/);
+});

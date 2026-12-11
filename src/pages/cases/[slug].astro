@@ -6,6 +6,7 @@ import Share from '../../components/Share.astro';
 import Sharing from '../../components/Sharing.astro';
 import Inline from '../../components/Inline.astro';
 import articleArt from '../../data/article-art.json';
+import keySourceSelections from '../../data/key-sources.json';
 import illustrationVariants from '../../data/illustration-variants.json';
 import ReaderChallenges from '../../components/ReaderChallenges.astro';
 import { challengesFor, validateChallengeTargets } from '../../lib/reader-challenges';
@@ -20,6 +21,15 @@ export async function getStaticPaths() {
     return (hash ^ (hash >>> 16)) >>> 0;
   }
   const cases = await getCollection('cases');
+  for (const [slug, selections] of Object.entries(keySourceSelections)) {
+    const story = cases.find(entry => entry.id === slug);
+    for (const [pointId, source] of Object.entries(selections)) {
+      const point = story?.data.points.find(item => item.id === pointId);
+      if (!source.label.trim() || !point?.evidence.some(part => part.url === source.url)) {
+        throw new Error(`Key source for ${slug}/${pointId} must name an existing evidence link`);
+      }
+    }
+  }
   validateChallengeTargets(new Map(cases.map(entry => [entry.id, new Set(entry.data.points.map(point => point.id))])));
   const approved = cases.filter(({ data }) => data.editorial.status === 'approved')
     .map(({ id, data }) => {
@@ -49,6 +59,7 @@ const { entry, recommendations } = Astro.props as {
   recommendations: { id: string; title: string; teaser: string; illustration?: CollectionEntry<'cases'>['data']['illustration'] }[];
 };
 const c = entry.data;
+const keySources = (keySourceSelections as Record<string, Record<string, { label: string; url: string }>>)[entry.id];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const illustration = (articleArt as Record<string, typeof c.illustration>)[entry.id] ?? c.illustration;
 const illustrationWidths = illustration ? (illustrationVariants as Record<string, number[]>)[illustration.path] : undefined;
@@ -72,7 +83,7 @@ const meta = 'Fictional story. ' + c.summary;
 <div class="source"><p><strong>The original:</strong> <a href={c.source.url}>{c.source.title}</a></p><p class="note">{c.source.credit}</p><p><a href={c.source.url}>Read the full original at {c.source.publication} ↗</a></p></div></div>
 <section class="comparison-section" id="investigate" aria-labelledby="investigate-title">
 <div class="intro"><div class="pair-top"><h2 id="investigate-title">What the story leaves out</h2><Share target="investigate" kind="analysis" title="What the story leaves out"/></div></div>
-{c.points.map((p,i) => { const challenge = challengesFor(entry.id, p.id); return <div class="challenge-layout"><article id={`share-${p.id}`} class="pair comparison-row">
+{c.points.map((p,i) => { const challenge = challengesFor(entry.id, p.id); const keySource = keySources?.[p.id]; return <div class="challenge-layout"><article id={`share-${p.id}`} class="pair comparison-row">
 <div class="pair-top comparison-heading"><h3><span>{i+1}.</span> {p.headline}</h3><Share target={`share-${p.id}`} title={p.headline}/></div>
 <div class:list={['comic-duo', 'comparison-grid', { 'long-quotes': Math.max(p.fictionQuote.length, p.sourceQuote.length) > 100 }]}>
 <div class="panel fictional"><p class="label">Honestly fake</p><p><a class="quote-link" href={`#the-${p.id}`} aria-label={p.fictionQuote + ' — highlight this in our story'}><mark class="match">{p.fictionQuote}</mark><span class="quote-direction" aria-hidden="true">↑</span></a></p></div>
@@ -84,6 +95,7 @@ const meta = 'Fictional story. ' + c.summary;
 <p class="note">{p.context}</p>
 <p class="assumption"><strong>The assumption:</strong> {p.assumption}</p>
 <p><strong>Our take:</strong> {p.take}</p>
+{keySource && <p class="key-source"><strong>Key source</strong> <a href={keySource.url}>{keySource.label}</a></p>}
 <details class="analysis-sources"><summary>The evidence</summary><p class="receipt"><Inline parts={p.evidence} /></p></details>
 <p class="card-jump"><a href={`#share-${p.id}`}>Back to the comparison <span aria-hidden="true">↑</span></a></p>
 </section>
@@ -157,4 +169,7 @@ const meta = 'Fictional story. ' + c.summary;
   .comparison-grid.long-quotes{grid-template-columns:minmax(0,1fr);grid-template-areas:"fiction" "original" "note" "analysis"}
   .comparison-grid.long-quotes .label{min-height:0}
 }
+.analysis-panel .key-source{margin:.6rem 0 .55rem;padding:.5rem .6rem;border-inline-start:3px solid var(--comic);background:var(--wash);overflow-wrap:anywhere}
+.analysis-panel .key-source strong{font-size:.72rem;letter-spacing:.045em;text-transform:uppercase;margin-inline-end:.3rem}
+.analysis-panel .key-source a{font-weight:700}
 </style>
