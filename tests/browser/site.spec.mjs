@@ -126,3 +126,48 @@ for (const { slug, data } of published) {
     await expectNoHorizontalScroll(page);
   });
 }
+
+test.describe('story recommendations without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('readers can reach another published story from before the footer', async ({ page }) => {
+    const current = published[0]?.slug;
+    test.skip(!current || published.length < 2, 'Requires two published stories');
+    await page.goto('/cases/' + current + '/');
+    const panel = page.getByRole('navigation', { name: 'More stories' });
+    await expect(panel.getByRole('heading', { name: 'More stories', level: 2 })).toBeVisible();
+    const cardLinks = panel.getByRole('link');
+    await expect(cardLinks).toHaveCount(Math.min(3, published.length - 1));
+    const articleBottom = (await page.locator('main').boundingBox()).y + (await page.locator('main').boundingBox()).height;
+    const { y, height } = await panel.boundingBox();
+    const footerTop = (await page.locator('footer').boundingBox()).y;
+    expect(y).toBeGreaterThanOrEqual(articleBottom);
+    expect(y + height).toBeLessThanOrEqual(footerTop);
+    await expectNoHorizontalScroll(page);
+    const rail = panel.locator('.story-rail');
+    await expect(cardLinks.locator('img')).toHaveCount(await cardLinks.count());
+    const firstImage = cardLinks.first().locator('img');
+    await firstImage.scrollIntoViewIfNeeded();
+    await expect.poll(() => firstImage.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    const blurbs = await cardLinks.locator('.card-teaser').allTextContents();
+    expect(blurbs.every(text => text.trim().length >= 30 && !text.startsWith('From the office'))).toBe(true);
+    if (await cardLinks.count() > 1) {
+      if (page.viewportSize().width < 600) {
+        const peek = await rail.boundingBox();
+        const second = await cardLinks.nth(1).boundingBox();
+        expect(second.x).toBeLessThan(peek.x + peek.width);
+        expect(second.x + second.width).toBeGreaterThan(peek.x + peek.width);
+        await rail.focus();
+        await page.keyboard.press('ArrowRight');
+        await expect.poll(() => rail.evaluate(node => node.scrollLeft)).toBeGreaterThan(0);
+        await cardLinks.last().focus();
+      } else {
+        expect(await rail.evaluate(node => node.scrollWidth - node.clientWidth)).toBeLessThan(2);
+      }
+    }
+    const next = await cardLinks.first().getAttribute('href');
+    expect(next).not.toBe('/cases/' + current + '/');
+    await cardLinks.first().click();
+    await expect(page).toHaveURL(next);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  });
+});

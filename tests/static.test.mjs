@@ -254,3 +254,46 @@ test('every approved story has a lead illustration', () => {
     assert.ok(artFor(entry), 'Missing editorial art for ' + entry.slug);
   }
 });
+
+test('story recommendations sit before the footer and only link to other approved stories', () => {
+  const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
+  const approved = new Set(cases.filter(({ data }) => data.editorial.status === 'approved').map(({ slug }) => slug));
+  const linksFor = new Map();
+  for (const { slug, data } of cases.filter(({ data }) => visible(data))) {
+    const html = readFileSync('dist/cases/' + slug + '/index.html', 'utf8');
+    const count = Math.min(3, approved.size - Number(approved.has(slug)));
+    const panel = html.match(/<nav\b[^>]*aria-labelledby="more-stories-heading"[^>]*>[\s\S]*?<\/nav>/)?.[0];
+    if (!count) {
+      assert.equal(panel, undefined, 'No empty panel');
+      continue;
+    }
+    assert.ok(panel, slug + ': missing story recommendations');
+    assert.ok(html.indexOf('</main>') < html.indexOf(panel) && html.indexOf(panel) < html.indexOf('<footer'), 'Panel must appear between the story and footer');
+    assert.match(panel, /<h2[^>]*id="more-stories-heading"[^>]*>More stories<\/h2>/);
+    assert.doesNotMatch(panel, /<script|target="_blank"/);
+    assert.equal((panel.match(/<img\b/g) ?? []).length, count);
+    assert.equal((panel.match(/<p\b/g) ?? []).length, count);
+    const links = [...panel.matchAll(/href="([^"]+)"/g)].map(([, href]) => href);
+    assert.equal(links.length, count);
+    assert.equal(new Set(links).size, count, 'Do not repeat suggestions');
+    for (const href of links) {
+      assert.ok(href.startsWith(base + 'cases/'), 'Use the site base: ' + href);
+      const candidate = decodeURIComponent(href.slice((base + 'cases/').length, -1));
+      assert.notEqual(candidate, slug, 'Do not recommend this article');
+      assert.ok(approved.has(candidate), 'Do not recommend drafts: ' + candidate);
+      assert.ok(existsSync('dist/cases/' + candidate + '/index.html'));
+      const art = artFor(cases.find(entry => entry.slug === candidate));
+      assert.ok(panel.includes('src="' + base + art.path + '"'), 'Reuse the article lead art');
+      for (const width of illustrationVariants[art.path] ?? []) {
+        assert.ok(panel.includes(base + art.path.replace(/\.jpg$/, '-' + width + '.webp') + ' ' + width + 'w'));
+      }
+    }
+    if (data.editorial.status === 'approved') linksFor.set(slug, links);
+  }
+  if (approved.size > 4) {
+    assert.ok(new Set([...linksFor.values()].map(links => [...links].sort().join(','))).size > 2, 'Selections vary between articles');
+  }
+  for (const html of [home, ...['archive', 'methods'].map(page => readFileSync('dist/' + page + '/index.html', 'utf8'))]) {
+    assert.doesNotMatch(html, /id="more-stories-heading"/);
+  }
+});
