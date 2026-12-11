@@ -86,7 +86,7 @@ const meta = satireLabel + '. ' + c.summary;
 <div class:list={['comic-duo', 'comparison-grid', { 'long-quotes': Math.max(p.fictionQuote.length, p.sourceQuote.length) > 100 }]}>
 <div class="panel fictional"><p class="label">Honestly fake</p><p><a class="quote-link" href={`#the-${p.id}`} aria-label={p.fictionQuote + ' — highlight this in our story'}><mark class="match">{p.fictionQuote}</mark><span class="quote-direction" aria-hidden="true">↑</span></a></p></div>
 <div class="panel original-panel"><p class="label">Technically true</p><p><a class="quote-link" href={p.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={p.sourceQuote + ' — open the original source in a new tab'}><q><mark class="match">{p.sourceQuote}</mark></q><span class="quote-direction" aria-hidden="true">↗</span></a></p></div>
-<aside class="bubble comparison-note"><p><strong>Margin note</strong> {p.note}</p><p class="card-jump"><a href={`#evidence-${p.id}`}>Go to our analysis <span aria-hidden="true">↗</span></a></p></aside>
+<aside class="bubble comparison-note"><p><strong>Margin note</strong> {p.note}</p></aside>
 <section class="panel analysis-panel" id={`evidence-${p.id}`} aria-labelledby={`analysis-question-${p.id}`}>
 <p class="label">Our analysis</p>
 <div class="pair-top"><h4 id={`analysis-question-${p.id}`}>{p.question}</h4><Share target={`evidence-${p.id}`} kind="analysis" title={p.question} whatsappPreview={c.editorial.status === 'approved' ? base + evidencePagePath(entry.id, p.id) : undefined} /></div>
@@ -95,7 +95,6 @@ const meta = satireLabel + '. ' + c.summary;
 <p><strong>Our take:</strong> {p.take}</p>
 {keySource && <p class="key-source"><strong>Key source</strong> <a href={keySource.url}>{keySource.label}</a></p>}
 <details class="analysis-sources"><summary>The evidence</summary><p class="receipt"><Inline parts={p.evidence} /></p></details>
-<p class="card-jump"><a href={`#share-${p.id}`}>Back to the comparison <span aria-hidden="true">↑</span></a></p>
 </section>
 </div>
 </article>
@@ -156,7 +155,6 @@ const meta = satireLabel + '. ' + c.summary;
 @media(min-width:59rem){
   .comparison-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.42fr);grid-template-rows:auto 1fr;grid-template-areas:"fiction original analysis" "note note analysis";gap:.8rem 1rem}
   .comparison-grid .label{min-height:0}
-  .comparison-grid .card-jump{display:none}
 }
 @media(max-width:38rem){
   .story-layout .intro .pair-top,.comparison-heading{align-items:flex-start}

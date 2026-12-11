@@ -69,6 +69,7 @@ test('mode controls both directory listings and direct article routes', () => {
 test('each visible story preserves disclosure, anchors and sharing', () => {
   for (const { slug, data } of cases.filter(({ data }) => visible(data))) {
     const story = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
+    assert.doesNotMatch(story, /Go to our analysis|Back to the comparison/);
     assert.match(story, /<p class="label">Satire · From a parallel universe<\/p>\s*<h1[^>]*id="headline"/);
     assert.match(story, /property="og:title" content="Satire: /);
     assert.match(story, /name="twitter:title" content="Satire: /);
@@ -78,7 +79,7 @@ test('each visible story preserves disclosure, anchors and sharing', () => {
     if (preview) assert.match(story, /noindex,nofollow/);
     for (const { id } of data.points) {
       for (const prefix of ['the-', 'share-', 'evidence-']) assert.ok(story.includes(`id="${prefix}${id}"`));
-      assert.ok(story.includes(`href="#evidence-${id}"`));
+      assert.ok(story.includes(`data-share="share-${id}"`));
       assert.ok(story.includes(`data-share="evidence-${id}"`));
     }
   }
