@@ -16,22 +16,35 @@ const dateLabel = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZo
 <div id="top" class="archive" data-archive={archive}>
   <aside>
     <div class="brand-sidebar"><a class="logo logo-link" href={base}>honestlyfake<b>.news</b></a><BrandTagline /></div>
-    <nav aria-label="Browse stories"><a href={base}>Latest</a><a class="desktop-nav-link" href={archive} aria-current="page">All stories</a><a class="desktop-nav-link" href={base + 'methods/'}>How we choose stories</a></nav>
-    <details id="archive-filters"><summary>Filters</summary><div class="facets">
-      <label for="arc-region">Regions</label>
-      <select id="arc-region" form="arc-search" name="region"><option value="">All regions</option>{options('regions').map(r => <option>{r}</option>)}</select>
-      <label for="arc-theme">Themes</label>
-      <select id="arc-theme" form="arc-search" name="theme"><option value="">All themes</option>{options('themes').map(r => <option>{r}</option>)}</select>
-      <div class="filter-actions"><button form="arc-search">Apply filters</button></div>
-    </div></details>
+    <nav aria-label="Browse stories"><a href={base + 'methods/'}>How we choose stories</a></nav>
   </aside>
   <main id="main-content" tabindex="-1">
     <div class="toolbar">
       <h1>All stories</h1>
       <form action={archive} id="arc-search">
-        <label for="arc-q">Search the archive</label>
-        <input id="arc-q" name="q" type="search" placeholder="Headline, topic or place" maxlength="160" />
-        <button>Search</button>
+        <label class="screen-reader" for="arc-q">Search &amp; filter</label>
+        <div class="archive-search-controls">
+          <div class="archive-search-row">
+            <input id="arc-q" name="q" type="search" placeholder="Headline, topic or place" maxlength="160" />
+            <button>Search</button>
+          </div>
+          <details id="archive-filters">
+            <summary>
+              <span class="screen-reader">Browse and filter stories</span>
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="archive-discovery">
+              <a class="archive-latest" href={base}>Latest stories</a>
+              <div class="facets">
+                <div><label for="arc-region">Region</label>
+                <select id="arc-region" name="region"><option value="">All regions</option>{options('regions').map(r => <option>{r}</option>)}</select></div>
+                <div><label for="arc-theme">Theme</label>
+                <select id="arc-theme" name="theme"><option value="">All themes</option>{options('themes').map(r => <option>{r}</option>)}</select></div>
+              </div>
+              <button class="archive-apply">Apply filters</button>
+            </div>
+          </details>
+        </div>
       </form>
     </div>
     <noscript><p>Search and filters need JavaScript. You can still browse all stories below.</p></noscript>
@@ -77,11 +90,11 @@ const dateLabel = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZo
 <style>
 .archive{width:min(100% - 2rem,92rem);margin:auto;padding-top:.9rem;border-top:5px solid var(--red);display:grid;gap:1.4rem}
 aside,main{min-width:0}main{width:100%;margin:0}
-aside nav,.facets{display:flex;flex-wrap:wrap;gap:.35rem .8rem;margin-top:.55rem;align-items:center;font-size:.88rem}
+aside nav{margin-top:.55rem;font-size:.88rem}
 .facets label,form label{font-size:.78rem;font-weight:750}
 select,input,button{max-width:100%;min-height:44px;padding:.35rem .55rem;border:1px solid var(--border);background:var(--cream);color:var(--ink);font:inherit}
-.toolbar{display:flex;flex-wrap:wrap;gap:.65rem 1rem;justify-content:space-between;align-items:end;padding-bottom:.65rem;border-bottom:2px solid var(--ink)}
-h1{margin:0;font:700 1.6rem/1.15 var(--serif)}form label{display:block}
+.toolbar{display:flex;flex-wrap:wrap;gap:.65rem 1rem;justify-content:space-between;align-items:center;padding-bottom:.65rem;border-bottom:2px solid var(--ink)}
+h1{margin:0;font:700 1.18rem/1.2 var(--serif)}form label{display:block}
 #arc-status:empty{display:none}
 .applied-filters,#arc-filter-links,#arc-empty-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .65rem}
 .applied-filters{margin-top:.55rem;font-size:.85rem}
@@ -103,29 +116,32 @@ h1{margin:0;font:700 1.6rem/1.15 var(--serif)}form label{display:block}
 #arc-results :global(.card-date){font-size:.8rem;color:var(--muted)}
 #arc-results :global(.card-date time){white-space:nowrap}
 #arc-pages{display:flex;gap:1rem;align-items:center;margin-top:1rem;font-size:.85rem}
-#archive-filters summary{min-height:44px;font-size:.88rem;font-weight:750;line-height:44px;cursor:pointer}
+#arc-search{flex:0 1 28rem;min-width:0}
+.archive-search-controls{position:relative;--search-button:4.5rem;--search-gap:.35rem}
+.archive-search-row{display:grid;grid-template-columns:minmax(0,1fr) var(--search-button);gap:var(--search-gap)}
+.archive-search-row input{width:100%;min-width:0;padding-inline-end:2.9rem}
+#archive-filters summary{position:absolute;inset-block-start:0;inset-inline-end:calc(var(--search-button) + var(--search-gap) + 1px);width:44px;height:44px;display:grid;place-items:center;list-style:none;cursor:pointer;color:var(--muted)}
+#archive-filters summary::-webkit-details-marker{display:none}
+#archive-filters[open] summary svg{transform:rotate(180deg)}
+.screen-reader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.archive-discovery{display:grid;gap:.65rem;background:var(--cream);border:1px solid var(--border);padding:.65rem .75rem;margin-top:.35rem}
+.archive-latest{justify-self:start;display:inline-flex;align-items:center;min-height:32px;font-weight:650}
+.facets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;font-size:.88rem}
+.facets select{width:100%}
+.archive-apply{justify-self:start}
 @media(max-width:51.999rem){
   .archive{gap:.6rem;padding-top:.65rem}
-  aside{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .6rem;align-items:start}
-  aside .brand-sidebar{grid-column:1/-1}
   aside .brand-sidebar :global(.brand-voice){margin:.25rem 0 0}
-  aside nav{margin:0;min-height:44px}
-  aside .desktop-nav-link{display:none}
-  #archive-filters{grid-column:2;justify-self:end}
-  #archive-filters[open]{grid-column:1/-1;justify-self:stretch}
-  #archive-filters .facets{display:grid;grid-template-columns:auto minmax(0,1fr);margin:0 0 .5rem}
-  #archive-filters .filter-actions{grid-column:2}
-  #archive-filters:not([open]) .facets{display:none}
+  aside nav{display:none}
   .toolbar{gap:.35rem .8rem;padding-bottom:.5rem}
-  .toolbar form{display:flex;flex:1 0 100%;min-width:0;gap:.35rem}
-  .toolbar form label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .toolbar input{flex:1;min-width:0}
+  #arc-search{flex:1 0 100%}
 }
 @media(min-width:52rem){
+  .archive-discovery{position:absolute;inset-block-start:100%;inset-inline:0;z-index:3;box-shadow:0 5px 14px #231d1b26}
   #arc-results :global(.arc-has-thumb){display:grid;grid-template-columns:8rem minmax(0,1fr);grid-template-areas:"thumb story";align-items:center;gap:1rem}
   #arc-results :global(.arc-story){grid-area:story}
   #arc-results :global(.arc-thumb){display:block;grid-area:thumb}
   #arc-results :global(.arc-thumb img){display:block;width:100%;height:auto;aspect-ratio:2 / 1;object-fit:contain;background:var(--cream)}
 }
-@media(min-width:52rem){.archive{grid-template-columns:18rem minmax(0,1fr);gap:1.6rem}aside{border-right:1px solid var(--border);padding-right:1rem}aside nav,.facets{display:grid}.facets{margin-top:1rem}aside nav a{display:flex;align-items:center;min-height:44px}}
+@media(min-width:52rem){.archive{grid-template-columns:18rem minmax(0,1fr);gap:1.6rem}aside{border-right:1px solid var(--border);padding-right:1rem}aside nav a{display:flex;align-items:center;min-height:44px}}
 </style>
