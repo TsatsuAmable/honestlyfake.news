@@ -39,7 +39,10 @@ function card(story) {
   const li = node('li', ''), heading = node('h2', ''), anchor = node('a', story.title);
   anchor.href = story.href;
   heading.append(anchor);
-  li.append(heading, node('p', story.teaser ?? story.summary));
+  const copy = node('div', '');
+  copy.className = 'arc-story';
+  copy.append(heading, node('p', story.teaser ?? story.summary));
+  li.append(copy);
   if (story.date) {
     const date = node('time', dateLabel.format(new Date(story.date)));
     date.dateTime = story.date;
@@ -51,7 +54,22 @@ function card(story) {
       regions.className = 'card-regions';
       metadata.append(' · ', regions);
     }
-    li.append(metadata);
+    copy.append(metadata);
+  }
+  if (story.thumbnail) {
+    li.className = 'arc-has-thumb';
+    const picture = node('picture', ''), source = node('source', ''), image = node('img', '');
+    picture.className = 'arc-thumb';
+    source.media = '(min-width:52rem)';
+    source.srcset = story.thumbnail;
+    image.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+    image.alt = '';
+    image.width = 144;
+    image.height = 72;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    picture.append(source, image);
+    li.append(picture);
   }
   return li;
 }
