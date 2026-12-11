@@ -8,6 +8,12 @@ Record the selection rule, why the story qualifies, how you searched for evidenc
 
 Choose the device after identifying the mechanism. Actor inversion can make a possible double standard visible, but cannot establish a reader effect without a separate test. Drop or narrow the swap if legal or geopolitical differences change the claim. Use scale contrast for a missing denominator, chronology for a missing action, bureaucratic translation when unequal obligations hide behind polite language, and genre parody when the format lends a claim more certainty than the evidence. The device is a tool, not the subject of the story. Don't use a swap simply because the last piece did.
 
+### Give the reader a real place to stand
+
+Use a real town, city, region or country when its name makes the stakes recognisable. A specific place people know or care about puts them closer to the scene than an invented country does. This matters most in actor inversion, where familiarity helps the reader notice whether their judgement changes, but it can also ground an ordinary scene without a swap. Pick the place because its role fits the finding, not just because it is famous.
+
+Show one checked local detail that matters to the action. Keep invented events clearly labelled, including in detached shares, and don't add real people simply for verisimilitude. If a real place would imply the wrong authority or turn fiction into a plausible allegation, narrow the setting, use a fictional one, or drop the swap. In the cold read, ask what became easier to picture and whether the reader mistook an invented event for a real one.
+
 ### Follow the incentive, one step at a time
 
 Use this when several rules or incentives sound reasonable in isolation, but together produce a result the reader can recognise as absurd or unfair.

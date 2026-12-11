@@ -14,6 +14,8 @@ Test the real coverage with its headline, deck, full text and primary sources. R
 
 Hide the fictional piece and ask whether the same finding survives. If it does not, hold or abstain. An actor swap is a way to tell a story, not proof of legal equivalence or of a reader's double standard. Where a swap is used, compare relevant authority, jurisdiction, chronology, scale and geopolitical roles; record each material mismatch. Drop or narrow the swap if a mismatch changes the conclusion.
 
+Prefer real place names when they give the reader a connection to the stakes, especially in actor inversion. Source material details about the place and record why its role fits. Familiarity is not evidence of equivalence, intent or reader bias. Keep the setting distinct from the invented event in the story and in detached shares. Don't borrow the name of a real person or institution just to make an invention sound true.
+
 ## 3. Keep a ledger of what we invented
 
 For each material divergence, record the documented real-world fact and locator, the invented detail, why it is there, and whether it changes the emotional, causal or legal inference. A fictional survey, accusation or source affiliation is never evidence and is not automatically an equivalent counterpart. Strip added details and retest the finding. Remove or narrow additions that do the evidentiary work, sharpen an unsupported real-world accusation or create a false equivalence. In Compare, make material differences apparent; do not make readers reconstruct the ledger.
