@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Site from '../layouts/Site.astro';
 import BrandTagline from '../components/BrandTagline.astro';
+import SearchIcon from '../components/SearchIcon.astro';
 const preview = process.env.HFN_PREVIEW === '1';
 const publishedAt = (data: any) => data.editorial.status === 'approved' ? data.editorial.approvedAt : '';
 const stories = (await getCollection('cases', ({ data }) => preview || data.editorial.status === 'approved'))
@@ -20,10 +21,7 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
       <div class="brand-row">
         <BrandTagline />
         <a class="mobile-browse" href={base + 'archive/'} aria-label="Search and browse stories">
-          <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <circle cx="10.5" cy="10.5" r="6.5" />
-            <path d="m15.1 15.1 4.9 4.9" />
-          </svg>
+          <SearchIcon />
         </a>
       </div>
     </div>
