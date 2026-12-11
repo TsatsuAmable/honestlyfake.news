@@ -98,7 +98,7 @@ test('stories with teaser art expose a large card and a real JPEG', () => {
   }
 });
 
-test('plain share text leads with a cue appropriate to the article or card', () => {
+test('plain share text leads with a cue and has just one destination URL', () => {
   const script = readFileSync('src/components/Sharing.astro', 'utf8').match(/<script is:inline>([\s\S]+)<\/script>/)?.[1];
   assert.ok(script);
   for (const { slug, data } of cases.filter(({ data }) => visible(data))) {
@@ -130,14 +130,16 @@ test('plain share text leads with a cue appropriate to the article or card', () 
       const expectedTitle = label + ': ' + menu.dataset.title;
       for(const link of menu.links) {
         const params = new URL(link.href).searchParams;
-        assert.equal(params.get('text').split('\n')[0], expectedTitle);
-        assert.doesNotMatch(params.get('text'), /role reversal/i);
-        if (link.dataset.platform === 'x') assert.equal(params.get('url'), expectedUrl);
-        else assert.deepEqual(params.get('text').match(/https?:\/\/[^\s]+/g), [expectedUrl]);
+        if (link.dataset.platform === 'x') {
+          assert.equal(params.get('text'), expectedTitle);
+          assert.equal(params.get('url'), expectedUrl);
+        } else {
+          assert.equal(params.get('text'), expectedTitle + '\n' + expectedUrl);
+        }
       }
       menu.querySelector('[data-native]').click();
-      assert.equal(native.at(-1).text.split('\n')[0], expectedTitle);
-      assert.equal(native.at(-1).title, expectedTitle + ' | HonestlyFake.news');
+      assert.equal(native.at(-1).text, expectedTitle);
+      assert.equal(native.at(-1).title, expectedTitle);
       assert.equal(native.at(-1).url, expectedUrl);
     }
   }
