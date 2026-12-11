@@ -1,0 +1,102 @@
+{
+  "title": "City asks former residents what they want from new hall",
+  "headline": [
+    {
+      "text": "City asks former residents what they want from new hall"
+    }
+  ],
+  "standfirst": "At the opening of the new Eastbank community hall, Ruth Sayer put her grandmother’s sewing tin on the table beside the visitors’ book. It was the only thing her grandmother had carried out of Number 16 when the old street was cleared. The city had apologised for the clearance that morning, fifty years after the last family was moved.",
+  "summary": "A city opens a community hall for families displaced by an old clearance. Ruth has two reasons to fill out a form.",
+  "tags": [
+    "Foreign policy",
+    "International law"
+  ],
+  "regions": [
+    "Africa",
+    "Europe"
+  ],
+  "order": 8,
+  "editorial": {
+    "status": "draft"
+  },
+  "aiDisclosure": "AI helped draft the satire and analysis and generate the illustrations.",
+  "paragraphs": [
+    [
+      {
+        "text": "The hall is warm, and Ruth says her son’s band would use it if they can book a Thursday. She has spent two winters trying to find them a room where the drummer can make a noise after seven. When the attendant brings the booking sheet over, she puts their name down."
+      }
+    ],
+    [
+      {
+        "text": "At the front of the hall, the mayor says former residents and their families will have a decisive voice in how the building is used. Ruth asks whether the families will also have a say in what the city owes them for the houses. "
+      },
+      {
+        "text": "An official explains that this programme funds projects and won’t settle individual compensation claims.",
+        "id": "terms-of-redress"
+      },
+      {
+        "text": " He asks Ruth whether she wants to serve on the hall committee."
+      }
+    ],
+    [
+      {
+        "text": "Ruth takes the nomination form. The first question asks her to list the facilities she would like to see in the hall."
+      }
+    ]
+  ],
+  "reveal": "The clearance, hall, family and dialogue are invented; a municipal clearance is not a stand-in for genocide or its scale. The comparison is limited to who can shape a project versus who helps set the terms of redress. The satire targets the institution’s choice of what to put up for discussion, not the people seeking redress.",
+  "source": {
+    "url": "https://www.auswaertiges-amt.de/en/newsroom/news/2463598-2463598?isLocal=false&isPreview=false",
+    "title": "Foreign Minister Maas on the conclusion of negotiations with Namibia",
+    "credit": "German Federal Foreign Office · 28 May 2021",
+    "publication": "the German Federal Foreign Office"
+  },
+  "reflection": "A voice in the programme is not the same as a voice in setting the terms.",
+  "points": [
+    {
+      "id": "terms-of-redress",
+      "headline": "You can choose what goes in the hall",
+      "fictionQuote": "An official explains that this programme funds projects and won’t settle individual compensation claims.",
+      "sourceUrl": "https://www.auswaertiges-amt.de/en/newsroom/news/2463598-2463598?isLocal=false&isPreview=false#:~:text=Legal%20claims%20for%20compensation%20cannot%20be%20derived%20from%20it.",
+      "sourceQuote": "Legal claims for compensation cannot be derived from it.",
+      "note": "The committee can help run the hall. The question was about the houses.",
+      "question": "Who gets invited to decide what?",
+      "context": "In May 2021, Germany’s foreign minister announced a €1.1 billion reconstruction and development programme and a key role in it for affected communities, while expressly ruling out legal compensation claims arising from the programme.",
+      "assumption": "A promise to let communities shape projects also answers whether they had a say in setting the terms of redress.",
+      "take": "A say in how the money is spent is not a say in whether the offer makes amends. Don’t let the first promise answer the second question.",
+      "evidence": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "2021 draft joint declaration, paragraphs 15–20",
+          "url": "https://www.dngev.de/wp-content/uploads/2024/11/joint-declaration_2021-05.pdf#page=5"
+        },
+        {
+          "text": ", promised affected-community participation in identifying projects and provided for a joint programme. "
+        },
+        {
+          "text": "The Namibian’s contemporaneous reporting",
+          "url": "https://www.namibian.com.na/germany-offers-projects-worth-n186b/"
+        },
+        {
+          "text": " recorded objections from specific Ovaherero and Nama leaders who said they were excluded from the negotiations themselves. The Namibian presidency said it would discuss further steps with affected communities. The distinction is about when people get a say and what they get to decide. The 2021 announcement explicitly disavows a legal compensation basis; the critique is not that it hid this. Nor does the evidence establish that every affected community was excluded, that no community supported the deal, that development funding had no value, or what claimants are legally owed. This examines the initial offer, not the outcome of later negotiations."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    "Were the people affected invited to set the terms or to help deliver an offer already made?",
+    "What does a programme’s promise of participation actually let people decide?"
+  ],
+  "illustration": {
+    "path": "illustrations/namibia-hall.jpg",
+    "width": 1400,
+    "height": 788,
+    "alt": "A sewing tin with loose thread tangled around a ceremonial ribbon."
+  },
+  "shareImage": {
+    "path": "social/namibia-hall-v2.jpg",
+    "alt": "A sewing tin with loose thread tangled around a ceremonial ribbon."
+  }
+}
