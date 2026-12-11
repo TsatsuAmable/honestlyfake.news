@@ -72,12 +72,13 @@
     "credit": "Jeronimo Gonzalez · Semafor · 13 February 2026",
     "publication": "Semafor"
   },
+  "comparisonHeading": "What the reporting leaves out",
   "reflection": "Did your judgment change when we swapped the roles? What difference between the cases would make that change fair?",
   "aiDisclosure": "AI helped draft the counterfactual, develop and check the analysis, create the illustration, and build this page.",
   "points": [
     {
       "id": "rescue",
-      "headline": "US cleared to sell US oil, subject to foreign approval.",
+      "headline": "Beijing lets the US sell its own oil, but decides who can buy it.",
       "fictionQuote": "authorised a shipment to an approved overseas buyer",
       "sourceUrl": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows#:~:text=liberalized%20key%20economic%20sectors",
       "sourceQuote": "liberalized key economic sectors",
@@ -139,7 +140,7 @@
     },
     {
       "id": "custody",
-      "headline": "One indictment, now with foreign policy attached.",
+      "headline": "Beijing cites its own drug-trafficking charges to justify arresting a US president.",
       "fictionQuote": "citing drug-trafficking charges filed in China",
       "sourceUrl": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows#:~:text=US%20ousted%20Maduro",
       "sourceQuote": "US ousted Maduro",
@@ -167,7 +168,7 @@
     },
     {
       "id": "mandate",
-      "headline": "Hope reclassified as a standing ovation.",
+      "headline": "Hope reclassified as endorsement.",
       "fictionQuote": "The changes have been welcomed by Americans",
       "sourceUrl": "https://www.semafor.com/article/02/13/2026/venezuelans-optimistic-about-future-poll-shows#:~:text=overwhelmingly%20approved%20of%20recent%20changes",
       "sourceQuote": "overwhelmingly approved of recent changes",

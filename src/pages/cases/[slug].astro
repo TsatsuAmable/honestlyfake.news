@@ -78,7 +78,7 @@ const meta = 'Satire. ' + c.summary;
 <div class="reveal-lead"><div class="intro"><div class="pair-top"><h2 id="compare-title">The original reporting</h2></div><p>{c.reveal}</p></div>
 <div class="source"><p><strong>The original:</strong> <a href={c.source.url}>{c.source.title}</a></p><p class="note">{c.source.credit}</p><p><a href={c.source.url}>Read the full original at {c.source.publication} ↗</a></p></div></div>
 <section class="comparison-section" id="investigate" data-legacy-share-target aria-labelledby="investigate-title">
-<div class="intro"><div class="pair-top"><h2 id="investigate-title">What the framing suggests</h2></div></div>
+<div class="intro"><div class="pair-top"><h2 id="investigate-title">{c.comparisonHeading ?? 'What the framing suggests'}</h2></div></div>
 {c.points.map((p,i) => { const challenge = challengesFor(entry.id, p.id); const keySource = keySources?.[p.id]; return <div class="challenge-layout"><article id={`share-${p.id}`} class="pair comparison-row">
 <div class="pair-top comparison-heading"><h3><span>{i+1}.</span> {p.headline}</h3><Share target={`share-${p.id}`} kind="comparison" title={p.headline}/></div>
 <div class:list={['comic-duo', 'comparison-grid', { 'long-quotes': Math.max(p.fictionQuote.length, p.sourceQuote.length) > 100 }]}>
