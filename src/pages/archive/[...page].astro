@@ -22,7 +22,7 @@ const dateLabel = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZo
       <select id="arc-region" form="arc-search" name="region"><option value="">All regions</option>{options('regions').map(r => <option>{r}</option>)}</select>
       <label for="arc-theme">Themes</label>
       <select id="arc-theme" form="arc-search" name="theme"><option value="">All themes</option>{options('themes').map(r => <option>{r}</option>)}</select>
-      <div class="filter-actions"><button form="arc-search">Apply filters</button> <a href={archive}>Clear</a></div>
+      <div class="filter-actions"><button form="arc-search">Apply filters</button></div>
     </div></details>
   </aside>
   <main id="main-content" tabindex="-1">
@@ -35,7 +35,14 @@ const dateLabel = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZo
       </form>
     </div>
     <noscript><p>Search and filters need JavaScript. You can still browse all stories below.</p></noscript>
+    <section id="arc-applied" aria-label="Active filters" hidden>
+      <div class="applied-filters"><strong>Active filters:</strong><span id="arc-filter-links"></span><a id="arc-clear" href={archive}>Clear filters</a></div>
+    </section>
     <p id="arc-status" role="status"></p>
+    <div id="arc-empty" hidden>
+      <p id="arc-empty-note"></p>
+      <div id="arc-empty-actions"></div>
+    </div>
     <ul id="arc-results">
       {page.data.map(story => <li class:list={[{ 'arc-has-thumb': story.thumbnail }]}>
         <div class="arc-story"><h2><a href={story.href}>{story.title}</a></h2><p>{story.teaser}</p>{story.date && <span class="card-date"><time datetime={story.date}>{dateLabel.format(new Date(story.date))}</time>{story.primaryRegion ? <> · <span class="card-regions">{story.primaryRegion}</span></> : null}</span>}</div>
@@ -63,6 +70,13 @@ select,input,button{max-width:100%;min-height:44px;padding:.35rem .55rem;border:
 .toolbar{display:flex;flex-wrap:wrap;gap:.65rem 1rem;justify-content:space-between;align-items:end;padding-bottom:.65rem;border-bottom:2px solid var(--ink)}
 h1{margin:0;font:700 1.6rem/1.15 var(--serif)}form label{display:block}
 #arc-status:empty{display:none}
+.applied-filters,#arc-filter-links,#arc-empty-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .65rem}
+.applied-filters{margin-top:.55rem;font-size:.85rem}
+#arc-filter-links :global(a){display:inline-flex;align-items:center;gap:.4em;min-height:32px;padding:.15rem .55rem;border:1px solid var(--border);border-radius:1rem;color:var(--ink);text-decoration:none}
+#arc-filter-links :global(a:hover){text-decoration:underline}
+#arc-empty{background:var(--cream);border-left:3px solid var(--border);padding:.65rem 1rem;margin:.55rem 0 1rem}
+#arc-empty p{margin:0 0 .3rem;max-width:62ch}
+#arc-empty-actions :global(a){display:inline-flex;align-items:center;min-height:36px}
 #arc-results{list-style:none;margin:0;padding:0}
 #arc-results :global(li){padding:.9rem 0;border-bottom:1px solid var(--border)}
 #arc-results :global(.arc-thumb){display:none}

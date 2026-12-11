@@ -365,3 +365,53 @@ test('archive art appears beside desktop stories without downloading it on phone
     await expectNoHorizontalScroll(page);
   }
 });
+
+test('archive distinguishes filters that excluded matches from words with no matches', async ({ page }) => {
+  await page.goto('/archive/?q=Chagos&region=Asia&theme=Security&p=7');
+  const applied = page.getByRole('region', { name: 'Active filters' });
+  const empty = page.locator('#arc-empty');
+  await expect(applied.getByRole('link', { name: 'Remove region: Asia' })).toBeVisible();
+  await expect(applied.getByRole('link', { name: 'Remove theme: Security' })).toBeVisible();
+  await expect(page.locator('#arc-status')).toHaveText('No stories match these filters.');
+  await expect(empty).toContainText('It is right that we respect your filters.');
+  await expectNoHorizontalScroll(page);
+  await applied.getByRole('link', { name: 'Remove region: Asia' }).click();
+  await expect(page.locator('#arc-status')).toContainText('found.');
+  await expect(page).toHaveURL(/\?q=Chagos&theme=Security$/);
+  await page.goBack();
+  await expect(page.locator('#arc-status')).toHaveText('No stories match these filters.');
+  await page.reload();
+  await empty.getByRole('link', { name: 'Clear filters', exact: true }).click();
+  await expect(page).toHaveURL(/\?q=Chagos$/);
+  await expect(page.locator('#arc-results a[href="/cases/island-return-agreement/"]')).toBeVisible();
+
+  await page.goto('/archive/?q=zzzznoarchivehits&region=Asia');
+  await expect(page.locator('#arc-status')).toHaveText('No stories match that search.');
+  await expect(empty).not.toContainText('It is right');
+  await empty.getByRole('link', { name: 'Edit search' }).click();
+  await expect(page.getByRole('searchbox')).toBeFocused();
+  await empty.getByRole('link', { name: 'Browse all stories' }).click();
+  await expect(page).toHaveURL(/\/archive\/$/);
+  await expect(page.locator('#arc-results > li').first()).toBeVisible();
+});
+
+test('archive filter and search state survives pagination in a 300-story index', async ({ page }) => {
+  await page.route('**/archive/search-index.json', route => route.fulfill({ json: Array.from({ length: 300 }, (_, i) => ({
+    title: 'Fixture signal ' + (i + 1), summary: 'Pagination example', date: '2026-12-01',
+    regions: ['Asia'], themes: ['Trade'], href: '/cases/example-' + i + '/',
+  })) }));
+  await page.goto('/archive/?q=signal&region=Asia&theme=Trade&p=15');
+  const rows = page.locator('#arc-results > li');
+  await expect(rows).toHaveCount(20);
+  await expect(rows.first()).toContainText('Fixture signal 281');
+  await expect(page.getByRole('navigation', { name: 'Archive pages' })).toContainText('Page 15 of 15');
+  await page.getByRole('link', { name: 'Previous' }).click();
+  await expect(page).toHaveURL(/\?q=signal&region=Asia&theme=Trade&p=14$/);
+  await expect(rows.first()).toContainText('Fixture signal 261');
+  await page.goBack();
+  await page.reload();
+  await expect(rows.first()).toContainText('Fixture signal 281');
+  await page.getByRole('region', { name: 'Active filters' }).getByRole('link', { name: 'Clear filters', exact: true }).click();
+  await expect(page).toHaveURL(/\?q=signal$/);
+  await expect(rows.first()).toContainText('Fixture signal 1');
+});
