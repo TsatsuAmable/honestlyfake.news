@@ -49,7 +49,7 @@ test('the rendered archive index finds Chagos beyond the fictional headline', ()
   const archive = readFileSync('dist/archive/index.html', 'utf8');
   const indexed = JSON.parse(readFileSync('dist/archive/search-index.json', 'utf8'));
   assert.match(archive, /All stories/);
-  assert.match(home, /class="mobile-browse" href="[^"]*archive\/"[^>]*>Search &amp; browse/);
+  assert.match(home, /class="mobile-browse" href="[^"]*archive\/" aria-label="Search and browse stories"[^>]*>\s*<svg[^>]*aria-hidden="true"/);
   assert.match(archive, /<details[^>]*id="archive-filters"[^>]*><summary[^>]*>Filters<\/summary>/);
   assert.deepEqual(indexed.map(entry => entry.id), archiveRecords.map(entry => entry.id));
   const island = indexed.find(entry => entry.id === 'island-return-agreement');

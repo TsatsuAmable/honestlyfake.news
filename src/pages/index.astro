@@ -29,7 +29,12 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
       <button class="browse-submit">Apply filters</button></form>
       <a href={base + 'methods/'}>How we choose stories</a>
     </nav>
-    <a class="mobile-browse" href={base + 'archive/'}>Search &amp; browse <span aria-hidden="true">→</span></a>
+    <a class="mobile-browse" href={base + 'archive/'} aria-label="Search and browse stories">
+      <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="10.5" cy="10.5" r="6.5" />
+        <path d="m15.1 15.1 4.9 4.9" />
+      </svg>
+    </a>
   </aside>
   <main class="story-list" id="browse" aria-labelledby="case-heading">
     <div class="listing-bar">
@@ -80,12 +85,12 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
 .mobile-browse{display:none}
 @media(max-width:51.999rem){
   .home{gap:.6rem;padding-top:.65rem}
-  .home-menu{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem .65rem}
-  .home-menu .logo{display:block;margin-bottom:.25rem}
+  .home-menu{position:relative}
+  .home-menu .logo{display:block;align-content:center;width:max-content;max-width:calc(100% - 3.25rem);min-height:44px;margin-bottom:0}
   .home-menu .brand-sidebar{min-width:0}
   .home-menu .brand-sidebar :global(.brand-voice){margin:.25rem 0 0}
   .home-menu .desktop-nav,#case-filter{display:none}
-  .mobile-browse{display:inline-flex;align-items:center;gap:.25rem;min-height:44px;font-size:.82rem;font-weight:750}
+  .mobile-browse{position:absolute;inset-block-start:0;inset-inline-end:0;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--border);border-radius:.35rem;background:var(--cream)}
   .listing-bar{padding-bottom:.5rem;margin-bottom:.7rem}
 }
 @media(min-width:52rem){
