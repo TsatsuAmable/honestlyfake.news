@@ -38,7 +38,7 @@ export function makeConfig(repo, branch = 'main') {
         f('title', 'Story name', 'hidden'), parts('headline', 'Headline'),
         text('standfirst', 'Standfirst'), text('summary', 'Summary for shares'),
         list('paragraphs', 'Article paragraphs', [parts('parts', 'Passages in this paragraph')]),
-        text('reveal', 'Reveal'), text('reflection', 'Reflection'),
+        text('reveal', 'Reveal'), opt('comparisonHeading', 'Comparison section heading'), text('reflection', 'Reflection'),
         group('source', 'Original article', [f('title', 'Title'), f('credit', 'Byline'), f('publication', 'Publication'), f('url', 'Article URL')]),
         list('points', 'Comparisons and evidence', [
           f('id', 'Comparison ID'), f('headline', 'Card headline'), f('sourceUrl', 'Source URL'),

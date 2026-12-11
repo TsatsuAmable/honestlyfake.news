@@ -14,7 +14,7 @@ const cases = defineCollection({
       z.object({ status: z.literal('approved'), approvedBy: text, approvedAt: z.string().datetime({ offset: true }) }).strict(),
     ]),
     title: text, standfirst: text, summary: text, tags: z.array(text).min(1), regions: z.array(text).min(1).optional(), order: z.number(),
-    headline: opening, paragraphs: z.array(opening).min(1), reveal: text, reflection: text,
+    headline: opening, paragraphs: z.array(opening).min(1), reveal: text, reflection: text, comparisonHeading: text.optional(),
     source: z.object({ url: https, title: text, credit: text, publication: text }),
     points: z.array(z.object({
       id, headline: text, fictionQuote: text, sourceUrl: https, sourceQuote: text, note: text,

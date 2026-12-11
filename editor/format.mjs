@@ -32,6 +32,8 @@ export function toFile(form) {
   for (const key of ['illustration', 'shareImage']) if (!data[key]?.path) delete data[key];
   if (data.illustration && !data.illustration.caption) delete data.illustration.caption;
   for (const key of ['regions', 'interpretation', 'aiDisclosure']) if (!data[key]?.length) delete data[key];
+  if (data.comparisonHeading?.trim()) data.comparisonHeading = data.comparisonHeading.trim();
+  else delete data.comparisonHeading;
   data.title = data.headline.map(part => part.text).join('');
   if (!data.title.trim() || data.title !== data.title.trim()) throw new Error('Headline cannot start or end with spaces.');
   return JSON.stringify({ ...data, paragraphs: rows, editorial: { status: 'draft' } }, null, 2) + '\n';

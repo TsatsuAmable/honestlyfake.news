@@ -12,6 +12,7 @@ const cases = readdirSync(dir).filter(f => f.endsWith('.json')).map(f => ({
   slug: f.slice(0, -5), data: JSON.parse(readFileSync(`${dir}/${f}`, 'utf8'))
 }));
 const visible = data => preview || data.editorial.status === 'approved';
+const decode = value => value.replace(/&(amp|quot|apos|lt|gt|#39);/g, (_, key) => ({amp:'&',quot:'"',apos:"'",'#39':"'",lt:'<',gt:'>'})[key]);
 
 test('rendered pages link to the speech-bubble favicon under the site base', () => {
   const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
@@ -103,7 +104,6 @@ test('plain share text leads with a cue and has just one destination URL', () =>
   assert.ok(script);
   for (const { slug, data } of cases.filter(({ data }) => visible(data))) {
     const story = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
-    const decode = value => value.replace(/&(amp|quot|apos|lt|gt|#39);/g, (_, key) => ({amp:'&',quot:'"',apos:"'",'#39':"'",lt:'<',gt:'>'})[key]);
     const actualTitle = story.match(/<details[^>]*data-share(?:="")?(?=\s|>)[^>]*data-title="([^"]+)"/)?.[1];
     assert.equal(actualTitle && decode(actualTitle), data.title, 'Whole-article share uses the story headline');
     const defs = [{ share: '', title: data.title, kind: 'fiction' }, ...data.points.flatMap(point => [
@@ -157,7 +157,12 @@ test('article share controls appear only on the whole article and distinct cards
     const targets = [...html.matchAll(/<details[^>]*?\sdata-share(?:="([^"]*)")?(?=\s|>)/g)]
       .map(match => match[1] ?? '');
     assert.deepEqual(targets, ['', ...data.points.flatMap(({ id }) => ['share-' + id, 'evidence-' + id])], slug);
-    assert.match(html, /id="investigate-title">What the framing suggests<\/h2>/);
+    const sectionTitle = html.match(/id="investigate-title">([^<]+)<\/h2>/)?.[1];
+    assert.equal(sectionTitle && decode(sectionTitle), data.comparisonHeading ?? 'What the framing suggests', slug);
+    for (const { id, headline } of data.points) {
+      const comparison = html.match(new RegExp('<details[^>]*data-share="share-' + id + '"[^>]*data-title="([^"]+)"'))?.[1];
+      assert.equal(comparison && decode(comparison), headline, slug + '/' + id);
+    }
     for (const target of ['compare', 'investigate', 'toolkit', ...(data.interpretation?.length ? ['interpretation'] : [])]) {
       assert.match(html, new RegExp('id="' + target + '" data-legacy-share-target(?=\\s|=|>)'));
     }
