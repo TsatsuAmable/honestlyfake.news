@@ -11,6 +11,8 @@ A signal is a hypothesis, not evidence of intent. Start with the discovery packe
 3. Pick the test that best distinguishes the readings. Follow claims upstream to primary evidence where possible. Record locators, provenance, date, scope, denominator and uncertainty. A common briefing or dataset is one evidentiary chain. Verify legal applicability and status; distinguish chronology and association from causation.
 4. Return **supported**, **revise** (test a narrower claim), **hold** (material evidence cannot be verified), or **abstain** (the strongest fair reading defeats the finding). Send only supported findings to [Satirical drafting](../hfn-satirical-drafting/SKILL.md).
 
+Use the [evidence-without-fiction check](../../../docs/editorial-guardrails.md#2-make-the-evidence-stand-without-the-joke). A thin piece or possible inference is not automatically misleading. Cite the actual framing and its material effect on the reading, not an assumed audience effect. If a source already scopes the claim, do not inflate it to create a target. At handoff state whether the finding stands without any mirror.
+
 | Test | What might defeat the critique |
 | --- | --- |
 | Missing premise or a word changing meaning | The inference is explicitly rejected or the meaning is stable in context. |

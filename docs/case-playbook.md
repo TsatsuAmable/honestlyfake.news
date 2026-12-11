@@ -2,9 +2,11 @@
 
 ## Before drafting
 
+Use the [editorial guardrails](editorial-guardrails.md) alongside this field guide. Record the real-source finding before writing fiction, maintain a ledger of material inventions, and include a screenshot/crop check in the release review.
+
 Record the selection rule, why the story qualifies, how you searched for evidence against your reading, and any blind spots. For each source record publisher, author, date, URL and the particular passage or table checked. Prefer original records and independent corroboration. If an essential claim is not checkable, narrow it or leave the case as a draft. Keep source notes with the draft or review record; do not publish private material or copy an entire article.
 
-Choose the device after identifying the mechanism. Actor inversion can isolate tribal double standards when material differences can be held fixed. Use scale contrast for a missing denominator, chronology for a missing action, bureaucratic translation when unequal obligations hide behind polite language, and genre parody when the format lends a claim more certainty than the evidence. The device is a tool, not the subject of the story. Don't use a swap simply because the last piece did.
+Choose the device after identifying the mechanism. Actor inversion can make a possible double standard visible, but cannot establish a reader effect without a separate test. Drop or narrow the swap if legal or geopolitical differences change the claim. Use scale contrast for a missing denominator, chronology for a missing action, bureaucratic translation when unequal obligations hide behind polite language, and genre parody when the format lends a claim more certainty than the evidence. The device is a tool, not the subject of the story. Don't use a swap simply because the last piece did.
 
 Cold-read only the headline, standfirst and brief, without the source or comparison. A reader should know who wants what, what stops them, and what they have to do next. If the absurdity only makes sense after the reveal, rewrite the scene. The deck belongs to the story, not to the joke or our explanation of it.
 

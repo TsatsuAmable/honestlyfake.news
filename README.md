@@ -11,7 +11,7 @@
 
 Honestly Fake is an independent, non-commercial public media-literacy and narrative-research project. It uses clearly labelled fictional counterfactuals, grounded comparisons with real reporting, and evidence-backed criticism to help readers examine the assumptions behind public narratives.
 
-A statement can be factually accurate and still invite a misleading conclusion through omission, euphemism, selection, chronology, causal implication or the allocation of agency. Conventional fact-checking is necessary but insufficient to detect these effects. Our central experiment is to change the actors in a story while preserving its relevant circumstances and examine whether its framing and the reader's standards remain consistent.
+A statement can be factually accurate and still invite a misleading conclusion through omission, euphemism, selection, chronology, causal implication or the allocation of agency. Conventional fact-checking is necessary but insufficient to detect these effects. We examine which judgments the wording invites and whether the evidence supports them. An actor swap is one optional storytelling device, not evidence by itself. See the [editorial guardrails](docs/editorial-guardrails.md) for the checks that apply to every story.
 
 The project does not seek to tell citizens what political conclusions to adopt. It seeks to make the evidence, assumptions, alternatives and uncertainties visible so that citizens can decide for themselves. The fictional article is the invitation; the evidence is the foundation.
 
@@ -19,7 +19,7 @@ The project does not seek to tell citizens what political conclusions to adopt. 
 
 1. Make narrative criticism accessible to readers with different levels of time, interest and technical literacy.
 2. Expose material discrepancies between explicit claims, implied conclusions, underlying evidence and historical context.
-3. Test consistency through actor substitution and other controlled counterfactuals, rather than assume double standards.
+3. Audit our own consistency across comparable real reporting. Treat reader judgments as a separate empirical question; do not infer them from a published counterfactual.
 4. Develop and publish reproducible algorithms for article selection, evidence retrieval, narrative analysis and quality assurance.
 5. Audit our own output, including AI-generated criticism, for the same problems we investigate in other publications.
 6. Develop a public, machine-readable corpus of traceable narrative correspondences and findings, suitable for independent research.

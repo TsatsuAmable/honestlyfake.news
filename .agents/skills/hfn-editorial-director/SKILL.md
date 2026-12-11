@@ -18,6 +18,8 @@ Read and record the exact revision of this skill and all four linked skills. Pre
 3. **[Satirical drafting](../hfn-satirical-drafting/SKILL.md).** Choose a storytelling engine independently of the critique technique. Preserve verified facts, label fiction, and prepare the two separate packets. An opening must be the exact reader-visible opening for that revision.
 4. **[Blind review](../hfn-satire-review/SKILL.md).** Invoke an isolated reviewer with only the generic cold-read instructions and opening packet, no inherited chat, case history, source, title metadata beyond the displayed headline, intended finding or reveal. Do not repurpose discovery or critique reviewers for the blind pass. Freeze the answer. Use a separate evidence pass; if it is not independently staffed, say so. If genuine isolation cannot be verified, log **hold: blind pass not run** and do not claim it passed. If a material revision is needed, rerun the blind pass in a fresh context or hold.
 
+Apply the [editorial guardrails](../../../docs/editorial-guardrails.md) across the stages. Track favoured actors separately from geographic source coverage, distinguish any precommitted consistency audit from routine discovery, and preserve null results. Carry the evidence-only finding, material invention ledger and share-surface checks (including pending assets) to owner review. No automatic publication or release approval.
+
 ## File the outcome
 
 - Record run ID, skill revision, precommitment, stage verdicts, source-register deltas, coverage gaps, and exact draft revision where applicable. Keep private notes private.
