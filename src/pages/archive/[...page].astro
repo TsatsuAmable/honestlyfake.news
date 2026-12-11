@@ -37,7 +37,7 @@ const dateLabel = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZo
     <noscript><p>Search and filters need JavaScript. You can still browse all stories below.</p></noscript>
     <p id="arc-status" role="status"></p>
     <ul id="arc-results">
-      {page.data.map(story => <li><h2><a href={story.href}>{story.title}</a></h2><p>{story.teaser}</p>{story.date && <span class="card-date"><time datetime={story.date}>{dateLabel.format(new Date(story.date))}</time>{story.regions.length ? <> · <span class="card-regions">{story.regions.join(', ')}</span></> : null}</span>}</li>)}
+      {page.data.map(story => <li><h2><a href={story.href}>{story.title}</a></h2><p>{story.teaser}</p>{story.date && <span class="card-date"><time datetime={story.date}>{dateLabel.format(new Date(story.date))}</time>{story.primaryRegion ? <> · <span class="card-regions">{story.primaryRegion}</span></> : null}</span>}</li>)}
     </ul>
     <nav id="arc-pages" aria-label="Archive pages">
       {page.url.prev && <a rel="prev" href={withBase(page.url.prev)}>← Previous</a>}

@@ -1,8 +1,9 @@
 import { getCollection } from 'astro:content';
+import { storyRegion } from './story-region';
 import { storyTeaser } from './story-teaser';
 export async function getStoryCatalog() {
   const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   const stories = await getCollection('cases', ({data}) => process.env.HFN_PREVIEW === '1' || data.editorial.status === 'approved');
-  return stories.map(({id, data}) => ({id, title:data.title, summary:data.standfirst, teaser:storyTeaser(id, data), date:data.editorial.status === 'approved' ? data.editorial.approvedAt : '', themes:data.tags, regions:data.regions ?? [], href:base + 'cases/' + id + '/'}))
+  return stories.map(({id, data}) => ({id, title:data.title, summary:data.standfirst, teaser:storyTeaser(id, data), date:data.editorial.status === 'approved' ? data.editorial.approvedAt : '', themes:data.tags, regions:data.regions ?? [], primaryRegion:storyRegion(id, data.regions), href:base + 'cases/' + id + '/'}))
     .sort((a,b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0) || a.id.localeCompare(b.id));
 }
