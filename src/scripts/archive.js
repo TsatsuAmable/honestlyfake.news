@@ -46,8 +46,8 @@ function card(story) {
     const metadata = node('span', '');
     metadata.className = 'card-date';
     metadata.append(date);
-    if (story.regions.length) {
-      const regions = node('span', story.regions.join(', '));
+    if (story.primaryRegion) {
+      const regions = node('span', story.primaryRegion);
       regions.className = 'card-regions';
       metadata.append(' · ', regions);
     }
