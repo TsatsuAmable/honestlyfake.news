@@ -320,6 +320,12 @@ test('missing pages have a branded 404 with base-safe recovery links', () => {
   assert.ok(html.includes('src="' + base + 'illustrations/missing-page-spot.webp"'));
   assert.match(html, /Officials promised an inquiry into why you clicked the link\./);
   assert.doesNotMatch(html, /missing-page-briefing/);
+  const cards = html.indexOf('class="comic-duo missing-comparison"');
+  assert.ok(cards > -1, '404 comparison must use the article card layout');
+  const fake = html.indexOf('The matter is resolved.', cards);
+  const trueResponse = html.indexOf('The server answered.', cards);
+  const postscript = html.indexOf('Officials promised an inquiry into why you clicked the link.', cards);
+  assert.ok(cards < fake && fake < trueResponse && trueResponse < postscript);
   assert.doesNotMatch(html, /<footer\b/);
   for (const fragment of ['honestly-fake', 'technically-true']) {
     assert.ok(html.includes('href="' + base + '#' + fragment + '"'), 'Missing working masthead link: ' + fragment);

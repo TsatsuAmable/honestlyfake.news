@@ -9,17 +9,15 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       <h2>Missing page referred to another department</h2>
       <p class="standfirst">Officials confirmed receipt of the request. The page itself remains unavailable.</p>
       <div class="briefing">
-        <div>
-          <p>Asked why the link was there, a spokesperson noted that other websites had broken links too. “We never described it as a working link,” they said.</p>
-          <p>Officials promised an inquiry into why you clicked the link.</p>
-        </div>
         <img class="missing-spot" src={base + 'illustrations/missing-page-spot.webp'}
           width="320" height="240" decoding="async" alt="Cartoon of a suited official painting over a crack in a web page." />
+        <p>Asked why the link was there, a spokesperson noted that other websites had broken links too. “We never described it as a working link,” they said.</p>
       </div>
-      <dl class="missing-comparison" aria-label="The response and the spin">
-        <div><dt class="technical">Technically true</dt><dd>The server answered.</dd></div>
-        <div><dt class="fiction">Honestly fake</dt><dd>The matter is resolved.</dd></div>
+      <dl class="comic-duo missing-comparison" aria-label="The spin and the response">
+        <div class="panel fictional"><dt class="label">Honestly fake</dt><dd>The matter is resolved.</dd></div>
+        <div class="panel original-panel"><dt class="label">Technically true</dt><dd>The server answered.</dd></div>
       </dl>
+      <p class="missing-postscript"><strong>P.S.</strong> Officials promised an inquiry into why you clicked the link.</p>
       <nav aria-label="Find another story">
         <a href={base}>Back to Latest</a>
         <a href={base + 'archive/'}>Browse all stories</a>
@@ -33,16 +31,18 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   h1{font-size:clamp(2.25rem,6vw,4.4rem);max-width:none;margin-block:.25rem .65rem}
   h2{font-size:clamp(1.35rem,4vw,2rem);line-height:1.15;margin-block:0 .4rem;letter-spacing:-.025em}
   .missing .opening .standfirst{margin-block:.55rem .85rem;font-size:clamp(1rem,2.5vw,1.25rem)}
-  .briefing{display:grid;grid-template-columns:minmax(0,1fr) clamp(4.5rem,23vw,9rem);gap:clamp(.65rem,2vw,1.25rem);align-items:start}
-  .briefing p:first-child{margin-top:0}
-  .missing-spot{display:block;width:100%;height:auto;margin-block:.15rem .65rem}
-  .missing-comparison{display:flex;flex-wrap:wrap;gap:.35rem 1.15rem;margin:.15rem 0 .85rem;font-size:.9rem}
-  .missing-comparison div{display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem .4rem}
-  .missing-comparison dt{font-weight:750;border-radius:.2rem;padding:0 .35rem}
+  .briefing{display:grid;grid-template-columns:minmax(0,1fr) 16rem;grid-template-areas:"copy spot";gap:.4rem 1.25rem;align-items:center;margin:.25rem 0 .85rem}
+  .briefing p{grid-area:copy;margin:0}
+  .missing-spot{grid-area:spot;display:block;width:100%;height:auto}
+  .missing-comparison{margin:.25rem 0 1rem}
   .missing-comparison dd{margin:0}
-  .technical{background:var(--blue)}
-  .fiction{background:var(--yellow)}
-  @media(max-width:30rem){.missing .opening{padding-block:1.25rem}}
+  .missing-comparison .label{min-height:0}
+  .missing-postscript{margin:1rem 0}
+  @media(max-width:34rem){
+    .missing .opening{padding-block:1.25rem}
+    .briefing{grid-template-columns:minmax(0,1fr);grid-template-areas:"spot" "copy";gap:.65rem}
+    .missing-spot{width:11.5rem;max-width:100%;justify-self:center}
+  }
   nav{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;border-top:1px solid var(--border);padding-top:.55rem}
   nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 </style>
