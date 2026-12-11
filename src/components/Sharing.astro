@@ -1,4 +1,7 @@
-<script is:inline>
+---
+import { satireLabel } from '../lib/satire-label';
+---
+<script define:vars={{ satireLabel }}>
 (() => {
 
   const shareMenus = [...document.querySelectorAll("details[data-share]")];
@@ -34,7 +37,7 @@
     const url = new URL(location.href); url.search=""; url.hash=tools.dataset.share;
     const kind = tools.dataset.kind;
     const label = kind === "analysis" ? "Analysis of a satirical story"
-      : kind === "comparison" ? "Satire vs. the original report" : "Satire";
+      : kind === "comparison" ? "Satire vs. the original report" : satireLabel;
     const headline = label + ": " + tools.dataset.title;
     const data={title:headline, text:headline, url:url.href};
     const whatsappUrl = tools.dataset.whatsappPreview ? new URL(tools.dataset.whatsappPreview, location.origin).href : url.href;

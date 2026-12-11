@@ -92,6 +92,9 @@ for (const { slug, data } of published) {
   test('shared article layout and comparison links work: ' + slug, async ({ page, isMobile }) => {
     await page.goto('/cases/' + slug + '/');
     const opening = page.locator('.opening');
+    const satireLabel = opening.locator('article > .label');
+    await expect(satireLabel).toBeVisible();
+    await expect(satireLabel).toHaveText('Satire · From a parallel universe');
     await expect(opening.getByRole('heading', { level: 1 })).toHaveText(data.title);
     await expect(opening.locator('.standfirst')).toHaveText(data.standfirst);
     await expect(opening.locator('article > p:not(.label):not(.standfirst)'))

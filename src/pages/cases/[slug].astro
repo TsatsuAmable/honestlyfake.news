@@ -1,5 +1,6 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { satireLabel } from '../../lib/satire-label';
 import { storyTeaser } from '../../lib/story-teaser';
 import { evidencePagePath } from '../../lib/evidence-share-paths';
 import Site from '../../layouts/Site.astro';
@@ -62,11 +63,11 @@ const illustration = (articleArt as Record<string, typeof c.illustration>)[entry
 const illustrationWidths = illustration ? (illustrationVariants as Record<string, number[]>)[illustration.path] : undefined;
 const illustrationSrcset = illustration && illustrationWidths?.map(width => base + illustration.path.replace(/\.jpg$/, '-' + width + '.webp') + ' ' + width + 'w').join(', ');
 const reflection = c.reflection.replace(/^Read the source in its own words\.\s*/i, '').trim();
-const meta = 'Satire. ' + c.summary;
+const meta = satireLabel + '. ' + c.summary;
 ---
 <Site title={`HonestlyFake.news | Fiction: ${c.title}`} socialTitle={`Satire: ${c.title} | HonestlyFake.news`} description={meta} type="article" showArchiveSearch aiDisclosure={c.aiDisclosure} shareImage={c.shareImage}>
 <main class="story-layout" id="main-content" tabindex="-1"><section class="opening" aria-labelledby="headline"><article>
-<p class="label">Satire · In a parallel universe</p>
+<p class="label">{satireLabel}</p>
 <h1 id="headline"><Inline parts={c.headline} /></h1>
 <p class="standfirst">{c.standfirst}</p>
 {illustration && <figure class="lead-illustration"><picture>{illustrationSrcset && <source type="image/webp" srcset={illustrationSrcset} sizes="(max-width: 48rem) calc(100vw - 2rem), 46rem" />}<img src={base + illustration.path} width={illustration.width} height={illustration.height} alt={illustration.alt} decoding="async" fetchpriority="high" /></picture>{illustration.caption && <figcaption>{illustration.caption}</figcaption>}</figure>}
