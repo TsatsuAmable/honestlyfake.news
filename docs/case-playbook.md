@@ -20,6 +20,18 @@ Check each step separately against a source. Distinguish a documented sequence f
 
 Craft reference: [“Daddy’s Muffin” by @noneofthisisok](https://www.instagram.com/p/Dgue3EyG2Vm/). Use it as an example of escalation, not as evidence or a template for the jokes, characters, or artwork.
 
+### Five more ways to make the joke land
+
+These are craft references, not claims about what whole cultures find funny. Choose the move that exposes the supported finding. Use original scenes and voices, not a borrowed punchline, stock accent, or costume.
+
+- **Interrupting chorus.** A recurring response from the people living with a decision can interrupt the official account. Let new circumstances change what the same line means. Try a waiting room that keeps answering a service announcement with its queue number. The joke is the gap between the announcement and the wait, not the people waiting. In Ghana, Efua Sutherland's [*The Marriage of Anansewa*](https://ebooks.inflibnet.ac.in/engp06/chapter/efua-sutherland-the-marriage-of-anansewa/) adapts Akan participatory storytelling into drama; songs and audience involvement are part of the form, not decoration.
+- **Absurdly loyal admirer.** Give the speaker such sincere faith in an authority that the standard sounds ridiculous when said plainly. In a verse discussed by [Shamsur Rahman Faruqi](https://rekhta.org/articles/akbar-allahabadi-nau-aabadiyati-nizam-aur-ahd-e-hazir-shamsur-rahman-faruqi-articles), the Urdu poet Akbar Allahabadi makes publication in the *Pioneer* the test of whether a statement is real. Use this when the evidence shows unequal standards of credibility. Don't turn the invented admirer into evidence that a real person held the view.
+- **Make the rule physical.** Give an abstract rule a prop and show someone carrying it out. In al-Jāḥiẓ's Arabic [*Book of Misers*](https://www.iranicaonline.org/articles/jahez/), a man who won't pay toward lamp oil is blindfolded so he can't get any of the light. For us, an empty tray wearing a rosette can expose what the office treats as success. Check that the prop makes the same distinction as the evidence.
+- **Win by changing the score.** Show the event and then the account that declares it a victory. In China's [*The True Story of Ah Q*](https://www.marxists.org/archive/lu-xun/1921/12/ah-q/ch02.htm), Lu Xun's protagonist even makes exceptional self-belittlement into a distinction. This fits shifting targets, denominators, or definitions of success. Keep the old and new measures visible; don't assume every revision is dishonest.
+- **Make the rule judge its author.** In Brazil, Machado de Assis's [*O Alienista*](https://pt.wikisource.org/wiki/O_Alienista/XIII) brings the doctor's revised standard back to the doctor himself. Try applying a publicly stated test to the institution that set it. The joke depends on the comparison being fair. If the same rule doesn't apply under materially similar conditions, let go of the ending.
+
+Where delivery matters, find an original-language reading or performance and note what depends on timing, register, rhythm, or the audience response. A translated premise is not proof that the joke travels. On the cold read, ask what felt funny, where it turned, and what prior knowledge the reader needed. Treat one reader's response as feedback on this draft, not a verdict on a culture.
+
 Cold-read only the headline, standfirst and brief, without the source or comparison. A reader should know who wants what, what stops them, and what they have to do next. If the absurdity only makes sense after the reveal, rewrite the scene. The deck belongs to the story, not to the joke or our explanation of it.
 
 ## The case file
