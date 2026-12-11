@@ -272,3 +272,17 @@ test('article header search sits beside the tagline and opens the archive', asyn
   await expect(page).toHaveURL(/\/archive\/$/);
   await expect(page.getByRole('searchbox', { name: 'Search the archive' })).toBeVisible();
 });
+
+test('a key source is available without expanding the rest of the evidence', async ({ page }) => {
+  await page.goto('/cases/venezuela/#evidence-rescue');
+  const panel = page.locator('#evidence-rescue');
+  const fullEvidence = panel.locator('details.analysis-sources');
+  const source = panel.getByRole('link', { name: 'U.S. Treasury oil licence (General License 46A)' });
+  await expect(source).toBeVisible();
+  await expect(source).toHaveAttribute('href', 'https://ofac.treasury.gov/media/935001/download?inline=');
+  await expect(fullEvidence).not.toHaveAttribute('open', '');
+  await fullEvidence.locator('summary').click();
+  await expect(fullEvidence.getByRole('link', { name: 'Treasury’s downstream guidance' })).toBeVisible();
+  await expect(source).toBeVisible();
+  await expectNoHorizontalScroll(page);
+});
