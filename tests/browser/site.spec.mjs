@@ -200,7 +200,10 @@ test('keyboard can skip the masthead on each public template', async ({ page }) 
 test('missing article routes offer a way back to the archive', async ({ page }) => {
   const response = await page.goto('/cases/missing-article-for-test/');
   expect(response.status()).toBe(404);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Missing page referred to another department');
+  await expect(page.getByText('404 · Page not found')).toBeVisible();
+  await expect(page.getByRole('contentinfo')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Honestly fake: about the fiction' })).toHaveAttribute('href', '/#honestly-fake');
   await page.getByRole('link', { name: 'Browse all stories' }).click();
   await expect(page).toHaveURL(/\/archive\/$/);
 });
