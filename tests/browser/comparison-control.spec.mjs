@@ -1,0 +1,28 @@
+import { test, expect } from '@playwright/test';
+
+test('the comparison label fits beside Share in both states', async ({ page }) => {
+  await page.goto('/cases/venezuela/');
+  const toggle = page.locator('#compare > summary');
+  for (const open of [false, true]) {
+    await expect(page.locator('#compare')).toHaveJSProperty('open', open);
+    const geometry = await toggle.evaluate(summary => {
+      const box = summary.getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(summary);
+      const textBoxes = [...range.getClientRects()];
+      return {
+        left: Math.min(...textBoxes.map(r => r.left)) - box.left,
+        right: box.right - Math.max(...textBoxes.map(r => r.right)),
+        below: box.bottom - Math.max(...textBoxes.map(r => r.bottom)),
+        markerLeft: summary.clientWidth - summary.scrollWidth,
+        shareGap: summary.closest('.opening-actions').querySelector('.article-share > summary').getBoundingClientRect().left - box.right,
+      };
+    });
+    expect(geometry.left).toBeGreaterThan(0);
+    expect(geometry.right, 'leave space for the expand/collapse marker').toBeGreaterThanOrEqual(18);
+    expect(geometry.below).toBeGreaterThan(0);
+    expect(geometry.markerLeft).toBeGreaterThanOrEqual(0);
+    expect(geometry.shareGap).toBeGreaterThanOrEqual(6);
+    if (!open) await toggle.click();
+  }
+});
