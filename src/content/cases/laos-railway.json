@@ -1,0 +1,94 @@
+{
+  "title": "New railway cuts journey home to 38 minutes",
+  "headline": [
+    {
+      "text": "New railway cuts journey home to 38 minutes"
+    }
+  ],
+  "standfirst": "The first anniversary of the North Coast Line brought record passenger numbers and another round of meetings for families whose land was acquired for the line.",
+  "summary": "A faster train gets Helen to her father’s house while Daniel waits for the next meeting about his field.",
+  "tags": [
+    "Trade"
+  ],
+  "regions": [
+    "Asia"
+  ],
+  "order": 6,
+  "editorial": {
+    "status": "draft"
+  },
+  "aiDisclosure": "AI helped draft the satire and analysis and generate the illustrations.",
+  "paragraphs": [
+    [
+      {
+        "text": "On Friday, Helen Reed caught the 5:12 out of Exeter. Thirty-eight minutes later, she was at her father’s house, in time to put the kettle on before the carer left. Before the new line opened, the last bus got her there half an hour after the carer went home. She used to pay for the extra half-hour herself. Now she goes twice a week."
+      }
+    ],
+    [
+      {
+        "text": "At the crossing outside Westridge, the train runs where Daniel Rowe used to grow potatoes. He kept farming on the other side of the tracks after the railway acquired the field. He says the offer for it would not buy a field of the same size nearby. He has not accepted the offer and has not been paid. The company says most land claims have been settled."
+      }
+    ],
+    [
+      {
+        "text": "At the anniversary ceremony, a company director described the line as a gift to the communities along the route.",
+        "id": "railway-benefit"
+      },
+      {
+        "text": " Helen heard the remarks over the station loudspeaker on her way back. Daniel had taken the morning off to attend another meeting about his field. The next meeting will be in six weeks. The next train is at 5:12."
+      }
+    ]
+  ],
+  "reveal": "Helen, Daniel, Westridge, the company director, the schedules and the field dispute as told are invented. The railway and the effects on two sides of the account are grounded in the reporting; this is not a reenactment of a particular family’s case.",
+  "source": {
+    "url": "https://en.ndrc.gov.cn/netcoo/achievements/202301/t20230131_1348782.html",
+    "title": "China-Laos Railway opens up new path for Laos' development, prosperity",
+    "credit": "Xinhua, republished by China’s National Development and Reform Commission · 31 January 2023",
+    "publication": "China’s National Development and Reform Commission"
+  },
+  "reflection": "One passenger gains time. Another person supplied land whose price is still being negotiated.",
+  "points": [
+    {
+      "id": "railway-benefit",
+      "headline": "A gift to the people who supplied the land",
+      "fictionQuote": "At the anniversary ceremony, a company director described the line as a gift to the communities along the route.",
+      "sourceUrl": "https://en.ndrc.gov.cn/netcoo/achievements/202301/t20230131_1348782.html#:~:text=has%20brought%20great%20benefits%20to%20the%20Lao%20people",
+      "sourceQuote": "has brought great benefits to the Lao people",
+      "note": "A timetable for the benefits. No timetable for the bill.",
+      "question": "Who was still waiting after the trains started running?",
+      "context": "A January 2023 Xinhua feature republished by China’s planning commission reports shorter journeys and new freight traffic, and presents those gains as a broad national success.",
+      "assumption": "The people whose lives the line improved stand in for everyone who had to make room for it.",
+      "take": "The anniversary report has a timetable for the people who gained time. It has no time for the people who gave up the land.",
+      "evidence": [
+        {
+          "text": "The Laotian Times",
+          "url": "https://laotiantimes.com/2023/08/04/vientiane-residents-affected-by-laos-china-railway-project-still-await-compensation/"
+        },
+        {
+          "text": " reported in August 2023 that compensation was outstanding for 308 of 1,738 affected plots in Vientiane Capital, citing the local planning department. That’s plots, not families, and not a nationwide figure. The same report recounts the transport minister’s 2022 explanation: some owners hadn’t accepted the rates and others hadn’t come forward. "
+        },
+        {
+          "text": "Earlier reporting interviewed both people still waiting and a resident who was satisfied with the payment",
+          "url": "https://www.rfa.org/english/news/laos/rail-06172021143750.html"
+        },
+        {
+          "text": ". Nor is this evidence that the freight or passenger benefits were false. A story about riders can legitimately stick to riders; Xinhua widened its own claim to what the railway meant for the Lao people. That’s where showing only one side of the ledger matters. This is about the launch and early years, not who still awaits payment now."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    "Who gained time, and who supplied the land?",
+    "Is a story about one group’s gains being presented as a verdict on the whole project?"
+  ],
+  "illustration": {
+    "path": "illustrations/laos-railway.jpg",
+    "width": 1400,
+    "height": 788,
+    "alt": "A pocket watch whose chain turns into a railway track beside ploughed land."
+  },
+  "shareImage": {
+    "path": "social/laos-railway-v1.jpg",
+    "alt": "In a parallel universe. A pocket watch whose chain turns into a railway track beside ploughed land."
+  }
+}

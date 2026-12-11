@@ -1,0 +1,135 @@
+{
+  "title": "The island picks a new radio",
+  "headline": [
+    {
+      "text": "The island picks a new radio"
+    }
+  ],
+  "standfirst": "From the office of the First Minister, St Alder",
+  "summary": "Two neighbours agree to help one another. A coastguard needs to know whether to order a replacement radio.",
+  "tags": [
+    "Sovereignty",
+    "Security",
+    "International law"
+  ],
+  "regions": [
+    "Oceania"
+  ],
+  "order": 7,
+  "editorial": {
+    "status": "draft"
+  },
+  "aiDisclosure": "AI helped draft the satire and analysis and generate the illustrations.",
+  "paragraphs": [
+    [
+      {
+        "text": "To the office of the Prime Minister, Northhaven"
+      }
+    ],
+    [
+      {
+        "text": "We are grateful that your crews have agreed to come if the eastern seawall goes. My father spent the last storm in the school gym. He’ll be relieved to hear it."
+      }
+    ],
+    [
+      {
+        "text": "Separately, our coastguard has been offered a replacement for the emergency radio on the eastern headland. The company that runs the service on Westmere can put one in before winter. May I tell them yes?"
+      }
+    ],
+    [
+      {
+        "text": "From the office of the Prime Minister, Northhaven"
+      }
+    ],
+    [
+      {
+        "text": "To the office of the First Minister, St Alder"
+      }
+    ],
+    [
+      {
+        "text": "You’re free to speak to Westmere. Before you conclude the arrangement, we’ll need to agree on it together. The security clause covers the emergency network.",
+        "id": "security-consent"
+      }
+    ],
+    [
+      {
+        "text": "Thank you for confirming that you are still coming on Thursday. The press office has put your quotation about the island deciding its own future in the first paragraph. We’ve left a space next to it for ours."
+      }
+    ],
+    [
+      {
+        "text": "From the office of the First Minister, St Alder"
+      }
+    ],
+    [
+      {
+        "text": "To the office of the Prime Minister, Northhaven"
+      }
+    ],
+    [
+      {
+        "text": "I’ll be there Thursday. Westmere wants to know whether to keep the radio aside."
+      }
+    ]
+  ],
+  "reveal": "St Alder, Northhaven and Westmere, the family, the emails and the radio are invented. No actual request was blocked in the episode above. The analogy is a way to show whose agreement is needed, not to erase the real bargain or claim that the treaty covers every radio purchase.",
+  "source": {
+    "url": "https://www.pm.gov.au/media/joint-statement-falepili-union-between-tuvalu-and-australia",
+    "title": "Joint statement on the Falepili Union between Tuvalu and Australia",
+    "credit": "Prime ministers of Tuvalu and Australia · 10 November 2023",
+    "publication": "the Australian prime minister’s office"
+  },
+  "reflection": "Both leaders signed the statement about sovereignty. The separate security obligation applies to one country.",
+  "points": [
+    {
+      "id": "security-consent",
+      "headline": "Both can announce it; one still has to ask",
+      "fictionQuote": "You’re free to speak to Westmere. Before you conclude the arrangement, we’ll need to agree on it together. The security clause covers the emergency network.",
+      "sourceUrl": "https://www.pm.gov.au/media/joint-statement-falepili-union-between-tuvalu-and-australia#:~:text=Respect%20and%20support%20for%20each%20other's%20sovereignty%20lies%20at%20the%20heart%20of%20our%20Falepili%20Union.",
+      "sourceQuote": "Respect and support for each other's sovereignty lies at the heart of our Falepili Union.",
+      "note": "They both get a paragraph. Only one gets a say in the radio.",
+      "question": "What did each country get, and what did it agree to?",
+      "context": "The November 2023 signing statement puts respect for sovereignty at the centre of the pact and discusses the assistance Australia can provide. It doesn’t spell out the consent requirement facing Tuvalu in third-party security arrangements.",
+      "assumption": "A shared commitment to sovereignty tells us how much discretion each country keeps in practice.",
+      "take": "Both countries can write a paragraph about sovereignty. Only one needs the other to sign off on its next security deal.",
+      "evidence": [
+        {
+          "text": "The treaty",
+          "url": "https://www.dfat.gov.au/geo/tuvalu/australia-tuvalu-falepili-union-treaty/treaty-text-falepili-union"
+        },
+        {
+          "text": " recognises Tuvalu’s continuing statehood despite sea-level rise, provides for a special mobility pathway and commits Australia to respond to specified requests for assistance, subject to stated processes and capacity. Article 4(4) requires Tuvalu to reach agreement with Australia on third-party security and defence arrangements; there is no reciprocal requirement on Australia in that clause. Relevant matters can include telecommunications and other critical infrastructure. "
+        },
+        {
+          "text": "The two governments’ explanatory memorandum",
+          "url": "https://www.dfat.gov.au/countries/tuvalu/explanatory-memorandum-falepili-union-between-tuvalu-and-australia"
+        },
+        {
+          "text": " says Tuvalu initiated the arrangement and can talk to potential partners without advance permission. The "
+        },
+        {
+          "text": "August 2024 statement",
+          "url": "https://www.pm.gov.au/media/entry-force-historic-australia-tuvalu-falepili-union"
+        },
+        {
+          "text": " spells the obligation out. The critique applies to the 2023 signing statement’s framing, not a claim of secrecy, loss of statehood or Australian control over ordinary commercial purchases."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    "Which commitments bind both sides, and which bind only one?",
+    "Did the later explanation disclose something the announcement didn’t?"
+  ],
+  "illustration": {
+    "path": "illustrations/tuvalu-radio.jpg",
+    "width": 1400,
+    "height": 788,
+    "alt": "A radio rests on a rock beneath a knotted aerial wire."
+  },
+  "shareImage": {
+    "path": "social/tuvalu-radio-v1.jpg",
+    "alt": "In a parallel universe. A radio rests on a rock beneath a knotted aerial wire."
+  }
+}
