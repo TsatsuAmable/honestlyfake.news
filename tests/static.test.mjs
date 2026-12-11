@@ -297,3 +297,24 @@ test('story recommendations sit before the footer and only link to other approve
     assert.doesNotMatch(html, /id="more-stories-heading"/);
   }
 });
+
+test('public templates offer a skip link to a focusable main landmark', () => {
+  const pages = ['index.html', 'archive/index.html', 'methods/index.html', 'cases/venezuela/index.html'];
+  for (const page of pages) {
+    const html = readFileSync('dist/' + page, 'utf8');
+    const target = html.match(/<a class="skip-link" href="#([^"]+)"/)?.[1];
+    assert.ok(target, 'Missing skip link on ' + page);
+    assert.ok(html.match(/<main\b[^>]*>/)?.[0].includes('id="' + target + '"'), 'Wrong skip target on ' + page);
+    assert.match(html.match(/<main\b[^>]*>/)[0], /tabindex="-1"/);
+  }
+});
+
+test('missing pages have a branded 404 with base-safe recovery links', () => {
+  const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
+  const html = readFileSync('dist/404.html', 'utf8');
+  assert.match(html, /<title>Page not found · HonestlyFake.news<\/title>/);
+  assert.match(html, /<meta name="robots" content="noindex,nofollow">/);
+  const links = new Map([...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(([, href, label]) => [label, href]));
+  assert.equal(links.get('Back to Latest'), base);
+  assert.equal(links.get('Browse all stories'), base + 'archive/');
+});

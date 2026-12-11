@@ -12,7 +12,7 @@ const themes = options(stories.flatMap(({ data }) => data.tags));
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
 ---
-<Site title="HonestlyFake.news" description="Fictional news briefs from HonestlyFake.news." hideMasthead>
+<Site title="HonestlyFake.news" description="Fictional news briefs from HonestlyFake.news." hideMasthead mainId="browse">
 <div class="home" id="top">
   <aside class="home-menu">
     <div class="brand-sidebar">
@@ -41,7 +41,7 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
       <a href={base + 'methods/'}>How we choose stories</a>
     </nav>
   </aside>
-  <main class="story-list" id="browse" aria-labelledby="case-heading">
+  <main class="story-list" id="browse" tabindex="-1" aria-labelledby="case-heading">
     <div class="listing-bar">
       <h1 id="case-heading">News from a parallel universe near you</h1>
       <form id="case-filter" action={base + 'archive/'}><label class="visually-hidden" for="case-query">Find a story</label><input id="case-query" type="search" name="q" placeholder="Search stories" /><button class="visually-hidden search-submit">Search</button></form>

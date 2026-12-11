@@ -184,3 +184,31 @@ test.describe('story recommendations without JavaScript', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 });
+
+test('keyboard can skip the masthead on each public template', async ({ page }) => {
+  for (const route of ['/', '/archive/', '/cases/venezuela/', '/methods/']) {
+    await page.goto(route);
+    const link = page.getByRole('link', { name: 'Skip to content' });
+    await page.keyboard.press('Tab');
+    await expect(link).toBeFocused();
+    await expect(link).toBeInViewport();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('main')).toBeFocused();
+  }
+});
+
+test('missing article routes offer a way back to the archive', async ({ page }) => {
+  const response = await page.goto('/cases/missing-article-for-test/');
+  expect(response.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
+  await page.getByRole('link', { name: 'Browse all stories' }).click();
+  await expect(page).toHaveURL(/\/archive\/$/);
+});
+
+test('archive sidebar links provide roomy tap targets on desktop', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'The methods sidebar link is desktop-only');
+  await page.goto('/archive/');
+  const methodsLink = page.getByRole('navigation', { name: 'Browse stories' })
+    .getByRole('link', { name: 'How we choose stories' });
+  expect((await methodsLink.boundingBox()).height).toBeGreaterThanOrEqual(44);
+});
