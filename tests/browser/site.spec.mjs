@@ -36,9 +36,18 @@ test('homepage shows its masthead and gets to the stories promptly', async ({ pa
   expect(cardTop, 'navigation should not push the first story down').toBeLessThan(isMobile ? 240 : 320);
 
   if (isMobile) {
-    await expect(page.getByRole('link', { name: /Search & browse/ })).toBeVisible();
+    const archiveLink = page.getByRole('link', { name: 'Search and browse stories' });
+    await expect(archiveLink).toBeVisible();
+    await expect(archiveLink.locator('svg')).toBeVisible();
+    const target = await archiveLink.boundingBox();
+    expect(target.width).toBeGreaterThanOrEqual(44);
+    expect(target.height).toBeGreaterThanOrEqual(44);
+    const mark = await masthead.getByRole('link', { name: 'honestlyfake.news' }).boundingBox();
+    expect(Math.abs(target.y + target.height / 2 - mark.y - mark.height / 2)).toBeLessThan(4);
+    expect(target.x).toBeGreaterThan(mark.x + mark.width);
     await expect(page.getByRole('searchbox', { name: 'Find a story' })).toBeHidden();
   } else {
+    await expect(page.getByRole('link', { name: 'Search and browse stories' })).toBeHidden();
     await expect(page.getByRole('searchbox', { name: 'Find a story' })).toBeVisible();
     const mark = masthead.getByRole('link', { name: 'honestlyfake.news' });
     const clearance = await mark.evaluate(e => {
@@ -58,7 +67,7 @@ test('homepage shows its masthead and gets to the stories promptly', async ({ pa
 test('archive search finds a story by its real-world subject', async ({ page, isMobile }) => {
   await page.goto('/');
   if (isMobile) {
-    await page.getByRole('link', { name: /Search & browse/ }).click();
+    await page.getByRole('link', { name: 'Search and browse stories' }).click();
     await expect(page).toHaveURL(/\/archive\//);
     await expect(page.getByLabel('Regions')).toBeHidden();
     await page.getByText('Filters', { exact: true }).click();
