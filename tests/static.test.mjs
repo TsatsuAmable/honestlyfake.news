@@ -356,3 +356,21 @@ test('a named source is visible before the extended evidence for the oil-sales a
   assert.match(visibleEvidence, /href="https:\/\/ofac\.treasury\.gov\/media\/935001\/download\?inline="/);
   assert.match(visibleEvidence, /U\.S\. Treasury oil licence/);
 });
+
+test('listing teasers are short while the original description stays searchable', () => {
+  const records = JSON.parse(readFileSync('dist/archive/catalog.json', 'utf8'));
+  const indexed = JSON.parse(readFileSync('dist/archive/search-index.json', 'utf8'));
+  const sourceBySlug = new Map(cases.map(c => [c.slug, c.data]));
+  for (const record of records) {
+    assert.ok(record.teaser?.trim() && record.teaser.length <= 130, 'Missing or long teaser: ' + record.id);
+    assert.equal(record.summary, sourceBySlug.get(record.id).standfirst);
+    assert.equal(indexed.find(row => row.id === record.id)?.teaser, record.teaser);
+    assert.equal(indexed.find(row => row.id === record.id)?.summary, record.summary);
+  }
+  const newest = records[0];
+  if (newest) {
+    const archive = readFileSync('dist/archive/index.html', 'utf8');
+    assert.ok(home.includes(newest.teaser.replaceAll('&', '&amp;').replaceAll('<', '&lt;')));
+    assert.ok(archive.includes(newest.teaser.replaceAll('&', '&amp;').replaceAll('<', '&lt;')));
+  }
+});

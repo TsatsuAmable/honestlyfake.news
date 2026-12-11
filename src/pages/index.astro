@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { storyTeaser } from '../lib/story-teaser';
 import Site from '../layouts/Site.astro';
 import BrandTagline from '../components/BrandTagline.astro';
 import SearchIcon from '../components/SearchIcon.astro';
@@ -52,7 +53,7 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
         return <li class:list={['case-card', { latest: index === 0 && !!date }]} data-case data-regions={JSON.stringify(data.regions ?? [])} data-themes={JSON.stringify(data.tags)}>
           {date && <p class="label"><time datetime={date}>{formatDate.format(new Date(date))}</time></p>}
           <h2><a href={base + 'cases/' + encodeURIComponent(id) + '/'}>{data.title}</a></h2>
-          <p>{data.standfirst}</p>
+          <p class="listing-teaser">{storyTeaser(id, data)}</p>
           <ul class="topics" aria-label="Topics">{data.tags.map(tag => <li>{tag}</li>)}</ul>
         </li>;
       })}

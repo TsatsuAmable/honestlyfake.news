@@ -39,7 +39,7 @@ function card(story) {
   const li = node('li', ''), heading = node('h2', ''), anchor = node('a', story.title);
   anchor.href = story.href;
   heading.append(anchor);
-  li.append(heading, node('p', story.summary));
+  li.append(heading, node('p', story.teaser ?? story.summary));
   if (story.date) {
     const date = node('time', dateLabel.format(new Date(story.date)));
     date.dateTime = story.date;

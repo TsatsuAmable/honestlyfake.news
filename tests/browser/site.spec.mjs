@@ -286,3 +286,19 @@ test('a key source is available without expanding the rest of the evidence', asy
   await expect(source).toBeVisible();
   await expectNoHorizontalScroll(page);
 });
+
+test('homepage and archive use the same compact teaser', async ({ page, isMobile }) => {
+  if (isMobile) await page.setViewportSize({ width: page.viewportSize().width, height: 640 });
+  await page.goto('/');
+  const cards = page.locator('[data-case]');
+  const first = cards.first();
+  const headline = await first.getByRole('heading').innerText();
+  const teaser = await first.locator('.listing-teaser').innerText();
+  expect(teaser.length).toBeLessThanOrEqual(130);
+  if (isMobile && await cards.count() > 1) {
+    await expect(cards.nth(1).getByRole('heading')).toBeInViewport();
+  }
+  await page.goto('/archive/');
+  const row = page.locator('#arc-results li').filter({ has: page.getByRole('heading', { name: headline, exact: true }) });
+  await expect(row.locator('p')).toHaveText(teaser);
+});
