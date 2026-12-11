@@ -162,13 +162,13 @@ test('one Venezuela evidence card has a dedicated preview and an exact onward li
   assert.ok(html.includes('property="og:title" content="' + point.question + '"'));
   assert.match(html, /property="og:description" content="Evidence behind the satire\./);
   assert.match(html, /name="robots" content="noindex,nofollow"/);
-  for (const [property, path] of [['url', pilot], ['image', base + 'social/venezuela-evidence-rescue-v1.jpg']]) {
+  for (const [property, path] of [['url', pilot], ['image', base + 'social/venezuela-evidence-rescue-v2.jpg']]) {
     const metadata = html.match(new RegExp('property="og:' + property + '" content="([^"]+)"'))?.[1];
     assert.ok(metadata);
     assert.equal(new URL(metadata).pathname, path);
   }
   assert.ok(html.includes('href="' + base + 'cases/venezuela/#evidence-rescue"'));
-  assert.deepEqual([...readFileSync('dist/social/venezuela-evidence-rescue-v1.jpg').subarray(0,3)], [255,216,255]);
+  assert.deepEqual([...readFileSync('dist/social/venezuela-evidence-rescue-v2.jpg').subarray(0,3)], [255,216,255]);
   assert.doesNotMatch(readFileSync('dist/archive/index.html', 'utf8'), /share\/venezuela\/evidence-rescue/);
 });
 
