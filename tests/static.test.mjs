@@ -26,7 +26,7 @@ test('rendered pages link to the speech-bubble favicon under the site base', () 
 });
 
 test('homepage keeps the reveal inside the story', () => {
-  assert.match(home, /<h1[^>]*>News from a parallel universe near you<\/h1>/);
+  assert.match(home, /<h1[^>]*>News from a parallel universe<\/h1>/);
   assert.doesNotMatch(home, /Same story\.|Different names\.|>Venezuela<|Semafor|role reversal/i);
 });
 test('the homepage highlights only the newest story and restores the comic tagline', () => {
