@@ -133,7 +133,7 @@ async function filter() {
     } else if (matches.length && (active.region || active.theme)) {
       clear.hidden = true;
       showEmpty('No stories match these filters.',
-        'It is right that we respect your filters. It is also right that we show you some stories.',
+        "It is right that we respect your filters. We’re pleased to report that not a single story got through.",
         link('Clear filters', clearHref));
     } else if (q) {
       showEmpty('No stories match that search.', 'Try a shorter search, a topic or a place.',
