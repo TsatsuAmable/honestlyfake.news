@@ -36,10 +36,11 @@
       : kind === "comparison" ? "Satire and real reporting" : "Satire";
     const headline = label + ": " + tools.dataset.title;
     const data={title:headline, text:headline, url:url.href};
+    const whatsappUrl = tools.dataset.whatsappPreview ? new URL(tools.dataset.whatsappPreview, location.origin).href : url.href;
     const destinations={
       x:"https://twitter.com/intent/tweet?"+new URLSearchParams({text:headline,url:url.href}),
       bluesky:"https://bsky.app/intent/compose?"+new URLSearchParams({text:headline+"\n"+url.href}),
-      whatsapp:"https://wa.me/?"+new URLSearchParams({text:headline+"\n"+url.href})
+      whatsapp:"https://wa.me/?"+new URLSearchParams({text:headline+"\n"+whatsappUrl})
     };
     for(const a of tools.querySelectorAll("[data-platform]")) a.href=destinations[a.dataset.platform];
     actions.hidden=false; status.textContent="";
