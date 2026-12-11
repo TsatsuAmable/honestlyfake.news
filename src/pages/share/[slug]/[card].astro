@@ -1,0 +1,32 @@
+---
+import Site from '../../../layouts/Site.astro';
+import { getEvidenceShares, type EvidenceShare } from '../../../lib/evidence-share';
+import { evidenceLabel } from '../../../lib/evidence-share-paths';
+
+export async function getStaticPaths() {
+  return (await getEvidenceShares()).map(share => ({
+    params: { slug: share.slug, card: share.target },
+    props: { share },
+  }));
+}
+const { share } = Astro.props as { share: EvidenceShare };
+const destination = import.meta.env.BASE_URL.replace(/\/?$/, '/') + `cases/${share.slug}/#${share.target}`;
+const description = evidenceLabel + '. ' + share.summary;
+---
+<Site title={share.question + ' | HonestlyFake.news'} socialTitle={share.question} {description} shareImage={share.shareImage} hideFooter>
+  <main id="main-content" class="evidence-handoff">
+    <p class="label">{evidenceLabel}</p>
+    <h1>{share.question}</h1>
+    <p>{share.summary}</p>
+    <p><a id="evidence-destination" href={destination}>Read the evidence in the article →</a></p>
+  </main>
+  <script is:inline>
+    // Crawlers get this page's metadata. Readers go to the cited evidence card.
+    const evidenceLink = document.getElementById('evidence-destination');
+    if (evidenceLink instanceof HTMLAnchorElement) location.replace(evidenceLink.href);
+  </script>
+</Site>
+
+<style>
+  .evidence-handoff { width: min(100% - 2rem, 42rem); margin: 3rem auto; }
+</style>

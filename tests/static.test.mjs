@@ -112,9 +112,9 @@ test('plain share text leads with a cue and has just one destination URL', () =>
     ])];
     const native = [];
     const menus = defs.map(dataset => {
-      const pilot = slug === 'venezuela' && dataset.share === 'evidence-rescue';
-      const attrs = story.match(/<details[^>]*data-share="evidence-rescue"[^>]*>/)?.[0];
-      if (pilot) dataset.whatsappPreview = attrs?.match(/data-whatsapp-preview="([^"]+)"/)?.[1];
+      const dedicated = data.editorial.status === 'approved' && dataset.kind === 'analysis';
+      const attrs = story.match(new RegExp('<details[^>]*data-share="' + dataset.share + '"[^>]*>'))?.[0];
+      if (dedicated) dataset.whatsappPreview = attrs?.match(/data-whatsapp-preview="([^"]+)"/)?.[1];
       const links = ['x','bluesky','whatsapp'].map(platform => ({ dataset: {platform} }));
       const selectors = {};
       const node = selector => selectors[selector] ??= { addEventListener: () => {} };
@@ -138,8 +138,8 @@ test('plain share text leads with a cue and has just one destination URL', () =>
           assert.equal(params.get('url'), expectedUrl);
         } else {
           const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
-          const target = slug === 'venezuela' && menu.dataset.share === 'evidence-rescue' && link.dataset.platform === 'whatsapp'
-            ? location.origin + base + 'share/venezuela/evidence-rescue/' : expectedUrl;
+          const target = data.editorial.status === 'approved' && menu.dataset.kind === 'analysis' && link.dataset.platform === 'whatsapp'
+            ? location.origin + base + 'share/' + slug + '/' + menu.dataset.share + '/' : expectedUrl;
           assert.equal(params.get('text'), expectedTitle + '\n' + target);
         }
       }
@@ -169,25 +169,39 @@ test('article share controls appear only on the whole article and distinct cards
   }
 });
 
-test('one Venezuela evidence card has a dedicated preview and an exact onward link', () => {
+test('each approved evidence card has its own JPEG preview and exact onward link', () => {
   const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
-  const article = readFileSync('dist/cases/venezuela/index.html', 'utf8');
-  const pilot = base + 'share/venezuela/evidence-rescue/';
-  const point = cases.find(story => story.slug === 'venezuela').data.points.find(item => item.id === 'rescue');
-  assert.match(article, new RegExp('data-share="evidence-rescue"[^>]*data-whatsapp-preview="' + pilot + '"'));
-  assert.equal([...article.matchAll(/data-whatsapp-preview=/g)].length, 1);
-  const html = readFileSync('dist/share/venezuela/evidence-rescue/index.html', 'utf8');
-  assert.ok(html.includes('property="og:title" content="' + point.question + '"'));
-  assert.match(html, /property="og:description" content="Evidence behind the satire\./);
-  assert.match(html, /name="robots" content="noindex,nofollow"/);
-  for (const [property, path] of [['url', pilot], ['image', base + 'social/venezuela-evidence-rescue-v2.jpg']]) {
-    const metadata = html.match(new RegExp('property="og:' + property + '" content="([^"]+)"'))?.[1];
-    assert.ok(metadata);
-    assert.equal(new URL(metadata).pathname, path);
+  const seen = new Set();
+  for (const { slug, data } of cases) {
+    const approved = data.editorial.status === 'approved';
+    const articlePath = `dist/cases/${slug}/index.html`;
+    const article = existsSync(articlePath) ? readFileSync(articlePath, 'utf8') : '';
+    assert.equal([...article.matchAll(/data-whatsapp-preview=/g)].length, approved ? data.points.length : 0, slug);
+    for (const point of data.points) {
+      const target = 'evidence-' + point.id;
+      const route = `share/${slug}/${target}/`;
+      const file = `dist/${route}index.html`;
+      assert.equal(existsSync(file), approved, route);
+      if (!approved) {
+        assert.ok(!existsSync(`dist/share-art/${slug}/${target}-v1.jpg`));
+        continue;
+      }
+      assert.ok(article.includes(`data-whatsapp-preview="${base}${route}"`));
+      const html = readFileSync(file, 'utf8');
+      const meta = key => decode(html.match(new RegExp('property="og:' + key + '" content="([^"]+)"'))?.[1] ?? '');
+      assert.equal(meta('title'), point.question, route);
+      assert.match(meta('description'), /^Evidence behind the satire\. /);
+      assert.match(html, /name="robots" content="noindex,nofollow"/);
+      assert.equal(new URL(meta('url')).pathname, base + route);
+      assert.ok(html.includes(`href="${base}cases/${slug}/#${target}"`));
+      const image = new URL(meta('image')).pathname;
+      assert.ok(image.startsWith(base));
+      assert.ok(!seen.has(image), 'Every evidence card has distinct art');
+      seen.add(image);
+      assert.deepEqual([...readFileSync('dist/' + image.slice(base.length)).subarray(0,3)], [255,216,255]);
+    }
   }
-  assert.ok(html.includes('href="' + base + 'cases/venezuela/#evidence-rescue"'));
-  assert.deepEqual([...readFileSync('dist/social/venezuela-evidence-rescue-v2.jpg').subarray(0,3)], [255,216,255]);
-  assert.doesNotMatch(readFileSync('dist/archive/index.html', 'utf8'), /share\/venezuela\/evidence-rescue/);
+  assert.doesNotMatch(readFileSync('dist/archive/index.html', 'utf8'), /share\/[^/]+\/evidence-/);
 });
 
 test('public methods expose the selection, evidence and detached-share safeguards', () => {
@@ -237,7 +251,7 @@ test('comparison rows keep matched quotes and related evidence together', () => 
 test('comparison reveal uses a descriptive label and groups the source with the introduction', () => {
   for (const { slug, data } of cases.filter(({ data }) => visible(data))) {
     const html = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
-    assert.match(html, /id="compare" data-legacy-share-target><summary>Compare the stories<\/summary>/);
+    assert.match(html, /id="compare" data-legacy-share-target><summary>Compare with the source report<\/summary>/);
     assert.doesNotMatch(html, /fine print|Compare the wording|Share any comparison or analysis|We changed the names|Tap a quote to find it|Read the source in its own words|Select Compare the stories to see/i);
     assert.match(html, /id="compare-title">The original reporting<\/h2>/);
     assert.match(html, /class="reveal-lead"[\s\S]*?id="compare-title"[\s\S]*?class="source"[\s\S]*?id="investigate"/);

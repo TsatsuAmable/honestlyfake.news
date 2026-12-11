@@ -1,6 +1,7 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { storyTeaser } from '../../lib/story-teaser';
+import { evidencePagePath } from '../../lib/evidence-share-paths';
 import Site from '../../layouts/Site.astro';
 import MoreStories from '../../components/MoreStories.astro';
 import Share from '../../components/Share.astro';
@@ -73,7 +74,7 @@ const meta = 'Satire. ' + c.summary;
 </article></section>
 <div class="opening-actions">
 <Share title={c.title} />
-<details class="gate outer" id="compare" data-legacy-share-target><summary>Compare the stories</summary>
+<details class="gate outer" id="compare" data-legacy-share-target><summary>Compare with the source report</summary>
 <section class="reveal" aria-labelledby="compare-title">
 <div class="reveal-lead"><div class="intro"><div class="pair-top"><h2 id="compare-title">The original reporting</h2></div><p>{c.reveal}</p></div>
 <div class="source"><p><strong>The original:</strong> <a href={c.source.url}>{c.source.title}</a></p><p class="note">{c.source.credit}</p><p><a href={c.source.url}>Read the full original at {c.source.publication} ↗</a></p></div></div>
@@ -87,7 +88,7 @@ const meta = 'Satire. ' + c.summary;
 <aside class="bubble comparison-note"><p><strong>Margin note</strong> {p.note}</p><p class="card-jump"><a href={`#evidence-${p.id}`}>Go to our analysis <span aria-hidden="true">↗</span></a></p></aside>
 <section class="panel analysis-panel" id={`evidence-${p.id}`} aria-labelledby={`analysis-question-${p.id}`}>
 <p class="label">Our analysis</p>
-<div class="pair-top"><h4 id={`analysis-question-${p.id}`}>{p.question}</h4><Share target={`evidence-${p.id}`} kind="analysis" title={p.question} whatsappPreview={entry.id === 'venezuela' && p.id === 'rescue' ? import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'share/venezuela/evidence-rescue/' : undefined} /></div>
+<div class="pair-top"><h4 id={`analysis-question-${p.id}`}>{p.question}</h4><Share target={`evidence-${p.id}`} kind="analysis" title={p.question} whatsappPreview={c.editorial.status === 'approved' ? base + evidencePagePath(entry.id, p.id) : undefined} /></div>
 <p class="note">{p.context}</p>
 <p class="assumption"><strong>The assumption:</strong> {p.assumption}</p>
 <p><strong>Our take:</strong> {p.take}</p>
