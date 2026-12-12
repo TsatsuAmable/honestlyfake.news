@@ -132,7 +132,7 @@ function showNoMatches(reason, statusText, ...actions) {
   if (reason === 'search') detective.src = detective.dataset.src;
   showEmpty(statusText,
     reason === 'search'
-      ? 'The fiction desk offered to invent a match. We told them to stick to making up the news.'
+      ? 'We make up the news, not the search results.'
       : 'It is right that we respect your filters. However, we are pleased to report that not a single story got through.',
     ...actions);
 }
