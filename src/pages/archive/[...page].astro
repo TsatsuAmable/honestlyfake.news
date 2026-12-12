@@ -104,7 +104,7 @@ h1{margin:0;font:700 1.18rem/1.2 var(--serif)}form label{display:block}
 .arc-empty-copy{display:flow-root}
 #arc-empty p{margin:0 0 .3rem;max-width:62ch}
 .arc-empty-art{display:none;float:inline-start;width:3rem;height:auto;margin:.15rem .5rem 0 0}
-@media(min-width:375px){#arc-empty[data-reason="filters"] .arc-empty-art{display:block}}
+@media(min-width:375px){#arc-empty:is([data-reason="filters"],[data-reason="search"]) .arc-empty-art{display:block}}
 @media(min-width:52rem){.arc-empty-copy{display:flex;align-items:center;gap:.7rem}.arc-empty-art{float:none;flex:none;width:4rem;margin:0}}
 #arc-empty-actions :global(a){display:inline-flex;align-items:center;min-height:36px}
 #arc-results{list-style:none;margin:0;padding:0}

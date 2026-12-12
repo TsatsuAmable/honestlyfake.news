@@ -390,12 +390,27 @@ test('archive distinguishes filters that excluded matches from words with no mat
   await expect(page).toHaveURL(/\?q=Chagos$/);
   await expect(page.locator('#arc-results a[href="/cases/island-return-agreement/"]')).toBeVisible();
 
+  // A valid search with an excluded match needs a different remedy from a search with no matches anywhere.
+  await page.goto('/archive/');
+  const search = page.getByRole('searchbox');
+  await search.fill('lalaland');
+  await search.press('Enter');
+  await expect(page).toHaveURL(/\?q=lalaland(?:&|$)/);
+  await expect(page.locator('#arc-status')).toHaveText('No stories match that search.');
+  await expect(empty).toContainText('It is right that we respect your search. However, we are pleased to report that not a single story got through.');
+  if (page.viewportSize().width >= 375) await expect(art).toBeVisible();
+  else await expect(art).toBeHidden();
+  await expect(art).toHaveAttribute('aria-hidden', 'true');
+  await expect(empty.getByRole('link', { name: 'Clear filters' })).toHaveCount(0);
+  await expectNoHorizontalScroll(page);
+  await empty.getByRole('link', { name: 'Edit search' }).click();
+  await expect(search).toBeFocused();
+  await expect(search).toHaveValue('lalaland');
+
   await page.goto('/archive/?q=zzzznoarchivehits&region=Asia');
   await expect(page.locator('#arc-status')).toHaveText('No stories match that search.');
-  await expect(empty).not.toContainText('It is right');
-  await expect(art).toBeHidden();
-  await empty.getByRole('link', { name: 'Edit search' }).click();
-  await expect(page.getByRole('searchbox')).toBeFocused();
+  await expect(empty).toContainText('It is right that we respect your search.');
+  await expect(empty.getByRole('link', { name: 'Clear filters' })).toHaveCount(0);
   await empty.getByRole('link', { name: 'Browse all stories' }).click();
   await expect(page).toHaveURL(/\/archive\/$/);
   await expect(page.locator('#arc-results > li').first()).toBeVisible();
