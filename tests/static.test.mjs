@@ -36,13 +36,14 @@ test('the homepage highlights only the newest story and restores the comic tagli
   assert.match(home, /id="story-theme"/);
   assert.doesNotMatch(home, /class="case-card featured"/);
   assert.equal([...home.matchAll(/class="case-card latest"/g)].length, 1);
-  const firstStory = home.match(/<li[^>]*data-case(?:\s|>)[\s\S]*?<h2>/)?.[0];
+  const firstStory = home.match(/<li\b[^>]*\bdata-case(?=[\s=>])[^>]*>/)?.[0];
   assert.match(firstStory ?? '', /class="case-card latest"/);
-  assert.match(home, /href="#honestly-fake"[^>]*>Honestly fake<\//);
-  assert.match(home, /href="#technically-true"[^>]*>technically true<\//);
+  assert.match(home, /class="tag-fake" href="[^"]*disclaimer\/#honestly-fake"/);
+  assert.match(home, /class="tag-true" href="[^"]*disclaimer\/#technically-true"/);
   const approved = cases.filter(({ data }) => data.editorial.status === 'approved').sort((a, b) => Date.parse(b.data.editorial.approvedAt) - Date.parse(a.data.editorial.approvedAt) || a.slug.localeCompare(b.slug));
   assert.ok(approved.length > 1);
-  const positions = approved.slice(0, 6).map(({ slug }) => home.indexOf('/cases/' + slug + '/"'));
+  const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
+  const positions = approved.slice(0, 6).map(({ slug }) => home.indexOf('href="' + base + 'cases/' + slug + '/"'));
   assert.ok(positions.every((pos, i) => pos >= 0 && (i === 0 || pos > positions[i - 1])));
 });
 const archiveRecords = JSON.parse(readFileSync('dist/archive/catalog.json', 'utf8'));
@@ -401,7 +402,7 @@ test('missing pages have a branded 404 with base-safe recovery links', () => {
   assert.match(html, /<strong[^>]*>P\.S\.<\/strong>/);
   assert.doesNotMatch(html, /<footer\b/);
   for (const fragment of ['honestly-fake', 'technically-true']) {
-    assert.ok(html.includes('href="' + base + '#' + fragment + '"'), 'Missing working masthead link: ' + fragment);
+    assert.ok(html.includes('href="' + base + 'disclaimer/#' + fragment + '"'), 'Missing working masthead link: ' + fragment);
   }
   assert.equal(links.get('Back to Latest'), base);
   assert.equal(links.get('Browse all stories'), base + 'archive/');
@@ -443,5 +444,27 @@ test('listing teasers are short while the original description stays searchable'
     const archive = readFileSync('dist/archive/index.html', 'utf8');
     assert.ok(home.includes(newest.teaser.replaceAll('&', '&amp;').replaceAll('<', '&lt;')));
     assert.ok(archive.includes(newest.teaser.replaceAll('&', '&amp;').replaceAll('<', '&lt;')));
+  }
+});
+
+test('About, Disclaimer and Methods have distinct shared-footer destinations', () => {
+  const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
+  const about = readFileSync('dist/about/index.html', 'utf8');
+  const disclaimer = readFileSync('dist/disclaimer/index.html', 'utf8');
+  assert.match(about, /<h1[^>]*>About this site<\/h1>/);
+  assert.match(about, /proposed founding constitution/);
+  assert.match(disclaimer, /<h1[^>]*>Disclaimer<\/h1>/);
+  for (const fragment of ['honestly-fake', 'technically-true']) {
+    assert.equal([...disclaimer.matchAll(new RegExp('id="' + fragment + '"', 'g'))].length, 1);
+  }
+  for (const path of ['index.html', 'archive/index.html', 'cases/venezuela/index.html', 'methods/index.html']) {
+    const html = readFileSync('dist/' + path, 'utf8');
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
+    for (const route of ['about/', 'disclaimer/', 'methods/']) {
+      assert.ok(footer.includes('href="' + base + route + '"'), path + ': missing ' + route);
+    }
+    for (const fragment of ['honestly-fake', 'technically-true']) {
+      assert.ok(html.includes('href="' + base + 'disclaimer/#' + fragment + '"'), path + ': missing tagline link');
+    }
   }
 });
