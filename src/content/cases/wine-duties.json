@@ -1,6 +1,6 @@
 {
-  "title": "The first case out of the cellar",
-  "standfirst": "When duties come off Australian wine, a cellar worker gets to make a phone call she’s been putting off for years.",
+  "title": "China lifts wine duties. Australia gets the thank-you line.",
+  "standfirst": "In the Barossa Valley, an old buyer calls just as the trade dispute makes the evening news.",
   "summary": "An Australian cellar gets a shipment moving again while two governments close a trade dispute.",
   "tags": [
     "Trade",
@@ -20,7 +20,7 @@
   },
   "headline": [
     {
-      "text": "The first case out of the cellar"
+      "text": "China lifts wine duties. Australia gets the thank-you line."
     }
   ],
   "editorial": {
@@ -42,12 +42,12 @@
     ],
     [
       {
-        "text": "The television above the sink showed the trade announcement. China would remove the duties. Australia welcomed the decision. Her father turned the volume up, waited until the presenter moved on, then asked whether anyone had said what happened to the complaint."
+        "text": "The presenter on the television above the sink said Beijing would lift the duties. After a clip of wine bottles moving along a conveyor belt, she added that Canberra welcomed the decision. Jo’s father turned the volume up. He wanted to hear what had happened to Australia’s case. The presenter went to the weather."
       }
     ],
     [
       {
-        "text": "Jo found the Australian government’s statement. It welcomed the lifting of the duties and said Australia would end its WTO case once the duties came off. She read him that part. ‘All right,’ he said. ‘They put it in somewhere.’",
+        "text": "Jo found the Australian government’s statement and read out the welcome. Her father nodded. He’d heard that part. Then she read him the line saying Australia would end its WTO case once the duties came off. He set the remote down. ‘That was in the same statement?’",
         "id": "bargain"
       }
     ],
@@ -62,7 +62,7 @@
       }
     ]
   ],
-  "reveal": "Jo, her family and this shipment are invented. The removal of duties, Australia’s statement and the WTO record are real.",
+  "reveal": "Jo, her family, the TV bulletin and the shipment are invented. The removal of duties, Australia’s statement and the WTO record are real.",
   "source": {
     "url": "https://english.news.cn/20240328/cc6638809d904378b04aea9adf140322/c.html",
     "title": "Australia welcomes China's tariff lifting on Australian wine",
@@ -74,7 +74,7 @@
     {
       "id": "bargain",
       "headline": "What did Australia do as well as welcome the decision?",
-      "fictionQuote": "Jo found the Australian government’s statement. It welcomed the lifting of the duties and said Australia would end its WTO case once the duties came off. She read him that part. ‘All right,’ he said. ‘They put it in somewhere.’",
+      "fictionQuote": "Jo found the Australian government’s statement and read out the welcome. Her father nodded. He’d heard that part. Then she read him the line saying Australia would end its WTO case once the duties came off. He set the remote down. ‘That was in the same statement?’",
       "sourceQuote": "the Australian side welcomes this outcome, which comes at a critical time for the Australian wine industry",
       "sourceUrl": "https://english.news.cn/20240328/cc6638809d904378b04aea9adf140322/c.html#:~:text=the%20Australian%20side%20welcomes%20this%20outcome",
       "note": "The Australian statement supplies both the welcome and the decision to end the case.",
