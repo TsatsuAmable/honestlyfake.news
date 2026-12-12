@@ -1,4 +1,9 @@
 ---
 const notesBase = import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'disclaimer/';
 ---
-<div class="brand-voice"><div class="tag"><span class="tag-setup"><a class="tag-fake" href={notesBase + '#honestly-fake'} aria-label="Honestly fake: about the fiction">Honestly fake</a> <span>vs.</span></span> <span class="tag-payoff"><a class="tag-true" href={notesBase + '#technically-true'} aria-label="Technically true: about the reporting">technically true</a> <span aria-hidden="true">😉</span></span></div><slot /></div>
+<div class="brand-voice"><div class="tag"><span class="tag-setup"><a class="tag-fake" href={notesBase + '#honestly-fake'} aria-label="Honestly fake: about the fiction">Honestly fake</a> <span>vs.</span></span> <span class="tag-payoff"><a class="tag-true" href={notesBase + '#technically-true'} aria-label="Technically true: about the reporting">technically true</a> <span class="wink-slot" aria-hidden="true"><svg aria-hidden="true" class="wink-mark" viewBox="0 0 18 18" width="15" height="15" fill="none"><path d="M10.5 5h3M4 10q5 5 10-1" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"/><circle cx="4.1" cy="5" r="1.55" fill="currentColor"/></svg></span></span></div><slot /></div>
+
+<style>
+.wink-slot{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1em;vertical-align:middle}
+.wink-mark{display:block;color:var(--ink);flex:none}
+</style>

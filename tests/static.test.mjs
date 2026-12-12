@@ -468,3 +468,12 @@ test('About, Disclaimer and Methods have distinct shared-footer destinations', (
     }
   }
 });
+
+test('the shared masthead uses a decorative line-drawn wink', () => {
+  for (const path of ['index.html', 'archive/index.html', 'cases/venezuela/index.html']) {
+    const html = readFileSync('dist/' + path, 'utf8');
+    const tagline = html.match(/<div class="tag"[^>]*>[\s\S]*?<\/div>/)?.[0] ?? '';
+    assert.match(tagline, /<svg aria-hidden="true" class="wink-mark"[^>]*>/, path);
+    assert.doesNotMatch(tagline, /😉/, path);
+  }
+});
