@@ -91,6 +91,7 @@ const filterLinks = document.getElementById('arc-filter-links');
 const clear = document.getElementById('arc-clear');
 const empty = document.getElementById('arc-empty');
 const emptyNote = document.getElementById('arc-empty-note');
+const detective = empty.querySelector('.arc-empty-detective');
 const emptyActions = document.getElementById('arc-empty-actions');
 const active = { q, region: regionField.value, theme: themeField.value };
 
@@ -126,6 +127,15 @@ function showEmpty(statusText, note, ...actions) {
   emptyActions.replaceChildren(...actions);
   empty.hidden = false;
 }
+function showNoMatches(reason, statusText, ...actions) {
+  empty.dataset.reason = reason;
+  if (reason === 'search') detective.src = detective.dataset.src;
+  showEmpty(statusText,
+    reason === 'search'
+      ? 'We make up the news, not the search results.'
+      : 'It is right that we respect your filters. However, we are pleased to report that not a single story got through.',
+    ...actions);
+}
 async function filter() {
   status.textContent = 'Searching…';
   try {
@@ -145,12 +155,9 @@ async function filter() {
       status.textContent = hits.length + (hits.length === 1 ? ' story found.' : ' stories found.');
     } else if (matches.length && (active.region || active.theme)) {
       clear.hidden = true;
-      empty.dataset.reason = 'filters';
-      showEmpty('No stories match these filters.',
-        "It is right that we respect your filters. However, we are pleased to report that not a single story got through.",
-        link('Clear filters', clearHref));
+      showNoMatches('filters', 'No stories match these filters.', link('Clear filters', clearHref));
     } else if (q) {
-      showEmpty('No stories match that search.', 'Try a shorter search, a topic or a place.',
+      showNoMatches('search', 'No stories match that search.',
         link('Edit search', '#arc-q'), link('Browse all stories', api));
     } else {
       showEmpty('No stories are in the archive yet.', 'Check back after the next edition.');
