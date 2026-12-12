@@ -24,7 +24,7 @@ const cases = defineCollection({
     interpretation: z.array(z.object({ label: text, body: prose })).optional(),
     aiDisclosure: text.optional(),
     illustration: z.object({ path: z.string().regex(/^illustrations\/[a-z0-9-]+\.jpg$/), width: z.number().int().positive(), height: z.number().int().positive(), alt: text, caption: text.optional() }).optional(),
-    shareImage: z.object({ path: z.string().regex(/^social\/[a-z0-9-]+\.jpg$/), alt: text }).optional(),
+    shareImage: z.object({ path: z.string().regex(/^social\/[a-z0-9-]+\.jpg$/), alt: text, artwork: z.boolean().optional() }).optional(),
   }).superRefine((entry, ctx) => {
     const refs = [...entry.headline, ...entry.paragraphs.flat()].filter(part => part.id);
     const pointIds = new Set();

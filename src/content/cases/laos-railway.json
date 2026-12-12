@@ -98,6 +98,7 @@
   },
   "shareImage": {
     "path": "social/laos-railway-v2.jpg",
+    "artwork": true,
     "alt": "A pocket watch whose chain turns into a railway track beside ploughed land."
   },
   "comparisonHeading": "Who gained and who bore the cost?"

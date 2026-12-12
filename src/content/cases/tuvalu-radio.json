@@ -132,6 +132,7 @@
   },
   "shareImage": {
     "path": "social/tuvalu-radio-v2.jpg",
+    "artwork": true,
     "alt": "A radio rests on a rock beneath a knotted aerial wire."
   }
 }
