@@ -72,8 +72,9 @@ test('each visible story preserves disclosure, anchors and sharing', () => {
     const story = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
     assert.doesNotMatch(story, /Go to our analysis|Back to the comparison/);
     assert.match(story, /<p class="label">Satire · From a parallel universe<\/p>\s*<h1[^>]*id="headline"/);
-    assert.match(story, /property="og:title" content="Satire: /);
-    assert.match(story, /name="twitter:title" content="Satire: /);
+    const socialTitle = `Satire: ${data.title} | HonestlyFake.news`;
+    assert.equal(decode(story.match(/property="og:title" content="([^"]+)"/)?.[1] ?? ''), socialTitle, slug);
+    assert.equal(decode(story.match(/name="twitter:title" content="([^"]+)"/)?.[1] ?? ''), socialTitle, slug);
     assert.match(story, /property="og:description" content="Satire · From a parallel universe\. /);
     assert.doesNotMatch(story, /data-share="disclaimer"/);
     if (data.aiDisclosure) assert.match(story, /How this was made/);
@@ -91,12 +92,16 @@ test('stories with teaser art expose a large card and a real JPEG', () => {
     const story = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
     const url = story.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
     assert.ok(url, 'Missing og:image');
-    assert.ok(new URL(url).pathname.endsWith('/' + data.shareImage.path));
+    const path = new URL(url).pathname;
+    const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
+    assert.ok(path.startsWith(base));
+    if (data.shareImage.artwork) assert.match(path.slice(base.length), new RegExp('^story-share/' + slug + '-[a-f0-9]{12}\\.jpg$'));
+    else assert.equal(path.slice(base.length), data.shareImage.path);
     assert.match(story, /name="twitter:card" content="summary_large_image"/);
     assert.match(story, /property="og:image:alt"/);
     assert.match(story, /property="og:image:width" content="1200"/);
     assert.match(story, /property="og:image:height" content="630"/);
-    const bytes = readFileSync(`dist/${data.shareImage.path}`);
+    const bytes = readFileSync(`dist/${path.slice(base.length)}`);
     assert.deepEqual([...bytes.subarray(0,3)], [255,216,255]);
   }
 });

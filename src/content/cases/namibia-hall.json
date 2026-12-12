@@ -99,6 +99,7 @@
   },
   "shareImage": {
     "path": "social/namibia-hall-v2.jpg",
+    "artwork": true,
     "alt": "A sewing tin with loose thread tangled around a ceremonial ribbon."
   }
 }
