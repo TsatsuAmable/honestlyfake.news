@@ -56,7 +56,16 @@ for (const file of readdirSync(casesDir).filter(name => name.endsWith('.json')))
       return;
     }
     const bytes = openImage(html, slug);
-    assert.ok(normalize(ocr(bytes)).includes(normalize(story.title)), `${slug}: stale or missing headline in the image`);
+    // On generated cards the headline is one clean block. OCR just that area:
+    // scanning the whole poster can interleave the illustration and title rows.
+    const headlineImage = story.shareImage.artwork
+      ? await sharp(bytes).extract({ left: 290, top: 133, width: 620, height: 188 })
+          .grayscale().normalise().png().toBuffer()
+      : bytes;
+    const detected = ocr(headlineImage, story.shareImage.artwork ? '6' : '11');
+    const lettersAndDigits = text => normalize(text).replaceAll(' ', '');
+    assert.ok(lettersAndDigits(detected).includes(lettersAndDigits(story.title)),
+      `${slug}: stale or missing headline in the image; OCR read ${JSON.stringify(detected.trim())}`);
     await checkMobileCue(bytes, /\bsatire\b/, slug, ...(story.shareImage.artwork ? [77, 113] : [110, 139]));
   });
   if (story.editorial.status !== 'approved') continue;
