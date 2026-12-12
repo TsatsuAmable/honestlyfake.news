@@ -132,7 +132,7 @@ for (const { slug, data } of published) {
     await expect(page.locator('#the-' + point.id)).toBeInViewport();
 
     const footer = page.locator('.site-footer-inner');
-    await expect(footer.getByRole('link', { name: 'How we choose and check stories' })).toBeVisible();
+    await expect(footer.getByRole('link', { name: 'Methods & screening log' })).toBeVisible();
     if (!isMobile) {
       expect((await footer.boundingBox()).width).toBeGreaterThan((await opening.boundingBox()).width);
     }
@@ -230,7 +230,7 @@ test('missing article routes offer a way back to the archive', async ({ page, is
   await expect(comparison.getByText('The server answered.', { exact: true })).toBeVisible();
   await expect(comparison.getByText('The matter is resolved.', { exact: true })).toBeVisible();
   await expect(page.getByRole('contentinfo')).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Honestly fake: about the fiction' })).toHaveAttribute('href', '/#honestly-fake');
+  await expect(page.getByRole('link', { name: 'Honestly fake: about the fiction' })).toHaveAttribute('href', '/disclaimer/#honestly-fake');
   await page.getByRole('link', { name: 'Browse all stories' }).click();
   await expect(page).toHaveURL(/\/archive\/$/);
 });
@@ -460,5 +460,25 @@ test('archive search reveals Latest and filters without blocking ordinary search
   await expect(region).toHaveValue('Europe');
   await page.getByRole('heading', { name: 'All stories' }).click();
   await expect(region).toBeHidden();
+  await expectNoHorizontalScroll(page);
+});
+
+test('shared footer keeps both summaries visible and puts Methods one click away', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const footer = page.getByRole('contentinfo');
+  const about = footer.getByRole('region', { name: 'About this site' });
+  const disclaimer = footer.getByRole('region', { name: 'Disclaimer' });
+  await expect(about).toBeVisible();
+  await expect(disclaimer).toBeVisible();
+  const a = await about.boundingBox();
+  const d = await disclaimer.boundingBox();
+  if (isMobile) expect(d.y).toBeGreaterThanOrEqual(a.y + a.height);
+  else expect(d.x).toBeGreaterThan(a.x);
+  await expectNoHorizontalScroll(page);
+  await footer.getByRole('link', { name: 'Methods & screening log' }).click();
+  await expect(page).toHaveURL(/\/methods\/$/);
+  await page.getByRole('link', { name: 'Technically true: about the reporting' }).click();
+  await expect(page).toHaveURL(/\/disclaimer\/#technically-true$/);
+  await expect(page.locator('main #technically-true')).toBeInViewport();
   await expectNoHorizontalScroll(page);
 });

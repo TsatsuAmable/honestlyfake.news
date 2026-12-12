@@ -1,0 +1,49 @@
+---
+import { frontmatter as copy } from '../content/site-info/footer.md';
+const { aiDisclosure } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const legacy = Astro.url.pathname !== base + 'disclaimer/';
+---
+<footer class="site-footer" aria-label="Site information">
+  <div class="site-footer-inner">
+    <div class="site-info-footer-grid">
+      <section aria-labelledby="footer-about">
+        <h2 id="footer-about">{copy.aboutHeading}</h2>
+        <p>{copy.aboutSummary}</p>
+        <nav aria-label="About this site">
+          <a href={base + 'about/'}>{copy.aboutLink}</a>
+          <a href={base + 'methods/'}>{copy.methodsLink}</a>
+        </nav>
+      </section>
+      <section id="disclaimer" aria-labelledby="footer-disclaimer">
+        {legacy && <span id="honestly-fake"></span>}
+        {legacy && <span id="technically-true"></span>}
+        <h2 id="footer-disclaimer">{copy.disclaimerHeading}</h2>
+        <p>{copy.disclaimerSummary}</p>
+        <nav aria-label="Disclaimer">
+          <a href={base + 'disclaimer/'}>{copy.disclaimerLink}</a>
+        </nav>
+      </section>
+    </div>
+    {aiDisclosure && <p class="ai-disclosure"><strong>How this was made:</strong> {aiDisclosure}</p>}
+  </div>
+</footer>
+
+<style>
+.site-footer{padding:0}
+.site-footer-inner{width:min(calc(100% - 2rem),70rem);padding:1.45rem 0 1.55rem}
+.site-info-footer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 2rem}
+.site-info-footer-grid section + section{border-left:1px solid var(--border);padding-left:2rem}
+.site-info-footer-grid h2{font:bold 1.45rem/1.1 var(--serif);margin:0 0 .35rem;letter-spacing:-.02em}
+.site-info-footer-grid p{font-size:.94rem;line-height:1.45;margin:0 0 .55rem;max-width:48ch}
+.site-info-footer-grid nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem;font-size:.88rem;font-weight:650}
+.site-info-footer-grid nav a{display:inline-flex;align-items:center;min-height:32px}
+.site-footer .ai-disclosure{border-top:1px solid var(--border);padding-top:.75rem;margin:.8rem 0 0}
+@media(max-width:40rem){
+  .site-footer-inner{padding:1rem 0 1.1rem}
+  .site-info-footer-grid{grid-template-columns:1fr;gap:.85rem}
+  .site-info-footer-grid section + section{border-left:0;border-top:1px solid var(--border);padding:1rem 0 0}
+  .site-info-footer-grid nav a{min-height:36px}
+}
+</style>
+

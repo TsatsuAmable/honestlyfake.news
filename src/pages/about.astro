@@ -1,0 +1,18 @@
+---
+import Site from '../layouts/Site.astro';
+import { Content, frontmatter, getHeadings } from '../content/site-info/about.md';
+import '../styles/site-info.css';
+const headings = getHeadings().filter(({ depth }) => depth === 2);
+const jumpLabels = ['Objectives', 'Editorial process', 'Constitution'];
+---
+<Site title={frontmatter.title + ' | HonestlyFake.news'} description={frontmatter.description}>
+  <main class="site-info" id="main-content" tabindex="-1">
+    <h1>{frontmatter.title}</h1>
+    <p class="site-info-intro">{frontmatter.introduction}</p>
+    <nav class="site-info-nav" aria-label="On this page">
+      {headings.map(({ slug, text }, i) => <a href={'#' + slug}>{jumpLabels[i] ?? text}</a>)}
+    </nav>
+    <div class="site-info-copy"><Content /></div>
+  </main>
+</Site>
+

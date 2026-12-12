@@ -7,6 +7,8 @@
 **Founding charter and editorial methodology — v0.1 (9 December 2026)**  
 **Status:** proposed founding constitution; subject to maintainer ratification. The domain name is a working identity, not a claim of registration or trademark clearance.
 
+**Edit the website copy:** [About](src/content/site-info/about.md) · [Disclaimer](src/content/site-info/disclaimer.md) · [Footer](src/content/site-info/footer.md). Open any of these Markdown files on GitHub and use the pencil icon to propose an edit. The full founding charter stays below; the live site also has a separate [Methods and screening log](https://honestlyfake.news/methods/).
+
 ## 1. Purpose
 
 Honestly Fake is an independent, non-commercial public media-literacy and narrative-research project. It uses clearly labelled fictional counterfactuals, grounded comparisons with real reporting, and evidence-backed criticism to help readers examine the assumptions behind public narratives.

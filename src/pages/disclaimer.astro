@@ -1,0 +1,22 @@
+---
+import Site from '../layouts/Site.astro';
+import { Content, frontmatter } from '../content/site-info/disclaimer.md';
+import '../styles/site-info.css';
+---
+<Site title={frontmatter.title + ' | HonestlyFake.news'} description={frontmatter.description}>
+  <main class="site-info" id="main-content" tabindex="-1">
+    <h1>{frontmatter.title}</h1>
+    <div class="site-info-pair">
+      <section class="site-info-card fictional" id="honestly-fake" aria-labelledby="explain-fake">
+        <h2 id="explain-fake">Honestly fake</h2>
+        <p>{frontmatter.honestlyFake}</p>
+      </section>
+      <section class="site-info-card original-panel" id="technically-true" aria-labelledby="explain-true">
+        <h2 id="explain-true">Technically true</h2>
+        <p>{frontmatter.technicallyTrue}</p>
+      </section>
+    </div>
+    <div class="site-info-copy"><Content /></div>
+  </main>
+</Site>
+
