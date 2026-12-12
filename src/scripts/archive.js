@@ -129,7 +129,9 @@ function showEmpty(statusText, note, ...actions) {
 function showNoMatches(reason, statusText, ...actions) {
   empty.dataset.reason = reason;
   showEmpty(statusText,
-    `It is right that we respect your ${reason}. However, we are pleased to report that not a single story got through.`,
+    reason === 'search'
+      ? 'Your search was exhaustive. We found every single zero.'
+      : 'It is right that we respect your filters. However, we are pleased to report that not a single story got through.',
     ...actions);
 }
 async function filter() {

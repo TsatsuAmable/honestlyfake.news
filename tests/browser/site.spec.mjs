@@ -397,7 +397,7 @@ test('archive distinguishes filters that excluded matches from words with no mat
   await search.press('Enter');
   await expect(page).toHaveURL(/\?q=lalaland(?:&|$)/);
   await expect(page.locator('#arc-status')).toHaveText('No stories match that search.');
-  await expect(empty).toContainText('It is right that we respect your search. However, we are pleased to report that not a single story got through.');
+  await expect(empty).toContainText('Your search was exhaustive. We found every single zero.');
   if (page.viewportSize().width >= 375) await expect(art).toBeVisible();
   else await expect(art).toBeHidden();
   await expect(art).toHaveAttribute('aria-hidden', 'true');
@@ -409,7 +409,7 @@ test('archive distinguishes filters that excluded matches from words with no mat
 
   await page.goto('/archive/?q=zzzznoarchivehits&region=Asia');
   await expect(page.locator('#arc-status')).toHaveText('No stories match that search.');
-  await expect(empty).toContainText('It is right that we respect your search.');
+  await expect(empty).toContainText('We found every single zero.');
   await expect(empty.getByRole('link', { name: 'Clear filters' })).toHaveCount(0);
   await empty.getByRole('link', { name: 'Browse all stories' }).click();
   await expect(page).toHaveURL(/\/archive\/$/);
