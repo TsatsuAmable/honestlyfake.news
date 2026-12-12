@@ -400,7 +400,7 @@ test('archive distinguishes filters that excluded matches from words with no mat
   await search.press('Enter');
   await expect(page).toHaveURL(/\?q=lalaland(?:&|$)/);
   await expect(page.locator('#arc-status')).toHaveText('No stories match that search.');
-  await expect(empty).toContainText('We could make something up, but that’s a different department.');
+  await expect(empty).toContainText('The fiction desk offered to invent a match. We told them to stick to making up the news.');
   await expect(art).toBeHidden();
   if (page.viewportSize().width >= 375) {
     await expect(detective).toBeVisible();
@@ -415,7 +415,7 @@ test('archive distinguishes filters that excluded matches from words with no mat
 
   await page.goto('/archive/?q=zzzznoarchivehits&region=Asia');
   await expect(page.locator('#arc-status')).toHaveText('No stories match that search.');
-  await expect(empty).toContainText('that’s a different department.');
+  await expect(empty).toContainText('We told them to stick to making up the news.');
   await expect(empty.getByRole('link', { name: 'Clear filters' })).toHaveCount(0);
   await empty.getByRole('link', { name: 'Browse all stories' }).click();
   await expect(page).toHaveURL(/\/archive\/$/);
