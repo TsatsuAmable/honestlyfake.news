@@ -374,7 +374,10 @@ test('archive distinguishes filters that excluded matches from words with no mat
   await expect(applied.getByRole('link', { name: 'Remove theme: Security' })).toBeVisible();
   await expect(page.locator('#arc-status')).toHaveText('No stories match these filters.');
   await expect(empty).toContainText('However, we are pleased to report that not a single story got through.');
-  const art = empty.locator('.arc-empty-art');
+  const art = empty.locator('svg.arc-empty-art');
+  const detective = empty.locator('.arc-empty-detective');
+  await expect(detective).toBeHidden();
+  await expect(detective).not.toHaveAttribute('src', /./);
   if (page.viewportSize().width >= 375) await expect(art).toBeVisible();
   else await expect(art).toBeHidden();
   await expect(art).toHaveAttribute('aria-hidden', 'true');
@@ -397,10 +400,13 @@ test('archive distinguishes filters that excluded matches from words with no mat
   await search.press('Enter');
   await expect(page).toHaveURL(/\?q=lalaland(?:&|$)/);
   await expect(page.locator('#arc-status')).toHaveText('No stories match that search.');
-  await expect(empty).toContainText('Your search was exhaustive. We found every single zero.');
-  if (page.viewportSize().width >= 375) await expect(art).toBeVisible();
-  else await expect(art).toBeHidden();
-  await expect(art).toHaveAttribute('aria-hidden', 'true');
+  await expect(empty).toContainText('We could make something up, but that’s a different department.');
+  await expect(art).toBeHidden();
+  if (page.viewportSize().width >= 375) {
+    await expect(detective).toBeVisible();
+    await expect.poll(() => detective.evaluate(img => img.naturalWidth)).toBeGreaterThan(1);
+  } else await expect(detective).toBeHidden();
+  await expect(detective).toHaveAttribute('alt', '');
   await expect(empty.getByRole('link', { name: 'Clear filters' })).toHaveCount(0);
   await expectNoHorizontalScroll(page);
   await empty.getByRole('link', { name: 'Edit search' }).click();
@@ -409,7 +415,7 @@ test('archive distinguishes filters that excluded matches from words with no mat
 
   await page.goto('/archive/?q=zzzznoarchivehits&region=Asia');
   await expect(page.locator('#arc-status')).toHaveText('No stories match that search.');
-  await expect(empty).toContainText('We found every single zero.');
+  await expect(empty).toContainText('that’s a different department.');
   await expect(empty.getByRole('link', { name: 'Clear filters' })).toHaveCount(0);
   await empty.getByRole('link', { name: 'Browse all stories' }).click();
   await expect(page).toHaveURL(/\/archive\/$/);

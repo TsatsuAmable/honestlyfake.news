@@ -91,6 +91,7 @@ const filterLinks = document.getElementById('arc-filter-links');
 const clear = document.getElementById('arc-clear');
 const empty = document.getElementById('arc-empty');
 const emptyNote = document.getElementById('arc-empty-note');
+const detective = empty.querySelector('.arc-empty-detective');
 const emptyActions = document.getElementById('arc-empty-actions');
 const active = { q, region: regionField.value, theme: themeField.value };
 
@@ -128,9 +129,10 @@ function showEmpty(statusText, note, ...actions) {
 }
 function showNoMatches(reason, statusText, ...actions) {
   empty.dataset.reason = reason;
+  if (reason === 'search') detective.src = detective.dataset.src;
   showEmpty(statusText,
     reason === 'search'
-      ? 'Your search was exhaustive. We found every single zero.'
+      ? 'We could make something up, but that’s a different department.'
       : 'It is right that we respect your filters. However, we are pleased to report that not a single story got through.',
     ...actions);
 }
