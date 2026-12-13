@@ -1,12 +1,12 @@
 {
-  "title": "Island secures storm rescue. Its radio deal still needs both governments’ approval.",
+  "title": "Tuvalu saves a berth for New Zealand. Canberra gets a letter.",
   "headline": [
     {
-      "text": "Island secures storm rescue. Its radio deal still needs both governments’ approval."
+      "text": "Tuvalu saves a berth for New Zealand. Canberra gets a letter."
     }
   ],
-  "standfirst": "From the office of the First Minister, St Alder",
-  "summary": "Two neighbours agree to help one another. A coastguard needs to know whether to order a replacement radio.",
+  "standfirst": "The harbour master needs a name for Friday’s booking.",
+  "summary": "A patrol offer can be discussed. Accepting it is another matter.",
   "tags": [
     "Sovereignty",
     "Security",
@@ -25,104 +25,95 @@
   "paragraphs": [
     [
       {
-        "text": "To the office of the Prime Minister, Northhaven"
+        "text": "FUNAFUTI. The first letter took three lines. It thanked New Zealand for offering a joint maritime security patrol and asked when its crew could arrive. Tuvalu’s fisheries officer pencilled in Friday and asked the harbour master to keep a berth clear."
       }
     ],
     [
       {
-        "text": "We are grateful that your crews have agreed to come if the eastern seawall goes. My father spent the last storm in the school gym. He’ll be relieved to hear it."
-      }
-    ],
-    [
+        "text": "The cabinet secretary handed the letter back unsigned. “"
+      },
       {
-        "text": "Separately, our coastguard has been offered a replacement for the emergency radio on the eastern headland. The company that runs the service on Westmere can put one in before winter. May I tell them yes?"
-      }
-    ],
-    [
-      {
-        "text": "From the office of the Prime Minister, Northhaven"
-      }
-    ],
-    [
-      {
-        "text": "To the office of the First Minister, St Alder"
-      }
-    ],
-    [
-      {
-        "text": "You’re free to speak to Westmere. Before you conclude the arrangement, we’ll need to agree on it together. The security clause covers the emergency network.",
+        "text": "You can talk to Wellington. Before you accept a joint security patrol, we have to agree it with Canberra.",
         "id": "security-consent"
+      },
+      {
+        "text": "”"
       }
     ],
     [
       {
-        "text": "Thank you for confirming that you are still coming on Thursday. The press office has put your quotation about the island deciding its own future in the first paragraph. We’ve left a space next to it for ours."
+        "text": "“Do I take Friday out?” the officer asked."
       }
     ],
     [
       {
-        "text": "From the office of the First Minister, St Alder"
+        "text": "“Leave it in pencil. We’ve got another letter to write.”"
       }
     ],
     [
       {
-        "text": "To the office of the Prime Minister, Northhaven"
+        "text": "Tuvalu had asked Australia for a security pact. The cabinet secretary’s sister had spent the last bad storm on a school floor. The secretary had already sent her the announcement: if Tuvalu asked for help after a major disaster, Australia had promised to respond."
       }
     ],
     [
       {
-        "text": "I’ll be there Thursday. Westmere wants to know whether to keep the radio aside."
+        "text": "That afternoon the two governments published a statement about respecting each other’s sovereignty. At the harbour, a spare radio was ready for the visiting crew. The harbour master asked what name to put on the berth."
+      }
+    ],
+    [
+      {
+        "text": "“To be confirmed,” the fisheries officer said. “We can send that one ourselves.”"
       }
     ]
   ],
-  "reveal": "St Alder, Northhaven and Westmere, the family, the emails and the radio are invented. No actual request was blocked in the episode above. The analogy is a way to show whose agreement is needed, not to erase the real bargain or claim that the treaty covers every radio purchase.",
+  "reveal": "The patrol offer, letters, harbour booking, radio and people in this scene are invented. The scene does not describe a real New Zealand proposal or rejection. It illustrates a third-country security arrangement, not a routine equipment purchase.",
   "source": {
     "url": "https://www.pm.gov.au/media/joint-statement-falepili-union-between-tuvalu-and-australia",
     "title": "Joint statement on the Falepili Union between Tuvalu and Australia",
     "credit": "Prime ministers of Tuvalu and Australia · 10 November 2023",
     "publication": "the Australian prime minister’s office"
   },
-  "reflection": "Both leaders signed the statement about sovereignty. The separate security obligation applies to one country.",
+  "reflection": "The guarantee is real. So is the condition. Only one made it into the written announcement.",
   "points": [
     {
       "id": "security-consent",
-      "headline": "Both can announce it; one still has to ask",
-      "fictionQuote": "You’re free to speak to Westmere. Before you conclude the arrangement, we’ll need to agree on it together. The security clause covers the emergency network.",
+      "headline": "Both countries signed. Only one needs the other’s agreement.",
+      "fictionQuote": "You can talk to Wellington. Before you accept a joint security patrol, we have to agree it with Canberra.",
       "sourceUrl": "https://www.pm.gov.au/media/joint-statement-falepili-union-between-tuvalu-and-australia#:~:text=Respect%20and%20support%20for%20each%20other's%20sovereignty%20lies%20at%20the%20heart%20of%20our%20Falepili%20Union.",
       "sourceQuote": "Respect and support for each other's sovereignty lies at the heart of our Falepili Union.",
-      "note": "They both get a paragraph. Only one gets a say in the radio.",
+      "note": "Friday stays in pencil.",
       "question": "What did each country get, and what did it agree to?",
-      "context": "The November 2023 signing statement puts respect for sovereignty at the centre of the pact and discusses the assistance Australia can provide. It doesn’t spell out the consent requirement facing Tuvalu in third-party security arrangements.",
-      "assumption": "A shared commitment to sovereignty tells us how much discretion each country keeps in practice.",
-      "take": "Both countries can write a paragraph about sovereignty. Only one needs the other to sign off on its next security deal.",
+      "context": "On 10 November 2023 the two prime ministers’ written statement put respect for each other’s sovereignty at the heart of the pact and described Australian assistance. It did not spell out the condition on Tuvalu’s future security and defence arrangements. Australia’s prime minister stated the condition at the launch that same day.",
+      "assumption": "A joint pledge to respect sovereignty might lead a reader of the statement alone to expect both governments to retain the same discretion over future security partnerships.",
+      "take": "Tuvalu sought and gained an assurance of help. Australia gained a say in Tuvalu’s security arrangements with third parties. The written statement foregrounded the first without spelling out the second.",
       "evidence": [
         {
           "text": "The treaty",
           "url": "https://www.dfat.gov.au/geo/tuvalu/australia-tuvalu-falepili-union-treaty/treaty-text-falepili-union"
         },
         {
-          "text": " recognises Tuvalu’s continuing statehood despite sea-level rise, provides for a special mobility pathway and commits Australia to respond to specified requests for assistance, subject to stated processes and capacity. Article 4(4) requires Tuvalu to reach agreement with Australia on third-party security and defence arrangements; there is no reciprocal requirement on Australia in that clause. Relevant matters can include telecommunications and other critical infrastructure. "
+          "text": " commits Australia to help, at Tuvalu’s request, in specified circumstances and subject to the treaty’s terms. It also recognises Tuvalu’s continuing statehood and provides for a special mobility pathway. Article 4(4) requires Tuvalu to reach agreement with Australia before entering a third-party security or defence arrangement; it does not impose the same requirement on Australia. "
         },
         {
-          "text": "The two governments’ explanatory memorandum",
-          "url": "https://www.dfat.gov.au/countries/tuvalu/explanatory-memorandum-falepili-union-between-tuvalu-and-australia"
+          "text": "The joint explanatory memorandum",
+          "url": "https://www.dfat.gov.au/geo/tuvalu/australia-tuvalu-falepili-union-treaty/explanatory-memorandum-falepili-union-between-tuvalu-and-australia"
         },
         {
-          "text": " says Tuvalu initiated the arrangement and can talk to potential partners without advance permission. The "
+          "text": " explains that Tuvalu can talk to prospective partners and conduct its own diplomatic relationships. It says the two countries consider, among other things, whether a proposed arrangement would affect their ability to meet the security guarantee. Australia has a reason to care about those arrangements; that does not make the condition reciprocal. "
         },
         {
-          "text": "August 2024 statement",
-          "url": "https://www.pm.gov.au/media/entry-force-historic-australia-tuvalu-falepili-union"
+          "text": "At the same-day launch",
+          "url": "https://www.pm.gov.au/media/press-conference-rarotonga-cook-islands"
         },
         {
-          "text": " spells the obligation out. The critique applies to the 2023 signing statement’s framing, not a claim of secrecy, loss of statehood or Australian control over ordinary commercial purchases."
+          "text": " Australia’s prime minister described the condition in his opening remarks and again in answers to reporters. He also said the treaty was public. The joint statement was not meant to reproduce the whole treaty. The criticism is about what that written account foregrounds, not a secret clause, a veto over diplomacy or evidence of a bad bargain."
         }
       ]
     }
   ],
   "questions": [
-    "Which commitments bind both sides, and which bind only one?",
-    "Did the later explanation disclose something the announcement didn’t?"
+    "Who can agree to a third-party security arrangement, and whose agreement do they need?",
+    "What did the launch briefing tell you that the written statement didn’t?"
   ],
   "illustration": {
     "path": "illustrations/tuvalu-radio.jpg",
