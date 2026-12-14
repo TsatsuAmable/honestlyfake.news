@@ -6,8 +6,8 @@ This guide covers article illustrations, archive thumbnails and social previews.
 
 ## 1. Art direction
 
-- **Pick one visual joke.** Start with a recognisable object or setting, then make one detail quietly absurd. Show what the rule does, not what the reader should think. Give the object a comic job to do: a forklift proudly carries a certificate instead of the recycling. A symbol pointing out the theme is an explainer, not a punchline. If the image needs a caption to explain the gag, change the idea before polishing the drawing.
-- **Draw it; don't stage it as news photography.** Default to restrained editorial illustration: clean ink contours, flat or lightly textured fills, and clear silhouettes. Skip cinematic lighting, glossy 3D, photorealistic fake events, stock-photo compositions, and exaggerated meme faces. Use a real place cue when it adds meaning, not a flag or logo as shorthand for blame.
+- **Make the image interesting before the headline.** Start with a recognisable object or setting, then give the eye one surprising detail to land on. A forklift carefully carrying a framed certificate is already odd, even if the reader has no idea why it's in a warehouse. The image opens a question; the headline tells the reader what they're getting into; the story pays it off. The image need not retell the fictional scene or deliver a standalone punchline.
+- **Choose the medium to suit the idea.** An original or licensed image, collage or commissioned drawing may work better than a generated scene. For illustrations, default to a restrained editorial treatment: clean ink contours, flat or lightly textured fills, and clear silhouettes. Skip cinematic lighting, glossy 3D, photorealistic fake events, stock-photo compositions, and exaggerated meme faces. Use a real place cue when it adds meaning, not a flag or logo as shorthand for blame.
 - **Use the site's palette as a reference, not a colouring book.** Warm paper, dark ink, muted colours. Use one restrained yellow or blue accent if it helps. Leave the strong colour and the speech bubbles to the masthead, margin notes and other UI. Don't make every illustration yellow and blue.
 - **Let the headline lead.** Use one point of focus, a quiet background and enough space to crop. Avoid dense scenes, headline text, decorative type, giant labels, and lettering needed to make out the joke. Don't put “In a parallel universe” on article art.
 - **Don't give away the reveal.** The image can make the reader curious; it should not decode the comparison, name the source report, or visualise the conclusion before the opening. Don't depict a speculative outcome as if it happened or turn people bearing the cost into the joke.
@@ -51,7 +51,7 @@ The concept loses if it spoils the article. Move the joke one step back, or drop
 
 ## 4. Pre-publication image check
 
-- First look at it without the headline. Can you point to what is oddly funny in the image itself, not just name the topic? The joke should read before the explanation, without giving away the whole argument.
+- First look at it without the headline. Does the image make you pause, and can you point to the detail that did it? You don't have to be able to guess the story or explain the joke. Then check the image with the headline: the two should add to each other, not repeat each other.
 - Compare the image **alongside at least two approved site pages**, at their rendered size. Do the colour, line weight and visual density look like the same publication?
 - Look at desktop and phone, including the actual card crop. Does the headline lead, the main detail survive, and the mock-news effect stay playful rather than deceptive?
 - Inspect the detached phone-size preview. Is the fiction/analysis cue legible without opening the link? Are the title, art, crop, alt text and sharing metadata on the same revision?
