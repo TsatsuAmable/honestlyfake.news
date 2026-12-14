@@ -287,6 +287,46 @@ test('a key source is available without expanding the rest of the evidence', asy
   await expectNoHorizontalScroll(page);
 });
 
+test('homepage shows eight desktop cards and keeps the six-card mobile limit', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/');
+  const cards = page.locator(homepageCard);
+  const desktopCount = Math.min(published.length, 8);
+  await expect(cards.filter({ visible: true })).toHaveCount(desktopCount);
+  await expectNoHorizontalScroll(page);
+  await expect(page.locator('#home-archive').filter({ visible: true })).toHaveCount(published.length > 8 ? 1 : 0);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(cards.filter({ visible: true })).toHaveCount(Math.min(published.length, 6));
+  await expect(page.locator('#home-archive').filter({ visible: true })).toHaveCount(published.length > 6 ? 1 : 0);
+  await expectNoHorizontalScroll(page);
+});
+
+test('three newest desktop leads share a row and alone carry the artwork', async ({ page, isMobile }) => {
+  const artRequests = [];
+  page.on('request', request => {
+    if (new URL(request.url()).pathname.startsWith('/illustrations/')) artRequests.push(request.url());
+  });
+  await page.goto('/');
+  const leads = page.locator('[data-case][data-lead]');
+  await expect(leads).toHaveCount(3);
+  await expect(page.locator('[data-case]:not([data-lead]) picture')).toHaveCount(0);
+  if (isMobile) {
+    await expect(leads.locator('picture').filter({ visible: true })).toHaveCount(0);
+    expect(artRequests).toEqual([]);
+  } else {
+    for (const img of await leads.locator('img').all()) {
+      await expect(img).toBeVisible();
+      await expect.poll(() => img.evaluate(el => el.complete && el.naturalWidth > 1)).toBe(true);
+    }
+    const leadBoxes = await Promise.all((await leads.all()).map(card => card.boundingBox()));
+    const below = await page.locator('[data-case]:not([data-lead])').first().boundingBox();
+    expect(leadBoxes.every(box => box.y === leadBoxes[0].y)).toBe(true);
+    expect(leadBoxes.every(box => box.width > below.width && box.y < below.y)).toBe(true);
+  }
+  await expectNoHorizontalScroll(page);
+});
+
 test('homepage and archive use the same compact teaser', async ({ page, isMobile }) => {
   if (isMobile) await page.setViewportSize({ width: page.viewportSize().width, height: 640 });
   await page.goto('/');
@@ -320,7 +360,7 @@ test('dated cards show one primary region and keep all archive filters', async (
     else await expect(metadata.locator('.card-regions')).toHaveCount(0);
   }
   await page.goto('/');
-  for (const card of await page.locator(homepageCard).all()) {
+  for (const card of await page.locator(homepageCard).filter({ visible: true }).all()) {
     const href = await card.getByRole('heading').getByRole('link').getAttribute('href');
     const story = published.find(({ slug }) => href.endsWith('/' + slug + '/'));
     if (story) await check(card.locator('.card-date'), story);
