@@ -200,6 +200,8 @@ The first candidate is the February 2026 Semafor report on Venezuelan optimism, 
 
 ## 9. Operations and roadmap
 
+**Editorial guides:** [Case playbook](docs/case-playbook.md) · [Image style guide](docs/image-style-guide.md).
+
 Proposed architecture: static site, structured Markdown/JSON, lightweight client-side comparison, Git-based review and versioning. No accounts or server database are necessary for the initial publication. The workflow is: selection → acquisition → evidence retrieval → claim mapping → mirror → audit → adversarial review → rights and publication gates → publication → feedback → correction → method refinement. Machine agents should automate repetitive work within explicit budgets and access policies, report blockers and abstain rather than fill gaps. Human attention is reserved for judgment, review and validation.
 
 1. Ratify charter and settle domain, governance, repository/content licences and legal safeguards.
