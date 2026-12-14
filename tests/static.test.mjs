@@ -43,7 +43,7 @@ test('the homepage highlights only the newest story and restores the comic tagli
   const approved = cases.filter(({ data }) => data.editorial.status === 'approved').sort((a, b) => Date.parse(b.data.editorial.approvedAt) - Date.parse(a.data.editorial.approvedAt) || a.slug.localeCompare(b.slug));
   assert.ok(approved.length > 1);
   const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
-  const positions = approved.slice(0, 6).map(({ slug }) => home.indexOf('href="' + base + 'cases/' + slug + '/"'));
+  const positions = approved.slice(0, 8).map(({ slug }) => home.indexOf('href="' + base + 'cases/' + slug + '/"'));
   assert.ok(positions.every((pos, i) => pos >= 0 && (i === 0 || pos > positions[i - 1])));
 });
 const archiveRecords = JSON.parse(readFileSync('dist/archive/catalog.json', 'utf8'));
@@ -59,7 +59,9 @@ test('the rendered archive index finds Chagos beyond the fictional headline', ()
   assert.doesNotMatch(island.title, /Chagos/i);
   assert.match(island.body, /Chagos/i);
   assert.ok(indexed.every(entry => entry.href.startsWith((process.env.SITE_BASE || '/').replace(/\/?$/, '/') + 'cases/')));
-  assert.ok([...home.matchAll(/data-case(?=[\s=>])/g)].length <= 6);
+  const expected = Math.min(cases.filter(({ data }) => visible(data)).length, 8);
+  assert.equal([...home.matchAll(/data-case(?=[\s=>])/g)].length, expected);
+  assert.equal([...home.matchAll(/class="case-card desktop-only-card"/g)].length, Math.max(0, expected - 6));
 });
 test('mode controls both directory listings and direct article routes', () => {
   for (const { slug, data } of cases) {

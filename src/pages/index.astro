@@ -9,6 +9,8 @@ const preview = process.env.HFN_PREVIEW === '1';
 const publishedAt = (data: any) => data.editorial.status === 'approved' ? data.editorial.approvedAt : '';
 const stories = (await getCollection('cases', ({ data }) => preview || data.editorial.status === 'approved'))
   .sort((a, b) => Date.parse(publishedAt(b.data) || '1970-01-01') - Date.parse(publishedAt(a.data) || '1970-01-01') || a.id.localeCompare(b.id));
+const mobileStoryLimit = 6;
+const desktopStoryLimit = 8;
 const options = (items: string[]) => [...new Set(items)].sort((a, b) => a.localeCompare(b));
 const regions = options(stories.flatMap(({ data }) => data.regions ?? []));
 const themes = options(stories.flatMap(({ data }) => data.tags));
@@ -49,10 +51,10 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
     <p id="case-status" role="status"></p>
     {stories.length === 0 && <p>No stories published yet.</p>}
     <ul class="case-grid" id="case-list">
-      {stories.slice(0, 6).map(({ id, data }, index) => {
+      {stories.slice(0, desktopStoryLimit).map(({ id, data }, index) => {
         const date = publishedAt(data);
         const primaryRegion = storyRegion(id, data.regions);
-        return <li class:list={['case-card', { latest: index === 0 && !!date }]} data-case data-regions={JSON.stringify(data.regions ?? [])} data-themes={JSON.stringify(data.tags)}>
+        return <li class:list={['case-card', { 'desktop-only-card': index >= mobileStoryLimit, latest: index === 0 && !!date }]} data-case data-regions={JSON.stringify(data.regions ?? [])} data-themes={JSON.stringify(data.tags)}>
           {date && <p class="label card-date"><time datetime={date}>{formatDate.format(new Date(date))}</time>{primaryRegion ? <> · <span class="card-regions">{primaryRegion}</span></> : null}</p>}
           <h2><a href={base + 'cases/' + encodeURIComponent(id) + '/'}>{data.title}</a></h2>
           <p class="listing-teaser">{storyTeaser(id, data)}</p>
@@ -60,7 +62,7 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
         </li>;
       })}
     </ul>
-    {stories.length > 6 && <a id="home-archive" href={base + 'archive/'}>Browse all stories →</a>}
+    {stories.length > mobileStoryLimit && <a id="home-archive" class:list={{ 'mobile-only-archive': stories.length <= desktopStoryLimit }} href={base + 'archive/'}>Browse all stories →</a>}
   </main>
 </div>
 </Site>
@@ -100,6 +102,7 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
   .home-menu .desktop-nav,#case-filter{display:none}
   .mobile-browse{display:inline-grid;place-items:center;min-width:44px;min-height:44px}
   .mobile-browse:hover{color:var(--ink)}
+  .case-card.desktop-only-card{display:none}
   .listing-bar{padding-bottom:.5rem;margin-bottom:.7rem}
 }
 @media(max-width:22.5rem){
@@ -112,6 +115,7 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
 @media(min-width:52rem){
   .listing-bar{align-items:flex-end}
   #case-query{display:block}
+  #home-archive.mobile-only-archive{display:none}
   .home{grid-template-columns:18rem minmax(0,1fr);gap:1.6rem}
   .case-grid{grid-template-columns:repeat(auto-fill,minmax(min(14.5rem,100%),1fr))}
   .home-menu{padding-right:1rem;border-right:1px solid var(--border)}

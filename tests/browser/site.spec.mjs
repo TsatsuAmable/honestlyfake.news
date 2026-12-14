@@ -287,6 +287,21 @@ test('a key source is available without expanding the rest of the evidence', asy
   await expectNoHorizontalScroll(page);
 });
 
+test('homepage shows eight desktop cards and keeps the six-card mobile limit', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/');
+  const cards = page.locator(homepageCard);
+  const desktopCount = Math.min(published.length, 8);
+  await expect(cards.filter({ visible: true })).toHaveCount(desktopCount);
+  await expectNoHorizontalScroll(page);
+  await expect(page.locator('#home-archive').filter({ visible: true })).toHaveCount(published.length > 8 ? 1 : 0);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(cards.filter({ visible: true })).toHaveCount(Math.min(published.length, 6));
+  await expect(page.locator('#home-archive').filter({ visible: true })).toHaveCount(published.length > 6 ? 1 : 0);
+  await expectNoHorizontalScroll(page);
+});
+
 test('homepage and archive use the same compact teaser', async ({ page, isMobile }) => {
   if (isMobile) await page.setViewportSize({ width: page.viewportSize().width, height: 640 });
   await page.goto('/');
