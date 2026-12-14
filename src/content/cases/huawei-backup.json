@@ -97,14 +97,14 @@
     }
   ],
   "illustration": {
-    "path": "illustrations/huawei-backup-editorial-v3.jpg",
+    "path": "illustrations/huawei-backup-editorial-v4.jpg",
     "width": 1440,
     "height": 960,
-    "alt": "Satirical illustration: a woman in a hard hat presents a cardboard cutout of herself beside an open telecom cabinet."
+    "alt": "Satirical illustration: a woman network planner holds a clipboard as a supplier presents a cardboard double beside an open telecom cabinet."
   },
   "shareImage": {
-    "path": "social/huawei-backup-editorial-v3-art.jpg",
-    "alt": "Satirical illustration: a woman in a hard hat presents a cardboard cutout of herself beside an open telecom cabinet.",
+    "path": "social/huawei-backup-editorial-v4-art.jpg",
+    "alt": "Satirical illustration: a woman network planner holds a clipboard as a supplier presents a cardboard double beside an open telecom cabinet.",
     "artwork": true
   }
 }
