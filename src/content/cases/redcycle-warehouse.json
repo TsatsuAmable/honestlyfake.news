@@ -1,0 +1,108 @@
+{
+  "title": "Melbourne Woman Asks Where Her Recycling Went. Warehouse Confirms It Left.",
+  "headline": [
+    {
+      "text": "Melbourne Woman Asks Where Her Recycling Went. Warehouse Confirms It Left."
+    }
+  ],
+  "standfirst": "After saving her soft plastics for years, a shopper gets a certificate in place of a destination.",
+  "summary": "A Melbourne shopper gets a certificate that says her recycling left the warehouse, but not where it went.",
+  "tags": [
+    "Recycling",
+    "Environment"
+  ],
+  "regions": [
+    "Oceania"
+  ],
+  "order": 9,
+  "editorial": {
+    "status": "approved",
+    "approvedBy": "Tsatsu Amable",
+    "approvedAt": "2026-12-14T16:04:28Z"
+  },
+  "aiDisclosure": "AI helped draft the satire and analysis and generated the illustration.",
+  "paragraphs": [
+    [
+      {
+        "text": "MELBOURNE — A woman who kept a bag of biscuit wrappers under her sink until she could take it to the supermarket received written confirmation on Tuesday that the wrappers were no longer in the warehouse."
+      }
+    ],
+    [
+      {
+        "text": "At a community open day, she watched a clerk move two model trucks across a table map. One went to a plant that makes new plastic products. The other went to the tip. The clerk stamped both deliveries “processed”.",
+        "id": "cleared-or-recycled"
+      }
+    ],
+    [
+      {
+        "text": "“Which one was mine?” she asked."
+      }
+    ],
+    [
+      {
+        "text": "The clerk checked her certificate. “Whichever one it was, it’s not here.”"
+      }
+    ]
+  ],
+  "reveal": "The Melbourne shopper, open day, clerk, certificate and model trucks are fictional. No individual wrappers or shipments were traced. The single stamp in the satire is invented; the supermarkets’ final report did not count landfill as processing.",
+  "reflection": "Clearing the warehouse is one achievement. Knowing what became of each tonne is another.",
+  "source": {
+    "url": "https://www.abc.net.au/news/2026-06-19/soft-plastics-recycling-redcycle-capacity-consumer-demand/106750142",
+    "title": "Legacy REDcycle plastics processed as industry calls for more consumer buy-in",
+    "credit": "Keira Proust, ABC News, 19 June 2026",
+    "publication": "ABC News"
+  },
+  "points": [
+    {
+      "id": "cleared-or-recycled",
+      "headline": "The warehouse was cleared. Some stockpiled plastic had gone to landfill.",
+      "sourceUrl": "https://www.abc.net.au/news/2026-06-19/soft-plastics-recycling-redcycle-capacity-consumer-demand/106750142",
+      "sourceQuote": "soft plastics recyclers have finally processed all the legacy waste left behind",
+      "note": "The sentence describes a real milestone. It does not establish that none of the stockpile went to landfill.",
+      "question": "What became of the plastic?",
+      "context": "The report's opening credits recyclers with processing all the legacy waste. There is a real achievement here: the stockpiles were dealt with. The article doesn't explicitly say all the plastic was recycled, and it goes on to explain how material can be made into new products. But put “recyclers” next to “all,” and readers can reasonably come away thinking none of the plastic went to landfill.",
+      "assumption": "If recyclers processed all the waste, all of it became usable material or new products.",
+      "take": "The stockpiles were cleared, and the regulator said the vast majority of relevant material was diverted from landfill. Some contaminated or degraded plastic nevertheless went to landfill. The final share is not established here.",
+      "evidence": [
+        {
+          "text": "ACCC final determination (February 2025), paragraphs 2.12–2.13 and 4.20–4.24: the supermarkets said less than 4% of the stockpile had then gone to landfill. This was their interim figure, not an independently audited final share.",
+          "url": "https://www.accc.gov.au/system/files/public-registers/documents/Final%20Determination%20-%2027.02.25%20-%20PR%20-%20AA1000673%20Coles%20%26%20Ors.pdf"
+        },
+        {
+          "text": "Supermarkets’ final progress report (22 July 2026): processing made recoverable material that manufacturers could use. Some output awaited conversion into a product at third-party facilities. This does not establish where it was later in December.",
+          "url": "https://www.accc.gov.au/system/files/public-registers/documents/Condition%202%2C%20Progress%20Report%20from%20Applicants%20-%2022.07.26%20-%20PR%20-%20AA1000673%20Coles%20%26%20Ors.pdf?download=y#page=1"
+        },
+        {
+          "text": "SPSA July–September 2026 report (pp. 3 and 8): the 100% graphic marks clearance of the legacy stockpile, not where every tonne went.",
+          "url": "https://spsa.au/wp-content/uploads/2026/11/July-September-2026-SPSA-Quarterly-Report.pdf#page=8"
+        }
+      ],
+      "fictionQuote": "At a community open day, she watched a clerk move two model trucks across a table map. One went to a plant that makes new plastic products. The other went to the tip. The clerk stamped both deliveries “processed”."
+    }
+  ],
+  "questions": [
+    "How much became usable material, how much became a finished product, and how much went to landfill?"
+  ],
+  "interpretation": [
+    {
+      "label": "The fair reading",
+      "body": [
+        {
+          "text": "ABC did not explicitly say that all the plastic was recycled. Clearing the stockpiles was worth reporting. The distinction concerns the legacy stockpile, not whether the successor collection programme works."
+        }
+      ]
+    }
+  ],
+  "illustration": {
+    "path": "illustrations/redcycle-warehouse.jpg",
+    "width": 1440,
+    "height": 960,
+    "alt": "Illustration: two model trucks on a community demonstration table in Melbourne, next to a bag of soft-plastic wrappers.",
+    "caption": "AI-generated illustration of the fictional scene."
+  },
+  "shareImage": {
+    "path": "social/redcycle-warehouse-art.jpg",
+    "alt": "Illustration: two model trucks on a community demonstration table in Melbourne, next to a bag of soft-plastic wrappers.",
+    "artwork": true
+  }
+}
