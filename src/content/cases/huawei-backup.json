@@ -1,0 +1,111 @@
+{
+  "title": "Britain Drops Huawei. Network Planner Finds Her Backup Has No Backup.",
+  "headline": [
+    {
+      "text": "Britain Drops Huawei. Network Planner Finds Her Backup Has No Backup."
+    }
+  ],
+  "standfirst": "In an imagined London procurement office, a network planner asks what happens when the spare supplier runs short.",
+  "summary": "A London network planner asks who supplies the backup if the backup supplier runs out.",
+  "tags": [
+    "Trade",
+    "Security",
+    "Technology"
+  ],
+  "regions": [
+    "Europe"
+  ],
+  "order": 10,
+  "editorial": {
+    "status": "approved",
+    "approvedBy": "Tsatsu Amable",
+    "approvedAt": "2026-12-14T16:04:28Z"
+  },
+  "aiDisclosure": "AI helped draft the satire and analysis and generated the illustration.",
+  "paragraphs": [
+    [
+      {
+        "text": "LONDON. A network planner asked what to do if the supplier of her company’s new 5G radios ran out of equipment. She was told to call the other one. She asked what to do if the other one ran out. The procurement office said that was the complete list for her network.",
+        "id": "sides-or-suppliers"
+      }
+    ],
+    [
+      {
+        "text": "The planner and her supplier list are invented. The procurement risk wasn’t."
+      }
+    ]
+  ],
+  "reveal": "The planner, dialogue, office and procurement list are invented. The UK evidence concerns concentration among large radio-access suppliers, not an audit of any real operator’s list or a legal limit of two. In July 2020 the UK announced a phase-out by the end of 2027, not immediate removal.",
+  "reflection": "Whose side Britain took and what Britain could still choose are different questions.",
+  "source": {
+    "url": "https://uk.investing.com/news/stock-market-news/huawei-faces-ban-in-britain-uncertainty-swirls-over-timing-extent-2161340",
+    "title": "Britain bans Huawei from 5G, siding with Trump over China",
+    "credit": "Reuters, 14 July 2020; paired with the 28 January 2020 dispatch",
+    "publication": "Reuters, republished by Investing.com"
+  },
+  "points": [
+    {
+      "id": "sides-or-suppliers",
+      "headline": "Britain changed its Huawei decision. Its fallback options changed, too.",
+      "sourceUrl": "https://uk.investing.com/news/stock-market-news/huawei-faces-ban-in-britain-uncertainty-swirls-over-timing-extent-2161340",
+      "sourceQuote": "siding with Trump over China",
+      "note": "January’s Reuters dispatch used the reverse alignment in its body. Both reports also describe practical constraints.",
+      "question": "How many workable suppliers would Britain have left?",
+      "context": "The January Reuters dispatch described a restricted role for Huawei and said Britain had “sided with Beijing”. In July, the headline described the phase-out as siding with Trump over China. The two reports make the diplomatic stakes legible. They are not evidence of a trend across all Reuters coverage.",
+      "assumption": "A switch of geopolitical sides tells us what changed in Britain's security and procurement choices.",
+      "take": "US export restrictions changed the UK security assessment of future Huawei equipment. Removing Huawei addressed one risk while leaving the UK to manage dependence on fewer major suppliers. The official analysis does not show an actual shortage or an outage.",
+      "evidence": [
+        {
+          "text": "28 January Reuters dispatch: restricted role for Huawei, including coverage of UK diversification plans.",
+          "url": "https://www.investing.com/news/technology-news/britain-seeks-huawei-solution-as-us-pressure-mounts-2068962"
+        },
+        {
+          "text": "January UK announcement: exclusion from the 5G core and a 35% cap in the access network for high-risk vendors.",
+          "url": "https://www.gov.uk/government/news/new-plans-to-safeguard-countrys-telecoms-network-and-pave-way-for-fast-reliable-and-secure-connectivity"
+        },
+        {
+          "text": "NCSC explanation: new US sanctions changed Huawei's future supply chain and the assurances the UK could give.",
+          "url": "https://www.ncsc.gov.uk/report/summary-of-ncsc-analysis-of-us-may-2020-sanction"
+        },
+        {
+          "text": "July UK announcement: end-2027 deadline for removing Huawei equipment from 5G networks.",
+          "url": "https://www.gov.uk/government/news/huawei-to-be-removed-from-uk-5g-networks-by-2027"
+        },
+        {
+          "text": "Parliamentary evidence, Q315 and Q317: former NCSC chief Ciaran Martin discussed the resilience trade-off between three large suppliers with constraints and reliance on two.",
+          "url": "https://committees.parliament.uk/oralevidence/969/html"
+        },
+        {
+          "text": "UK diversification strategy: reliance on Nokia and Ericsson was a risk to be managed, not a report of an outage.",
+          "url": "https://www.gov.uk/government/publications/5g-supply-chain-diversification-strategy/5g-supply-chain-diversification-strategy"
+        }
+      ],
+      "fictionQuote": "LONDON. A network planner asked what to do if the supplier of her company’s new 5G radios ran out of equipment. She was told to call the other one. She asked what to do if the other one ran out. The procurement office said that was the complete list for her network."
+    }
+  ],
+  "questions": [
+    "When a country is reported to have picked a side, what could it still choose if that side stopped cooperating?"
+  ],
+  "interpretation": [
+    {
+      "label": "The fair reading",
+      "body": [
+        {
+          "text": "The diplomatic frame was relevant. Both Reuters dispatches also explained the security judgment and restrictions. The January story included diversification; the July story included the new US rules and British security advice. This comparison does not establish a double standard, a false security concern, a sole motive or the current state of networks."
+        }
+      ]
+    }
+  ],
+  "illustration": {
+    "path": "illustrations/huawei-backup.jpg",
+    "width": 1440,
+    "height": 960,
+    "alt": "Illustration: two unbranded telecom units on a network planner’s desk, with a space for a spare.",
+    "caption": "AI-generated illustration of the fictional scene."
+  },
+  "shareImage": {
+    "path": "social/huawei-backup-art.jpg",
+    "alt": "Illustration: two unbranded telecom units on a network planner’s desk, with a space for a spare.",
+    "artwork": true
+  }
+}

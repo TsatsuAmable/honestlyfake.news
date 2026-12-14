@@ -1,0 +1,94 @@
+{
+  "title": "Leeds bakery cuts £1 off a loaf that used to cost £3.20. It now costs £3.",
+  "headline": [
+    {
+      "text": "Leeds bakery cuts £1 off a loaf that used to cost £3.20. It now costs £3."
+    }
+  ],
+  "standfirst": "The new oven has saved customers a pound, the bakery says. One customer brought last week’s receipt.",
+  "summary": "A Leeds bakery’s £1 saving and a customer’s 20p receipt turn out to use different comparisons.",
+  "tags": [
+    "Statistics",
+    "Environment",
+    "Public policy"
+  ],
+  "regions": [
+    "Europe"
+  ],
+  "order": 11,
+  "editorial": {
+    "status": "approved",
+    "approvedBy": "Tsatsu Amable",
+    "approvedAt": "2026-12-14T16:04:28Z"
+  },
+  "aiDisclosure": "AI helped draft the satire and analysis and generated the illustration.",
+  "paragraphs": [
+    [
+      {
+        "text": "At a Leeds bakery on Monday, staff put up a sign announcing a £1 reduction in the price of a loaf. A customer at the till held up a receipt for £3.20. The cashier agreed the bread was now £3."
+      }
+    ],
+    [
+      {
+        "text": "The owner explained that without the new oven, the bakery expected to be charging £4 by now. The cashier wrote both prices on the back of the receipt. Asked which price customers had actually paid, the owner pointed to the till. Asked which price went in the window, he pointed to the one they hadn’t.",
+        "id": "which-baseline"
+      }
+    ]
+  ],
+  "reveal": "The bakery, prices, owner and customer are fictional. The price comparison illustrates two ways to report change. None of the fictional prices maps numerically to the London air-quality results.",
+  "reflection": "When you see “down 27%,” ask: compared with when, or compared with what would have happened instead?",
+  "source": {
+    "url": "https://www.theguardian.com/environment/2025/mar/07/london-air-pollution-down-since-ulez-expansion-study",
+    "title": "Dramatic fall in London’s levels of deadly pollutants after Ulez expansion",
+    "credit": "Matthew Taylor, The Guardian, 6–7 March 2025",
+    "publication": "The Guardian"
+  },
+  "points": [
+    {
+      "id": "which-baseline",
+      "headline": "London’s air got cleaner. The 27% uses a modelled comparison.",
+      "sourceUrl": "https://www.theguardian.com/environment/2025/mar/07/london-air-pollution-down-since-ulez-expansion-study",
+      "sourceQuote": "have decreased by 27% across London since Ulez was introduced in 2019",
+      "note": "The first findings bullet makes the estimate read like a comparison between two dates.",
+      "question": "Compared with 2019, or compared with a 2024 without ULEZ?",
+      "context": "That wording reads like a comparison between two dates. City Hall’s One Year Report uses a different comparison: actual policy in 2024 versus an estimated 2024 without any phase of ULEZ. The report estimates that London-wide roadside nitrogen dioxide was 27% lower than it would have been without the scheme and its expansions. That’s not the same as a measured 27% fall from 2019 to 2024.",
+      "assumption": "The reported percentage is the measured fall between the introduction of ULEZ and 2024.",
+      "take": "The report gives evidence for both a real improvement and a policy effect. Average nitrogen dioxide fell at 99% of the 92 included monitoring sites between 2019 and 2024. And the authors estimated a reduction of up to 4.8% in outer London roadside nitrogen dioxide from the 2023 expansion alone in its first year, against a scenario without that expansion. The percentages answer different questions over different areas. Don’t subtract one from the other.",
+      "evidence": [
+        {
+          "text": "City Hall’s London-wide ULEZ One Year Report, findings summary: 27% lower London-wide roadside nitrogen dioxide in 2024 compared with a modelled 2024 without any phase of ULEZ. The measured fall and modelled policy effect are different comparisons.",
+          "url": "https://www.london.gov.uk/print/pdf/node/1277791#page=2"
+        },
+        {
+          "text": "The same report says average nitrogen dioxide fell at 99% of 92 included monitoring sites from 2019 to 2024. It separately estimates outer London roadside concentrations were up to 4.8% lower in the expansion’s first year than without that expansion. These figures differ in scope, so do not subtract one from the other."
+        }
+      ],
+      "fictionQuote": "The owner explained that without the new oven, the bakery expected to be charging £4 by now. The cashier wrote both prices on the back of the receipt. Asked which price customers had actually paid, the owner pointed to the till. Asked which price went in the window, he pointed to the one they hadn’t."
+    }
+  ],
+  "questions": [
+    "Which number was observed, and which was estimated against a world without the policy?"
+  ],
+  "interpretation": [
+    {
+      "label": "The fair reading",
+      "body": [
+        {
+          "text": "There was genuine improvement. The article’s chart shows outer London with and without the zone, and a later paragraph identifies a different exposure estimate as modelled. This is a criticism of one bullet, not of the whole report, the model’s validity, or the policy’s effectiveness."
+        }
+      ]
+    }
+  ],
+  "illustration": {
+    "path": "illustrations/ulez-price-cut.jpg",
+    "width": 1440,
+    "height": 960,
+    "alt": "Illustration: a hand holding a till receipt beside a crusty loaf in a Leeds bakery.",
+    "caption": "AI-generated illustration of the fictional scene."
+  },
+  "shareImage": {
+    "path": "social/ulez-price-cut-art.jpg",
+    "alt": "Illustration: a hand holding a till receipt beside a crusty loaf in a Leeds bakery.",
+    "artwork": true
+  }
+}
