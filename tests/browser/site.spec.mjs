@@ -302,6 +302,31 @@ test('homepage shows eight desktop cards and keeps the six-card mobile limit', a
   await expectNoHorizontalScroll(page);
 });
 
+test('three newest desktop leads share a row and alone carry the artwork', async ({ page, isMobile }) => {
+  const artRequests = [];
+  page.on('request', request => {
+    if (new URL(request.url()).pathname.startsWith('/illustrations/')) artRequests.push(request.url());
+  });
+  await page.goto('/');
+  const leads = page.locator('[data-case][data-lead]');
+  await expect(leads).toHaveCount(3);
+  await expect(page.locator('[data-case]:not([data-lead]) picture')).toHaveCount(0);
+  if (isMobile) {
+    await expect(leads.locator('picture').filter({ visible: true })).toHaveCount(0);
+    expect(artRequests).toEqual([]);
+  } else {
+    for (const img of await leads.locator('img').all()) {
+      await expect(img).toBeVisible();
+      await expect.poll(() => img.evaluate(el => el.complete && el.naturalWidth > 1)).toBe(true);
+    }
+    const leadBoxes = await Promise.all((await leads.all()).map(card => card.boundingBox()));
+    const below = await page.locator('[data-case]:not([data-lead])').first().boundingBox();
+    expect(leadBoxes.every(box => box.y === leadBoxes[0].y)).toBe(true);
+    expect(leadBoxes.every(box => box.width > below.width && box.y < below.y)).toBe(true);
+  }
+  await expectNoHorizontalScroll(page);
+});
+
 test('homepage and archive use the same compact teaser', async ({ page, isMobile }) => {
   if (isMobile) await page.setViewportSize({ width: page.viewportSize().width, height: 640 });
   await page.goto('/');

@@ -5,16 +5,31 @@ import { storyTeaser } from '../lib/story-teaser';
 import Site from '../layouts/Site.astro';
 import BrandTagline from '../components/BrandTagline.astro';
 import SearchIcon from '../components/SearchIcon.astro';
+import articleArt from '../data/article-art.json';
+import illustrationVariants from '../data/illustration-variants.json';
 const preview = process.env.HFN_PREVIEW === '1';
 const publishedAt = (data: any) => data.editorial.status === 'approved' ? data.editorial.approvedAt : '';
 const stories = (await getCollection('cases', ({ data }) => preview || data.editorial.status === 'approved'))
   .sort((a, b) => Date.parse(publishedAt(b.data) || '1970-01-01') - Date.parse(publishedAt(a.data) || '1970-01-01') || a.id.localeCompare(b.id));
 const mobileStoryLimit = 6;
 const desktopStoryLimit = 8;
+const leadStoryLimit = 3;
+const desktopMedia = '(min-width:52rem)';
+const transparentPixel = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const options = (items: string[]) => [...new Set(items)].sort((a, b) => a.localeCompare(b));
 const regions = options(stories.flatMap(({ data }) => data.regions ?? []));
 const themes = options(stories.flatMap(({ data }) => data.tags));
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const artById = articleArt as Record<string, (typeof stories)[number]['data']['illustration']>;
+const variantsByPath = illustrationVariants as Record<string, number[]>;
+const leadArt = (id: string, data: (typeof stories)[number]['data']) => {
+  const illustration = artById[id] ?? data.illustration;
+  if (!illustration) return undefined;
+  const webpSrcset = variantsByPath[illustration.path]?.map(width =>
+    base + illustration.path.replace(/\.jpg$/, '-' + width + '.webp') + ' ' + width + 'w'
+  ).join(', ');
+  return { ...illustration, webpSrcset };
+};
 const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
 ---
 <Site title="HonestlyFake.news" description="Fictional news briefs from HonestlyFake.news." hideMasthead mainId="browse">
@@ -54,7 +69,14 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
       {stories.slice(0, desktopStoryLimit).map(({ id, data }, index) => {
         const date = publishedAt(data);
         const primaryRegion = storyRegion(id, data.regions);
-        return <li class:list={['case-card', { 'desktop-only-card': index >= mobileStoryLimit, latest: index === 0 && !!date }]} data-case data-regions={JSON.stringify(data.regions ?? [])} data-themes={JSON.stringify(data.tags)}>
+        const isLead = index < leadStoryLimit;
+        const illustration = isLead ? leadArt(id, data) : undefined;
+        return <li data-lead={isLead || undefined} class:list={['case-card', { 'desktop-only-card': index >= mobileStoryLimit, latest: index === 0 && !!date }]} data-case data-regions={JSON.stringify(data.regions ?? [])} data-themes={JSON.stringify(data.tags)}>
+          {illustration && <picture class="lead-picture">
+            {illustration.webpSrcset && <source media={desktopMedia} type="image/webp" srcset={illustration.webpSrcset} sizes="(min-width:68rem) 34vw, (min-width:52rem) 65vw, 1px" />}
+            <source media={desktopMedia} srcset={base + illustration.path} />
+            <img src={transparentPixel} width={illustration.width} height={illustration.height} alt={illustration.alt} decoding="async" />
+          </picture>}
           {date && <p class="label card-date"><time datetime={date}>{formatDate.format(new Date(date))}</time>{primaryRegion ? <> · <span class="card-regions">{primaryRegion}</span></> : null}</p>}
           <h2><a href={base + 'cases/' + encodeURIComponent(id) + '/'}>{data.title}</a></h2>
           <p class="listing-teaser">{storyTeaser(id, data)}</p>
@@ -82,6 +104,7 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
 #case-status:empty{display:none}
 .case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(16rem,100%),1fr));gap:1rem;margin:0;padding:0;list-style:none}
 .case-card{padding:clamp(.8rem,2.5vw,1.35rem);border:1px solid var(--border);background:var(--cream);overflow-wrap:anywhere}
+.lead-picture{display:none}
 .case-card .card-date time{white-space:nowrap}
 .case-card.latest{background:var(--blue)}
 .case-card h2{font:700 clamp(1.3rem,2.5vw,1.7rem)/1.1 var(--serif);letter-spacing:-.02em;margin:.4rem 0}
@@ -117,10 +140,27 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
   #case-query{display:block}
   #home-archive.mobile-only-archive{display:none}
   .home{grid-template-columns:18rem minmax(0,1fr);gap:1.6rem}
-  .case-grid{grid-template-columns:repeat(auto-fill,minmax(min(14.5rem,100%),1fr))}
+  .case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .case-card[data-lead]{padding:clamp(.9rem,1.6vw,1.4rem);border-top:3px solid var(--red)}
+  .case-card[data-lead]:first-child{grid-column:1/-1}
+  .case-card[data-lead] h2{font-size:clamp(1.55rem,2.25vw,2.1rem)}
+  .case-card:not([data-lead]){padding:clamp(.8rem,1.3vw,1.05rem)}
+  .case-card:not([data-lead]) h2{font-size:clamp(1.2rem,1.65vw,1.45rem)}
+  .case-card:not([data-lead]) .listing-teaser{font-size:.925rem}
+  .lead-picture{display:block;margin-bottom:.8rem}
+  .lead-picture img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
   .home-menu{padding-right:1rem;border-right:1px solid var(--border)}
   .home-menu nav,.views,.facets{display:grid;align-items:start;gap:.15rem}
   .facets{margin:.75rem 0}.facets label:not(:first-child){margin-top:.45rem}
+}
+@media(min-width:68rem){
+  .case-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .case-card[data-lead]:first-child{grid-column:auto}
+}
+@media(min-width:90rem){
+  .case-grid{grid-template-columns:repeat(15,minmax(0,1fr))}
+  .case-card:not([data-lead]){grid-column:span 3}
+  .case-card[data-lead],.case-card[data-lead]:first-child{grid-column:span 5}
 }
 .browse-submit{font:inherit;justify-self:start}.search-submit:focus{position:static;width:auto;height:auto;clip-path:none}
 </style>
