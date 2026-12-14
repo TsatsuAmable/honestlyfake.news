@@ -327,6 +327,30 @@ test('three newest desktop leads share a row and alone carry the artwork', async
   await expectNoHorizontalScroll(page);
 });
 
+test('lead images and bold headlines link to different destinations', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const card = page.locator(homepageCard).first();
+  const headline = card.getByRole('heading').getByRole('link');
+  await expect(headline).toHaveAttribute('href', /\/cases\/[^/]+\/$/);
+  await expect(headline).toHaveCSS('text-decoration-line', 'none');
+  const imageLink = card.getByRole('link', { name: /^Enlarge image for / });
+  if (isMobile) {
+    await expect(imageLink).toHaveCount(0);
+  } else {
+    await expect(page.getByRole('link', { name: /^Enlarge image for / })).toHaveCount(3);
+    await expect(imageLink.getByText('Enlarge image')).toBeVisible();
+    const href = await imageLink.getAttribute('href');
+    expect(href).toMatch(/\/illustrations\/.+\.jpg$/);
+    await imageLink.focus();
+    await expect(imageLink).toBeFocused();
+    await imageLink.press('Enter');
+    await expect(page).toHaveURL(new URL(href, 'http://127.0.0.1:4173').href);
+    await page.goBack();
+    await headline.click();
+    await expect(page).toHaveURL(/\/cases\/[^/]+\/$/);
+  }
+});
+
 test('homepage and archive use the same compact teaser', async ({ page, isMobile }) => {
   if (isMobile) await page.setViewportSize({ width: page.viewportSize().width, height: 640 });
   await page.goto('/');

@@ -72,11 +72,14 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
         const isLead = index < leadStoryLimit;
         const illustration = isLead ? leadArt(id, data) : undefined;
         return <li data-lead={isLead || undefined} class:list={['case-card', { 'desktop-only-card': index >= mobileStoryLimit, latest: index === 0 && !!date }]} data-case data-regions={JSON.stringify(data.regions ?? [])} data-themes={JSON.stringify(data.tags)}>
-          {illustration && <picture class="lead-picture">
+          {illustration && <a class="image-enlarge" href={base + illustration.path} aria-label={`Enlarge image for ${data.title}`}><picture class="lead-picture">
             {illustration.webpSrcset && <source media={desktopMedia} type="image/webp" srcset={illustration.webpSrcset} sizes="(min-width:68rem) 34vw, (min-width:52rem) 65vw, 1px" />}
             <source media={desktopMedia} srcset={base + illustration.path} />
             <img src={transparentPixel} width={illustration.width} height={illustration.height} alt={illustration.alt} decoding="async" />
-          </picture>}
+          </picture><span class="enlarge-label">
+            <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2H2v4m8-4h4v4m0 4v4h-4M2 10v4h4" /></svg>
+            Enlarge image
+          </span></a>}
           {date && <p class="label card-date"><time datetime={date}>{formatDate.format(new Date(date))}</time>{primaryRegion ? <> · <span class="card-regions">{primaryRegion}</span></> : null}</p>}
           <h2><a href={base + 'cases/' + encodeURIComponent(id) + '/'}>{data.title}</a></h2>
           <p class="listing-teaser">{storyTeaser(id, data)}</p>
@@ -104,11 +107,14 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
 #case-status:empty{display:none}
 .case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(16rem,100%),1fr));gap:1rem;margin:0;padding:0;list-style:none}
 .case-card{padding:clamp(.8rem,2.5vw,1.35rem);border:1px solid var(--border);background:var(--cream);overflow-wrap:anywhere}
-.lead-picture{display:none}
+.image-enlarge{display:none}
 .case-card .card-date time{white-space:nowrap}
 .case-card.latest{background:var(--blue)}
 .case-card h2{font:700 clamp(1.3rem,2.5vw,1.7rem)/1.1 var(--serif);letter-spacing:-.02em;margin:.4rem 0}
 .case-card a{color:var(--ink)}
+.case-card h2 a{text-decoration:none}
+.case-card h2 a:hover{text-decoration:underline;text-underline-offset:.12em}
+.case-card h2 a:focus-visible,.image-enlarge:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .topics{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:.7rem 0 0;list-style:none}
 .topics li{padding:.12rem .5rem;border:1px solid var(--border);border-radius:99px;font-size:.75rem}
 #home-archive{display:inline-block;margin-top:1rem}
@@ -147,7 +153,10 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
   .case-card:not([data-lead]){padding:clamp(.8rem,1.3vw,1.05rem)}
   .case-card:not([data-lead]) h2{font-size:clamp(1.2rem,1.65vw,1.45rem)}
   .case-card:not([data-lead]) .listing-teaser{font-size:.925rem}
-  .lead-picture{display:block;margin-bottom:.8rem}
+  .image-enlarge{display:block;position:relative;margin-bottom:.8rem;text-decoration:none}
+  .lead-picture{display:block}
+  .enlarge-label{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid #3d3429;border-radius:3px;background:#fcf8ee;color:#30271e;font:600 .75rem/1.2 system-ui,sans-serif}
+  .image-enlarge:hover .enlarge-label{background:#30271e;color:#fff9ec}
   .lead-picture img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
   .home-menu{padding-right:1rem;border-right:1px solid var(--border)}
   .home-menu nav,.views,.facets{display:grid;align-items:start;gap:.15rem}
