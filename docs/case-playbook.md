@@ -52,12 +52,14 @@ Cold-read only the headline, standfirst and brief, without the source or compari
 | points[].question, context, assumption, take, evidence | Open with a pointed question. Give enough case context for a reader arriving via a share link. Name the unstated inference, separate our take from the evidence, and link the source that actually supports it. Include material limits, the strongest competing reading, and base rates or denominators when relevant. |
 | interpretation, questions | Optional editorial reading, plainly labeled and including a fair objection. Finish with short questions useful beyond this case. |
 | editorial | New stories start as `{ "status": "draft" }`. Only the maintainer may record approval after reviewing the exact version, with the approver and date. Revise a signed-off case in a PR and ask for approval again if material changes are made. |
-| shareImage | A 1200 × 630 original JPEG in `public/social/`, with a versioned filename, an explicit fiction description in social metadata, and concise alt text. Prefer wordless conceptual art when it cannot reasonably be mistaken for reporting; keep a visible fiction cue on detached images that depict a plausible invented news event or allege conduct by a named person. Do not reveal the original story or reuse the publisher's images. Each case’s deep links use its image; they still jump to the selected finding. |
+| shareImage | A 1200 × 630 original JPEG in `public/social/`, with a versioned filename, an explicit fiction description in social metadata, and concise alt text. Keep the story illustration wordless; put a visible SATIRE cue on the separate share creative. Follow the image guide for crop and placement. Do not reveal the original story or reuse the publisher's images. Each case’s deep links use its image; they still jump to the selected finding. |
 | aiDisclosure | An accurate plain-language description of AI involvement. Don't claim human review that hasn't happened. |
 
 Quoted source text should be no longer than needed to examine the wording, with attribution. Prefer links and paraphrases. Use `{"text":"display text","url":"https://..."}` for links in evidence and interpretation; ordinary segments are `{"text":"..."}`. Never insert raw HTML. Check figures in the underlying material, not just the coverage. For surveys preserve the question, population, timing, sample or subgroup, and any limit on what can be inferred across questions. Apply the same rules to a different actor.
 
 ## House style
+
+For illustration, archive crops and social previews, follow the [editorial image style guide](image-style-guide.md).
 
 Warm paper, dark ink, yellow for invented passages and blue for original excerpts. Keep the comic bubble in the masthead and margin notes. Keep the comparison genuinely side by side even on a small phone. Prefer short highlights over microscopic text. Write the fictional brief as a standalone story, in the form that fits it. Let the unfairness or absurdity emerge through actions and consequences; avoid authorial lectures and telegraphing the joke. The comparison can sharpen the point: aim at the framing, not the people affected. Keep the evidence cards plain and fair. Don’t spoil the source connection on the homepage. No faux case numbers, academic throat-clearing, or unmarked quote/comment hybrids. Use the same compact Share control everywhere except the site footer. Public share text should preserve the fiction or analysis context.
 
@@ -65,7 +67,7 @@ Warm paper, dark ink, yellow for invented passages and blue for original excerpt
 
 1. Check every quote in its source; inspect the primary data and document counterevidence.
 2. Run the [satire reviewer skill](../.agents/skills/hfn-satire-review/SKILL.md): first a blind cold read of the brief, then a separate evidence pass. Check that the device exposes the specific framing problem without changing a material fact. Where you use an actor swap or analogy, explain significant differences in the analysis.
-3. Build and test. Verify each card might make sense if shared on its own. Try deep links and no-JS article reading.
+3. Build and test. Review the art alongside existing pages at phone and desktop sizes, and run the [image release checklist](image-style-guide.md#4-pre-publication-image-check). Verify each card might make sense if shared on its own. Try deep links and no-JS article reading.
 4. Hand the draft, source notes, and proposed sharing copy to the owner for review. Only publish with explicit authorization. No tracking, live feedback, scheduler or automated publishing is enabled by this template.
 
 ## Local preview
