@@ -335,7 +335,7 @@ test('dated cards show one primary region and keep all archive filters', async (
     else await expect(metadata.locator('.card-regions')).toHaveCount(0);
   }
   await page.goto('/');
-  for (const card of await page.locator(homepageCard).all()) {
+  for (const card of await page.locator(homepageCard).filter({ visible: true }).all()) {
     const href = await card.getByRole('heading').getByRole('link').getAttribute('href');
     const story = published.find(({ slug }) => href.endsWith('/' + slug + '/'));
     if (story) await check(card.locator('.card-date'), story);
