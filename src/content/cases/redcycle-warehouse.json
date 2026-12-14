@@ -94,15 +94,14 @@
     }
   ],
   "illustration": {
-    "path": "illustrations/redcycle-warehouse.jpg",
+    "path": "illustrations/redcycle-warehouse-editorial-v2.jpg",
     "width": 1440,
     "height": 960,
-    "alt": "Illustration: two model trucks on a community demonstration table in Melbourne, next to a bag of soft-plastic wrappers.",
-    "caption": "AI-generated illustration of the fictional scene."
+    "alt": "Satirical illustration: a forklift loads a framed certificate while a bag of plastic waste sits untouched."
   },
   "shareImage": {
-    "path": "social/redcycle-warehouse-art.jpg",
-    "alt": "Illustration: two model trucks on a community demonstration table in Melbourne, next to a bag of soft-plastic wrappers.",
+    "path": "social/redcycle-warehouse-editorial-v2-art.jpg",
+    "alt": "Satirical illustration: a forklift loads a framed certificate while a bag of plastic waste sits untouched.",
     "artwork": true
   }
 }

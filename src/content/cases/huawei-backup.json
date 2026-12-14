@@ -97,15 +97,14 @@
     }
   ],
   "illustration": {
-    "path": "illustrations/huawei-backup.jpg",
+    "path": "illustrations/huawei-backup-editorial-v2.jpg",
     "width": 1440,
     "height": 960,
-    "alt": "Illustration: two unbranded telecom units on a network planner’s desk, with a space for a spare.",
-    "caption": "AI-generated illustration of the fictional scene."
+    "alt": "Satirical illustration: a technician presents a cardboard cutout of himself as backup."
   },
   "shareImage": {
-    "path": "social/huawei-backup-art.jpg",
-    "alt": "Illustration: two unbranded telecom units on a network planner’s desk, with a space for a spare.",
+    "path": "social/huawei-backup-editorial-v2-art.jpg",
+    "alt": "Satirical illustration: a technician presents a cardboard cutout of himself as backup.",
     "artwork": true
   }
 }

@@ -80,15 +80,14 @@
     }
   ],
   "illustration": {
-    "path": "illustrations/ulez-price-cut.jpg",
+    "path": "illustrations/ulez-price-cut-editorial-v2.jpg",
     "width": 1440,
     "height": 960,
-    "alt": "Illustration: a hand holding a till receipt beside a crusty loaf in a Leeds bakery.",
-    "caption": "AI-generated illustration of the fictional scene."
+    "alt": "Satirical illustration: a baker snips a tiny corner off a price tag with oversized scissors."
   },
   "shareImage": {
-    "path": "social/ulez-price-cut-art.jpg",
-    "alt": "Illustration: a hand holding a till receipt beside a crusty loaf in a Leeds bakery.",
+    "path": "social/ulez-price-cut-editorial-v2-art.jpg",
+    "alt": "Satirical illustration: a baker snips a tiny corner off a price tag with oversized scissors.",
     "artwork": true
   }
 }
