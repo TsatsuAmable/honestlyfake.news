@@ -2,11 +2,12 @@
 import Site from '../layouts/Site.astro';
 import { Content, frontmatter } from '../content/site-info/disclaimer.md';
 import '../styles/site-info.css';
+const art = import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'illustrations/technically-true-disclaimer';
 ---
 <Site title={frontmatter.title + ' | HonestlyFake.news'} description={frontmatter.description}>
   <main class="site-info" id="main-content" tabindex="-1">
     <h1>{frontmatter.title}</h1>
-    <div class="site-info-pair">
+    <div class="site-info-pair disclaimer-pair">
       <section class="site-info-card fictional" id="honestly-fake" aria-labelledby="explain-fake">
         <h2 id="explain-fake">Honestly fake</h2>
         <p>{frontmatter.honestlyFake}</p>
@@ -14,9 +15,19 @@ import '../styles/site-info.css';
       <section class="site-info-card original-panel" id="technically-true" aria-labelledby="explain-true">
         <h2 id="explain-true">Technically true</h2>
         <p>{frontmatter.technicallyTrue}</p>
+        <img class="disclaimer-spot" src={art + '-360.webp'}
+          srcset={art + '-360.webp 360w, ' + art + '-720.webp 720w'}
+          sizes="(max-width: 21rem) calc(100vw - 4.625rem), 18rem"
+          width="720" height="480" decoding="async"
+          alt="A fact-checker scrutinises a tiny clipping while the rest of the newspaper unfolds out of sight." />
       </section>
     </div>
     <div class="site-info-copy"><Content /></div>
   </main>
 </Site>
 
+
+<style>
+.disclaimer-pair{align-items:start}
+.disclaimer-spot{display:block;width:min(100%,18rem);height:auto;margin:.9rem auto 0;border:1px solid var(--border)}
+</style>
