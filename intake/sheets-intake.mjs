@@ -6,6 +6,16 @@ const as64=bytes=>btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replac
 const json64=value=>as64(utf8.encode(JSON.stringify(value)));
 const textCell=value=>({userEnteredValue:{stringValue:value}});
 
+const inboxHeader=['Received (UTC)','Receipt','Article','Comparison','Challenge','Source','May publish redacted excerpt'];
+const isReceipt=id=>typeof id==='string'&&/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(id);
+const matchesReceipt=(m,id,value)=>m?.metadataId===id&&m.metadataKey===receiptKey&&m.metadataValue===value;
+async function receiptIdentity({id,article,point,message,source,publicationConsent}){
+  const raw=await crypto.subtle.digest('SHA-256',utf8.encode(id.toLowerCase()));
+  const metadataId=new DataView(raw).getUint32(0)%2147483646+1;
+  const digest=await crypto.subtle.digest('SHA-256',utf8.encode(JSON.stringify([article,point,message,source,publicationConsent])));
+  return {metadataId,metadataValue:id.toLowerCase()+':'+as64(new Uint8Array(digest))};
+}
+
 export function createSheetsSink({spreadsheet,tab,credentials,send=fetch,clock=Date.now}){
   if(!/^[\w-]+$/.test(spreadsheet)||!Number.isSafeInteger(tab)||tab<0||
     !/^[^@\s]+@[^@\s]+\.iam\.gserviceaccount\.com$/.test(credentials?.client_email||'')||
@@ -30,18 +40,15 @@ export function createSheetsSink({spreadsheet,tab,credentials,send=fetch,clock=D
     cachedToken={token:token.access_token,expires:now+Math.min(3600,token.expires_in)};
     return cachedToken.token;
   }
-  return async function store(body){
+  async function store(body){
     const headers={Authorization:'Bearer '+await bearer(AbortSignal.timeout(5000)),'Content-Type':'application/json'};
     const {id,article,point,message,source,publicationConsent}=body;
-    const rawId=await crypto.subtle.digest('SHA-256',utf8.encode(id.toLowerCase()));
-    const metadataId=new DataView(rawId).getUint32(0)%2147483646+1;
-    const digest=await crypto.subtle.digest('SHA-256',utf8.encode(JSON.stringify([article,point,message,source,publicationConsent])));
-    const metadataValue=id.toLowerCase()+':'+as64(new Uint8Array(digest));
-    const match=m=>m?.metadataId===metadataId&&m.metadataKey===receiptKey&&m.metadataValue===metadataValue;
+    const {metadataId,metadataValue}=await receiptIdentity(body);
+    const match=m=>matchesReceipt(m,metadataId,metadataValue);
     const request={requests:[
       {createDeveloperMetadata:{developerMetadata:{metadataId,metadataKey:receiptKey,metadataValue,visibility:'PROJECT',location:{spreadsheet:true}}}},
-      {appendCells:{sheetId:tab,rows:[{values:[new Date(clock()).toISOString(),id,article,point,message,source].map(textCell)
-        .concat({userEnteredValue:{boolValue:publicationConsent}})}],fields:'userEnteredValue'}}
+      {appendCells:{sheetId:tab,rows:[{values:[...[new Date(clock()).toISOString(),id,article,point,message,source].map(textCell),
+        {userEnteredValue:{boolValue:publicationConsent}}]}],fields:'userEnteredValue'}}
     ]};
     // Never follow a redirect carrying credentials. 'manual' is also supported
     // on Workers whose compatibility date predates redirect:'error'.
@@ -63,5 +70,67 @@ export function createSheetsSink({spreadsheet,tab,credentials,send=fetch,clock=D
     const existing=await send(sheetUrl+'/developerMetadata/'+metadataId,{headers,redirect:'manual',signal:AbortSignal.timeout(5000)});
     if(!existing.ok||!match(await existing.json())) throw new Error('Private write unconfirmed');
     return {ok:true,id};
-  };
+  }
+  // Only a scheduled/operator invocation calls this. HTTP readers cannot request deletion.
+  /** @param {{exactTest?: {id: string, message: string}}} options */
+  async function prune({exactTest}={exactTest:undefined}){
+    const headers={Authorization:'Bearer '+await bearer(AbortSignal.timeout(5000)),'Content-Type':'application/json'};
+    const rowRange={sheetId:tab,startColumnIndex:0,endColumnIndex:7};
+    const post=(suffix,body)=>send(sheetUrl+suffix,{method:'POST',headers,body:JSON.stringify(body),
+      redirect:'manual',signal:AbortSignal.timeout(8000)});
+    const read=async()=>{
+      const response=await post('/values:batchGetByDataFilter',{dataFilters:[{gridRange:rowRange}],valueRenderOption:'UNFORMATTED_VALUE'});
+      if(!response.ok) throw new Error('Retention read unconfirmed');
+      const ranges=(await response.json()).valueRanges;
+      const rows=ranges?.[0]?.valueRange?.values;
+      if(ranges?.length!==1||!Array.isArray(rows)||JSON.stringify(rows[0])!==JSON.stringify(inboxHeader))
+        throw new Error('Retention header mismatch');
+      return rows;
+    };
+    const rows=await read(), age=30*24*60*60*1000;
+    const seen=new Map();
+    for(const row of rows.slice(1)) if(isReceipt(row?.[1])) {
+      const id=row[1].toLowerCase();
+      seen.set(id,(seen.get(id)||0)+1);
+    }
+    const ready=[];
+    for(const [i,row] of rows.entries()){
+      if(i===0||!isReceipt(row?.[1])||seen.get(row[1].toLowerCase())!==1) continue;
+      const [when,id,article,point,message,source,publicationConsent]=row;
+      if(article!=='venezuela'||point!=='rescue'||typeof message!=='string'||!message||
+          typeof source!=='string'||typeof publicationConsent!=='boolean') continue;
+      if(exactTest ? id!==exactTest.id||message!==exactTest.message||source!==''||publicationConsent :
+          !Number.isFinite(Date.parse(when))||new Date(when).toISOString()!==when||Date.parse(when)>clock()-age) continue;
+      const {metadataId,metadataValue}=await receiptIdentity({id,article,point,message,source,publicationConsent});
+      ready.push({i,metadataId,metadataValue});
+      if(ready.length===50) break;
+    }
+    if(exactTest && ready.length!==1) throw new Error('Synthetic receipt is missing or ambiguous');
+    if(!ready.length) return 0;
+    const searches=await post('/developerMetadata:search',{dataFilters:ready.map(r=>({developerMetadataLookup:{
+      metadataId:r.metadataId,metadataKey:receiptKey,metadataValue:r.metadataValue,visibility:'PROJECT'
+    }}))});
+    if(!searches.ok) throw new Error('Retention receipt search unconfirmed');
+    const metadata=(await searches.json()).matchedDeveloperMetadata||[];
+    const confirmed=ready.filter(r=>metadata.filter(item=>matchesReceipt(item.developerMetadata,r.metadataId,r.metadataValue)).length===1);
+    if(confirmed.length!==ready.length) throw new Error('Retention receipts not verified');
+    const current=await read();
+    if(!confirmed.every(r=>JSON.stringify(rows[r.i])===JSON.stringify(current[r.i])))
+      throw new Error('Inbox moved during retention');
+    const requests=confirmed.flatMap(r=>[
+      {updateCells:{range:{...rowRange,startRowIndex:r.i,endRowIndex:r.i+1},rows:[{values:Array.from({length:7},()=>({}))}],fields:'userEnteredValue'}},
+      {deleteDeveloperMetadata:{dataFilter:{developerMetadataLookup:{metadataId:r.metadataId,metadataKey:receiptKey,
+        metadataValue:r.metadataValue,visibility:'PROJECT'}}}}
+    ]);
+    const result=await post(':batchUpdate',{requests});
+    if(!result.ok) throw new Error('Retention write unconfirmed');
+    const replies=(await result.json()).replies;
+    if(replies?.length!==requests.length||!confirmed.every((r,i)=>replies[i*2+1].deleteDeveloperMetadata?.deletedDeveloperMetadata?.length===1&&
+      matchesReceipt(replies[i*2+1].deleteDeveloperMetadata.deletedDeveloperMetadata[0],r.metadataId,r.metadataValue)))
+      throw new Error('Retention reply unconfirmed');
+    const after=await read();
+    if(confirmed.some(r=>after[r.i]?.some(x=>x!==''&&x!=null))) throw new Error('Inbox row clear unconfirmed');
+    return confirmed.length;
+  }
+  return Object.assign(store,{prune});
 }

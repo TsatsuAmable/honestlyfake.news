@@ -7,10 +7,10 @@ const cors={'Access-Control-Allow-Origin':origin,'Vary':'Origin'};
 const reply=(status,body)=>Response.json(body,{status,headers:{...cors,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const error=(status)=>reply(status,{ok:false});
 
-async function readSmallJson(request) {
+export async function readSmallJson(request) {
   const reader=request.body?.getReader();
   if(!reader) return null;
-  const decoder=new TextDecoder('utf-8',{fatal:true});
+  const decoder=new TextDecoder('utf-8',{fatal:true,ignoreBOM:false});
   let total=0, text='';
   for (;;) {
     const {done,value}=await reader.read();
@@ -57,10 +57,7 @@ export async function handleChallenge(request,env,send=fetch) {
   const {id,article,point,publicationConsent}=data;
   try {
     if (direct) {
-      const credentials=JSON.parse(env.SHEETS_SERVICE_ACCOUNT);
-      if(!env.SHEETS_EXPECTED_EMAIL||credentials.client_email!==env.SHEETS_EXPECTED_EMAIL||
-        !/^\d+$/.test(env.SHEETS_TAB_ID)) return error(503);
-      const store=createSheetsSink({spreadsheet:env.SHEETS_WORKBOOK_ID,tab:Number(env.SHEETS_TAB_ID),credentials,send});
+      const store=privateInbox(env,send);
       const receipt=await store({id,article,point,message:data.message.trim(),source:data.source,publicationConsent});
       return receipt.ok&&receipt.id===id ? reply(201,{ok:true,id}) : error(503);
     }
@@ -75,4 +72,16 @@ export async function handleChallenge(request,env,send=fetch) {
     return reply(201,{ok:true,id});
   } catch { return error(503); }
 }
-export default { fetch: (request,env) => handleChallenge(request,env) };
+export function privateInbox(env,send=fetch){
+  const credentials=JSON.parse(env.SHEETS_SERVICE_ACCOUNT);
+  if(!env.SHEETS_EXPECTED_EMAIL||credentials.client_email!==env.SHEETS_EXPECTED_EMAIL||
+    !/^\d+$/.test(env.SHEETS_TAB_ID)) throw new Error('Private inbox identity mismatch');
+  return createSheetsSink({spreadsheet:env.SHEETS_WORKBOOK_ID,tab:Number(env.SHEETS_TAB_ID),credentials,send});
+}
+export default {
+  fetch: (request,env) => handleChallenge(request,env),
+  async scheduled(controller,env,ctx){
+    if(env.SHEETS_MODE!=='direct') return;
+    ctx.waitUntil(privateInbox(env).prune().then(count=>console.log('Reader challenge retention:',count)));
+  }
+};
