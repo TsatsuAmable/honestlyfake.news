@@ -68,6 +68,31 @@ test('homepage shows its masthead and gets to the stories promptly', async ({ pa
   await expectNoHorizontalScroll(page);
 });
 
+test('story-card tag pills use red fill and white text when interacted with', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const tag = page.locator(`${homepageCard} .topics a`).first();
+  await expect(tag).toHaveCSS('text-decoration-line', 'none');
+  await expect(tag).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  if (!isMobile) {
+    await tag.hover();
+    await expect(tag).toHaveCSS('background-color', 'rgb(150, 48, 33)');
+    await expect(tag).toHaveCSS('color', 'rgb(255, 255, 255)');
+    await page.mouse.move(0, 0);
+    await tag.focus();
+    await expect(tag).toHaveCSS('outline-style', 'solid');
+    await expect(tag).toHaveCSS('outline-width', '2px');
+  } else {
+    const devtools = await page.context().newCDPSession(page);
+    await devtools.send('DOM.enable');
+    await devtools.send('CSS.enable');
+    const { root } = await devtools.send('DOM.getDocument');
+    const { nodeId } = await devtools.send('DOM.querySelector', { nodeId: root.nodeId, selector: `${homepageCard} .topics a` });
+    await devtools.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: ['active'] });
+    await expect(tag).toHaveCSS('background-color', 'rgb(150, 48, 33)');
+    await expect(tag).toHaveCSS('color', 'rgb(255, 255, 255)');
+  }
+});
+
 test('story-card tags open the archive with exact matches and a removable filter', async ({ page, isMobile }) => {
   await page.goto('/');
   const tag = 'Public policy';
