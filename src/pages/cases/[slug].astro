@@ -61,7 +61,7 @@ const { entry, recommendations } = Astro.props as {
 const c = entry.data;
 const challengeGroups = c.points.map(point => ({
   point: point.id, headline: point.headline, ...challengesFor(entry.id, point.id)
-})).filter(group => group.items.length || group.formUrl);
+})).filter(group => group.items.length || group.intake);
 const keySources = (keySourceSelections as Record<string, Record<string, { label: string; url: string }>>)[entry.id];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const illustration = (articleArt as Record<string, typeof c.illustration>)[entry.id] ?? c.illustration;
@@ -104,7 +104,7 @@ const meta = satireLabel + '. ' + c.summary;
 </div>
 </article>; })}
 {reflection && <p class="comparison-reflection">{reflection}</p>}
-{c.readerReview && <ReaderReview review={c.readerReview} preserveInterpretationLink={!c.interpretation?.length}><ReaderChallenges groups={challengeGroups} /></ReaderReview>}
+{c.readerReview && <ReaderReview review={c.readerReview} preserveInterpretationLink={!c.interpretation?.length}><ReaderChallenges groups={challengeGroups} article={entry.id} /></ReaderReview>}
 {c.interpretation?.length ? <details class="gate invest" id="interpretation" data-legacy-share-target><summary>Our reading, if you want it</summary><div class="intro section-gap"><div class="pair-top"><h3>Our reading</h3></div>{c.interpretation.map(p => <p><strong>{p.label}</strong> <Inline parts={p.body} /></p>)}</div></details> : null}
 <section class="toolkit" id="toolkit" data-legacy-share-target aria-labelledby="toolkit-title"><div class="pair-top"><h3 id="toolkit-title">Questions worth keeping</h3></div><ul>{c.questions.map(question => <li>{question}</li>)}</ul></section>
 </section></section></details></div></main>

@@ -1,0 +1,92 @@
+---
+interface Props { article: string; point: string; preview: boolean; endpoint: string }
+const { article, point, preview, endpoint } = Astro.props;
+---
+<details class="challenge-form-panel">
+  <summary>Challenge this reading</summary>
+  <form aria-label="Challenge this reading" data-native-challenge data-preview={String(preview)} data-article={article} data-point={point} data-endpoint={endpoint}>
+    <p>Tell us what we got wrong or left out. This goes to the editor, not the comments. Please leave out names and contact details.</p>
+    <label>What did we get wrong or leave out?
+      <textarea name="message" rows="4" maxlength="1500" required></textarea>
+    </label>
+    <label>Source link <span>(optional)</span>
+      <input type="url" name="source" maxlength="500" placeholder="https://…" />
+    </label>
+    <label class="consent"><input type="checkbox" name="publicationConsent" /> You may publish a redacted excerpt</label>
+    <label hidden>Leave blank<input name="company" autocomplete="off" tabindex="-1" /></label>
+    <button type="submit" disabled>{preview ? 'Test submission' : 'Send privately'}</button>
+    <noscript>Sending requires JavaScript.</noscript>
+    <p role="status" aria-live="polite"></p>
+  </form>
+</details>
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-native-challenge]')) {
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const status = form.querySelector<HTMLElement>('[role=status]')!;
+    let retryId: string | undefined;
+    let lastFields = '';
+    button.disabled = false;
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (button.disabled) return;
+      status.textContent = '';
+      const data = new FormData(form);
+      const message = String(data.get('message') || '').trim();
+      const source = String(data.get('source') || '').trim();
+      if (!message || (source && !source.startsWith('https://'))) {
+        status.textContent = !message ? 'Add your challenge before sending.' : 'Use an HTTPS source link, or leave it blank.';
+        return;
+      }
+      if (form.dataset.preview === 'true') {
+        status.textContent = 'Preview only. Nothing was sent.';
+        return;
+      }
+      const fields = {message, source, publicationConsent: data.has('publicationConsent')};
+      const fieldKey = JSON.stringify(fields);
+      if (fieldKey !== lastFields) retryId = undefined;
+      lastFields = fieldKey;
+      button.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        retryId ??= crypto.randomUUID();
+        const result = await fetch(form.dataset.endpoint || '/api/reader-challenges', {
+          method: 'POST', credentials: 'omit', headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({...fields, id: retryId, article: form.dataset.article, point: form.dataset.point, company: data.get('company')}),
+          signal: AbortSignal.timeout(12000)
+        });
+        if (result.status === 429) {
+          status.textContent = 'Too many attempts. Wait a minute and try again.';
+          return;
+        }
+        if (!result.ok) throw new Error('Unconfirmed');
+        const receipt = await result.json();
+        if (receipt.ok !== true || receipt.id !== retryId) throw new Error('Unconfirmed');
+        const current = new FormData(form);
+        if (String(current.get('message') || '').trim() === fields.message &&
+            String(current.get('source') || '').trim() === fields.source &&
+            current.has('publicationConsent') === fields.publicationConsent) form.reset();
+        retryId = undefined;
+        status.textContent = 'Received privately. Thank you for checking our work.';
+      } catch {
+        status.textContent = 'We couldn’t confirm receipt. Your text is still here. Please try again.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>
+<style>
+.challenge-form-panel{margin-block-start:.7rem;min-width:0;border-block-start:1px solid var(--border)}
+.challenge-form-panel>summary{cursor:pointer;min-height:44px;padding:.65rem 0;color:var(--red);font-weight:750}
+form{padding:0 .15rem .75rem;display:grid;gap:.65rem;margin:0;min-width:0;max-width:43rem}
+form p{margin:0;font-size:.86rem}
+form label:not([hidden]){display:grid;gap:.22rem;font-weight:700}
+form label span{font-weight:400;color:var(--muted)}
+form textarea,form input[type=url]{box-sizing:border-box;width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--border);padding:.55rem;border-radius:3px}
+form textarea{resize:vertical}
+form label.consent{display:flex;gap:.45rem;align-items:center;min-height:44px;font-weight:500}
+form button{justify-self:start;min-height:44px;border:1px solid var(--red);border-radius:3px;background:var(--red);color:white;padding:.5rem .8rem;font:700 .86rem var(--sans);cursor:pointer}
+form button:disabled{opacity:.6;cursor:default}
+form :focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+form [role=status]:empty{display:none}
+</style>

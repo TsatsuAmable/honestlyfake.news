@@ -32,3 +32,50 @@ test('a reader-objection link opens the comparison and both nested panels', asyn
   await expect(page.locator('#reader-challenges')).toHaveJSProperty('open', true);
   await expect(page.locator('#objection-preview-example')).toHaveJSProperty('open', true);
 });
+
+test('native challenge validates in place and never sends from preview', async ({page}) => {
+  test.skip(process.env.HFN_PREVIEW !== '1', 'form preview only');
+  let sends=0;
+  await page.route('**/api/reader-challenges', route => { sends++; return route.abort(); });
+  await page.goto('/cases/venezuela/#reader-challenges');
+  const panel=page.locator('#reader-challenges');
+  await panel.getByText('Challenge this reading', {exact:true}).click();
+  const form=panel.getByRole('form',{name:'Challenge this reading'});
+  await expect(form.getByLabel('What did we get wrong or leave out?')).toBeVisible();
+  await expect(form.getByLabel('You may publish a redacted excerpt')).not.toBeChecked();
+  await form.getByRole('button',{name:'Test submission'}).click();
+  await expect(form.locator('[role=status]')).toBeEmpty();
+  await form.getByLabel('What did we get wrong or leave out?').fill('The evidence may support a narrower claim.');
+  await form.getByRole('button',{name:'Test submission'}).click();
+  await expect(form.getByRole('status')).toHaveText('Preview only. Nothing was sent.');
+  expect(sends).toBe(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+});
+
+test('native form preserves a challenge on failure and clears only after a matching receipt', async ({page}) => {
+  test.skip(process.env.HFN_PREVIEW !== '1', 'tests the live code path with a hermetic intercepted endpoint');
+  const calls=[];
+  await page.route('**/api/reader-challenges', async route => {
+    const data=route.request().postDataJSON();
+    calls.push(data);
+    await route.fulfill(calls.length===1
+      ? {status:503,json:{ok:false}}
+      : {status:201,json:{ok:true,id:data.id}});
+  });
+  await page.goto('/cases/venezuela/#reader-challenges');
+  await page.getByText('Challenge this reading', {exact:true}).click();
+  const form=page.getByRole('form',{name:'Challenge this reading'});
+  await form.evaluate(el=>{el.dataset.preview='false';});
+  const challenge=form.getByLabel('What did we get wrong or leave out?');
+  const submit=form.getByRole('button',{name:'Test submission'});
+  await challenge.fill('The evidence may support a narrower claim.');
+  await submit.click();
+  await expect(form.getByRole('status')).toContainText('couldn’t confirm receipt');
+  await expect(challenge).toHaveValue('The evidence may support a narrower claim.');
+  await submit.click();
+  await expect(form.getByRole('status')).toContainText('Received privately');
+  await expect(challenge).toHaveValue('');
+  expect(calls).toHaveLength(2);
+  expect(calls[0]).toMatchObject({article:'venezuela',point:'rescue',publicationConsent:false,company:''});
+  expect(calls[1].id).toBe(calls[0].id);
+});

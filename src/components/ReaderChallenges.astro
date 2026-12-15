@@ -1,4 +1,5 @@
 ---
+import ReaderChallengeForm from './ReaderChallengeForm.astro';
 import type { Challenge } from '../lib/reader-challenges';
 
 interface Group {
@@ -6,10 +7,12 @@ interface Group {
   headline: string;
   items: Challenge[];
   demo: boolean;
-  formUrl: string | null;
+  intake: boolean;
+  preview: boolean;
+  endpoint: string;
 }
-interface Props { groups: Group[]; }
-const { groups } = Astro.props;
+interface Props { groups: Group[]; article: string; }
+const { groups, article } = Astro.props;
 const count = groups.reduce((sum, group) => sum + group.items.length, 0);
 const excerpt = (objection: string) => {
   const chars = Array.from(objection);
@@ -22,7 +25,7 @@ const excerpt = (objection: string) => {
 {groups.length > 0 && (
   <details class="reader-challenges" id="reader-challenges" data-legacy-share-target><summary>{count ? `Reader challenges (${count})` : 'Reader challenges'}</summary>
     <div class="challenge-pane">
-      {groups.map(({ point, headline, items, demo, formUrl }) => (
+      {groups.map(({ point, headline, items, demo, intake, preview, endpoint }) => (
         <div class="challenge-group" id={`challenges-${point}`} data-legacy-share-target data-challenge-demo={demo ? '' : undefined}>
           <p class="challenge-reference">On <a href={`#share-${point}`}>{headline}</a></p>
           {demo && <p class="challenge-example">Example only, not a reader submission</p>}
@@ -41,7 +44,7 @@ const excerpt = (objection: string) => {
               </li>)}
             </ol>
           )}
-          {formUrl && <p class="challenge-submit"><a href={formUrl} rel="noreferrer">Send a private challenge</a>. Opens Google Forms. Please don’t include personal details.</p>}
+          {intake && <ReaderChallengeForm {point} {preview} {article} {endpoint} />}
         </div>
       ))}
     </div>
@@ -59,6 +62,5 @@ const excerpt = (objection: string) => {
 .challenge-comment>summary{padding-inline:.55rem;background:var(--cream)}
 .challenge-reply{padding:.45rem .6rem .75rem}
 .challenge-list blockquote{margin:.25rem 0;border-inline-start:3px solid var(--red);padding-inline-start:.55rem;font-family:var(--serif)}
-.challenge-reply p,.challenge-submit{margin:.45rem 0 0}
-.challenge-submit a{font-weight:750}
+.challenge-reply p{margin:.45rem 0 0}
 </style>
