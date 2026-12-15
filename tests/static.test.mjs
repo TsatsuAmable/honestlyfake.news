@@ -47,6 +47,25 @@ test('the homepage highlights only the newest story and restores the comic tagli
   assert.ok(positions.every((pos, i) => pos >= 0 && (i === 0 || pos > positions[i - 1])));
 });
 const archiveRecords = JSON.parse(readFileSync('dist/archive/catalog.json', 'utf8'));
+test('each displayed story-card tag links to its exact archive theme', () => {
+  const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
+  const topicLists = [...home.matchAll(/<ul class="topics" aria-label="Topics"[^>]*>([\s\S]*?)<\/ul>/g)];
+  const expected = cases.filter(({ data }) => visible(data))
+    .sort((a, b) => Date.parse((b.data.editorial.status === 'approved' ? b.data.editorial.approvedAt : '') || '1970-01-01') -
+      Date.parse((a.data.editorial.status === 'approved' ? a.data.editorial.approvedAt : '') || '1970-01-01') || a.slug.localeCompare(b.slug))
+    .slice(0, 8);
+  assert.equal(topicLists.length, expected.length);
+  topicLists.forEach(([, html], index) => {
+    const links = [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+    assert.deepEqual(links.map(([, , tag]) => decode(tag)), expected[index].data.tags);
+    for (const [, href, tag] of links) {
+      const url = new URL(decode(href), 'https://example.test');
+      assert.equal(url.pathname, base + 'archive/');
+      assert.deepEqual([...url.searchParams], [['theme', decode(tag)]]);
+    }
+  });
+});
+
 test('the rendered archive index finds Chagos beyond the fictional headline', () => {
   const archive = readFileSync('dist/archive/index.html', 'utf8');
   const indexed = JSON.parse(readFileSync('dist/archive/search-index.json', 'utf8'));

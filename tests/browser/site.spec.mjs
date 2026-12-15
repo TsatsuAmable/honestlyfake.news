@@ -68,6 +68,32 @@ test('homepage shows its masthead and gets to the stories promptly', async ({ pa
   await expectNoHorizontalScroll(page);
 });
 
+test('story-card tags open the archive with exact matches and a removable filter', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const tag = 'Public policy';
+  const tagLink = page.locator(`${homepageCard} .topics`).getByRole('link', { name: tag, exact: true }).first();
+  await expect(tagLink).toBeVisible();
+  if (isMobile) await tagLink.tap();
+  else {
+    await tagLink.focus();
+    await tagLink.press('Enter');
+  }
+  await expect(page).toHaveURL(url => url.pathname === '/archive/' && url.searchParams.get('theme') === tag);
+  const matches = published.filter(({ data }) => data.tags.includes(tag));
+  await expect(page.locator('#arc-status')).toHaveText(`${matches.length} stories found.`);
+  const headlines = page.locator('#arc-results h2 a');
+  await expect(headlines).toHaveCount(matches.length);
+  expect((await headlines.evaluateAll(links => links.map(link => link.getAttribute('href')))).sort())
+    .toEqual(matches.map(({ slug }) => '/cases/' + slug + '/').sort());
+  const remove = page.getByRole('link', { name: 'Remove theme: ' + tag });
+  await expect(remove).toBeVisible();
+  await expectNoHorizontalScroll(page);
+  await remove.click();
+  await expect(page).toHaveURL(url => url.pathname === '/archive/' && !url.searchParams.has('theme'));
+  await expect(page.locator('#arc-applied')).toBeHidden();
+  await expect(headlines).toHaveCount(published.length);
+});
+
 test('archive search finds a story by its real-world subject', async ({ page, isMobile }) => {
   await page.goto('/');
   if (isMobile) {

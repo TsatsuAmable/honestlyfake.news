@@ -83,7 +83,7 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
           {date && <p class="label card-date"><time datetime={date}>{formatDate.format(new Date(date))}</time>{primaryRegion ? <> · <span class="card-regions">{primaryRegion}</span></> : null}</p>}
           <h2><a href={base + 'cases/' + encodeURIComponent(id) + '/'}>{data.title}</a></h2>
           <p class="listing-teaser">{storyTeaser(id, data)}</p>
-          <ul class="topics" aria-label="Topics">{data.tags.map(tag => <li>{tag}</li>)}</ul>
+          <ul class="topics" aria-label="Topics">{data.tags.map(tag => <li><a href={base + 'archive/?theme=' + encodeURIComponent(tag)}>{tag}</a></li>)}</ul>
         </li>;
       })}
     </ul>
@@ -116,7 +116,9 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
 .case-card h2 a:hover{text-decoration:underline;text-underline-offset:.12em}
 .case-card h2 a:focus-visible,.image-enlarge:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .topics{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:.7rem 0 0;list-style:none}
-.topics li{padding:.12rem .5rem;border:1px solid var(--border);border-radius:99px;font-size:.75rem}
+.topics a{display:inline-flex;align-items:center;min-height:24px;padding:.12rem .5rem;border:1px solid var(--border);border-radius:99px;font-size:.75rem;text-decoration:underline;text-underline-offset:.13em}
+.topics a:hover{color:var(--red)}
+.topics a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 #home-archive{display:inline-block;margin-top:1rem}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 [hidden]{display:none!important}
