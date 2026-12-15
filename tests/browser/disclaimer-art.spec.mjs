@@ -11,15 +11,12 @@ test('the disclaimer illustration spans the cards and follows the requested read
   await expect(art).toBeVisible();
   await expect.poll(() => art.evaluate(el => el.complete && el.naturalWidth > 0)).toBe(true);
   const [image,heading,first,second] = await Promise.all([art.boundingBox(),title.boundingBox(),fiction.boundingBox(),original.boundingBox()]);
+  expect(image.y).toBeGreaterThan(heading.y + heading.height);
+  expect(image.y + image.height).toBeLessThan(first.y);
+  expect(Math.abs(image.x - first.x)).toBeLessThan(1);
   if (isMobile) {
-    expect(image.y).toBeGreaterThan(heading.y + heading.height);
-    expect(image.y + image.height).toBeLessThan(first.y);
-    expect(Math.abs(image.x - first.x)).toBeLessThan(1);
     expect(Math.abs(image.width - first.width)).toBeLessThan(1);
   } else {
-    const corrections = await page.locator('.site-info-copy').boundingBox();
-    expect(image.y).toBeGreaterThanOrEqual(corrections.y + corrections.height);
-    expect(Math.abs(image.x - first.x)).toBeLessThan(1);
     expect(Math.abs(image.x + image.width - (second.x + second.width))).toBeLessThan(1);
     expect(Math.abs(first.y-second.y)).toBeLessThan(1);
     expect(Math.abs(first.height-second.height)).toBeLessThan(1);
