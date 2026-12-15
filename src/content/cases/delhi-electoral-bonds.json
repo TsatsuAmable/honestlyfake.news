@@ -1,0 +1,162 @@
+{
+  "title": "Delhi Bank Asks Donor for ID Before Accepting Anonymous Political Donation",
+  "standfirst": "At a fictional Delhi bank, a donor shows her ID. A voter asks to see a name.",
+  "summary": "A Delhi bank checks the donor’s ID. The voter gets a receipt with the name blacked out.",
+  "tags": [
+    "Public policy",
+    "Sovereignty"
+  ],
+  "regions": [
+    "Asia",
+    "Europe"
+  ],
+  "order": 12,
+  "editorial": {
+    "status": "approved",
+    "approvedBy": "Tsatsu Amable",
+    "approvedAt": "2026-12-15T12:11:54Z"
+  },
+  "headline": [
+    {
+      "text": "Delhi Bank Asks Donor for ID Before Accepting Anonymous Political Donation"
+    }
+  ],
+  "paragraphs": [
+    [
+      {
+        "text": "The cashier checked her name, checked her account and handed her a bond with neither on it."
+      }
+    ],
+    [
+      {
+        "text": "“Will anyone know it was me?” the donor asked."
+      }
+    ],
+    [
+      {
+        "text": "“We will,” said the cashier."
+      }
+    ],
+    [
+      {
+        "text": "At the next window, a voter asked which donors had funded a party on his ballot."
+      }
+    ],
+    [
+      {
+        "text": "The clerk printed a receipt. The amount was legible. The donor’s name was blacked out.",
+        "id": "whose-name"
+      }
+    ],
+    [
+      {
+        "text": "“Can I see the name?”"
+      }
+    ],
+    [
+      {
+        "text": "“As you can see,” said the clerk, “we’ve made the amount fully transparent.”"
+      }
+    ]
+  ],
+  "reveal": "The bank-counter scene, dialogue and receipt are fictional. India’s electoral bonds were real. India’s Supreme Court struck down the scheme in 2024; the reporting below is from when it was in force.",
+  "reflection": "A record someone can audit is not the same thing as a record a voter can see.",
+  "comparisonHeading": "Who gets to see the name?",
+  "source": {
+    "url": "https://indianexpress.com/article/business/electoral-bonds-political-parties-get-rs-676-cr-from-anonymous-donors-8314419/",
+    "title": "Electoral bonds: Political parties get Rs 676 cr from anonymous donors",
+    "credit": "George Mathew, 9 December 2022",
+    "publication": "The Indian Express"
+  },
+  "points": [
+    {
+      "id": "whose-name",
+      "headline": "The bank knew the buyer. Voters couldn’t match donors to parties.",
+      "fictionQuote": "The clerk printed a receipt. The amount was legible. The donor’s name was blacked out.",
+      "sourceUrl": "https://indianexpress.com/article/business/electoral-bonds-political-parties-get-rs-676-cr-from-anonymous-donors-8314419/",
+      "sourceQuote": "purchased anonymously by donors",
+      "note": "‘Anonymous donors’ is fair shorthand for what voters could see. The report itself raised, with attribution, the possibility that the government could identify donors.",
+      "question": "Anonymous to whom?",
+      "context": "India’s electoral bonds had no purchaser’s name on the bond, but buyers had to identify themselves to the State Bank of India and pay from a bank account. Voters at the time couldn’t use public disclosures to match donors to parties. In 2024 India’s Supreme Court struck down the scheme, finding that its non-disclosure provisions violated voters’ right to information. The court-ordered disclosures later made it possible to match purchase and redemption records. That does not establish that the government routinely accessed those records.",
+      "assumption": "Leaving the name off a bond made the payment anonymous to everyone.",
+      "take": "The bank had to identify the purchaser, but public totals didn’t tell voters who funded which party. Donor confidentiality can protect people from reprisals; it doesn’t make the money publicly accountable.",
+      "evidence": [
+        {
+          "text": "India’s Finance Ministry: buyers had to meet the bank’s identity checks and pay from a bank account; the bond did not carry the buyer’s name.",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1515123&lang=2&reg=48"
+        },
+        {
+          "text": "India’s Supreme Court: non-disclosure of political funding violated voters’ right to information.",
+          "url": "https://api.sci.gov.in/supremecourt/2024/10865/10865_2024_1_302_51365_Judgement_11-Mar-2024.pdf#page=2"
+        },
+        {
+          "text": "Election Commission of India: court-ordered purchase and redemption disclosures.",
+          "url": "https://www.eci.gov.in/disclosure-of-electoral-bonds"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    "If a campaign tells you how much it raised, what would you still want to know about where the money came from?"
+  ],
+  "interpretation": [
+    {
+      "label": "The same question in Britain.",
+      "body": [
+        {
+          "text": "Northern Irish parties reported donations to the UK Electoral Commission, but the law kept reports on donations made before 1 July 2017 confidential. The protection was introduced because donors might face intimidation. During the 2016 referendum, the Democratic Unionist Party received £435,000 from the Constitutional Research Council. Some of that money paid for a pro-Brexit ad in the *Metro*, which wasn’t distributed in Northern Ireland. The Commission said the law prevented it from publicly explaining details about the donation’s source. A protection designed in Northern Ireland affected what voters elsewhere in the UK could learn about a campaign aimed at them. "
+        },
+        {
+          "text": "Electoral Commission referendum report",
+          "url": "https://www.electoralcommission.org.uk/sites/default/files/pdf_file/Report-on-the-regulation-of-campaigners-at-the-EU-referendum.pdf#page=31"
+        },
+        {
+          "text": " · "
+        },
+        {
+          "text": "House of Commons inquiry",
+          "url": "https://publications.parliament.uk/pa/cm201719/cmselect/cmcumeds/1791/179108.htm"
+        }
+      ]
+    },
+    {
+      "label": "Why keep donors’ names private?",
+      "body": [
+        {
+          "text": "India’s finance minister made a real case for the scheme: an identifiable bank payment leaves a better trail than cash, and publishing donor names can expose people to reprisals. In Britain the fear of intimidation was real enough to shape the law, too. But a record someone can audit is not the same thing as a record a voter can see. The question in both countries was who would get to follow the money, and who would have to take someone else’s word for it. "
+        },
+        {
+          "text": "Arun Jaitley’s explanation",
+          "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1515850&lang=2&reg=48"
+        }
+      ]
+    },
+    {
+      "label": "Why this report?",
+      "body": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "2022 Indian Express report",
+          "url": "https://indianexpress.com/article/business/electoral-bonds-political-parties-get-rs-676-cr-from-anonymous-donors-8314419/"
+        },
+        {
+          "text": " prompted this piece. Its use of “anonymous donors” is reasonable shorthand for anonymity from the public. The full report itself raised, with attribution, the possibility that the government could identify donors. The satire is about the rules, not an allegation that the newspaper concealed how they worked. The receipt and conversation are fictional; the British case is a parallel, not the same mechanism."
+        }
+      ]
+    }
+  ],
+  "aiDisclosure": "AI helped draft the satire and analysis and generated the illustration.",
+  "illustration": {
+    "path": "illustrations/delhi-ledger-blinds.jpg",
+    "width": 1672,
+    "height": 941,
+    "alt": "Ink illustration of an open ledger with a blue Venetian blind hiding one page while the numbers on the other remain visible."
+  },
+  "shareImage": {
+    "path": "social/delhi-ledger-blinds-art.jpg",
+    "alt": "Ink illustration of a ledger with a blue Venetian blind covering one page.",
+    "artwork": true
+  }
+}
