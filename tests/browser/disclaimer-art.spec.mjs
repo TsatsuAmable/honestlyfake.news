@@ -17,7 +17,8 @@ test('the disclaimer illustration spans the cards and follows the requested read
     expect(Math.abs(image.x - first.x)).toBeLessThan(1);
     expect(Math.abs(image.width - first.width)).toBeLessThan(1);
   } else {
-    expect(image.y).toBeGreaterThan(Math.max(first.y + first.height, second.y + second.height));
+    const corrections = await page.locator('.site-info-copy').boundingBox();
+    expect(image.y).toBeGreaterThanOrEqual(corrections.y + corrections.height);
     expect(Math.abs(image.x - first.x)).toBeLessThan(1);
     expect(Math.abs(image.x + image.width - (second.x + second.width))).toBeLessThan(1);
     expect(Math.abs(first.y-second.y)).toBeLessThan(1);
