@@ -86,30 +86,53 @@ const meta = satireLabel + '. ' + c.summary;
 <div class="source"><p><strong>The original:</strong> <a href={c.source.url}>{c.source.title}</a></p><p class="note">{c.source.credit}</p><p><a href={c.source.url}>Read the full original at {c.source.publication} ↗</a></p>{c.readerReview && <p><a href="#mistrust-editor">Mistrust the editor ↓</a></p>}</div></div>
 <section class="comparison-section" id="investigate" data-legacy-share-target aria-labelledby="investigate-title">
 <div class="intro"><div class="pair-top"><h2 id="investigate-title">{c.comparisonHeading ?? 'What the framing suggests'}</h2></div></div>
-{c.points.map((p,i) => { const keySource = keySources?.[p.id]; return <article id={`share-${p.id}`} class="pair comparison-row">
+{c.points.map((p,i) => { const keySource = keySources?.[p.id]; const closingReflection = i === c.points.length - 1 && reflection; return <article id={`share-${p.id}`} class="pair comparison-row">
 <div class="pair-top comparison-heading"><h3><span>{i+1}.</span> {p.headline}</h3><Share target={`share-${p.id}`} kind="comparison" title={p.headline}/></div>
-<div class:list={['comic-duo', 'comparison-grid', { 'long-quotes': Math.max(p.fictionQuote.length, p.sourceQuote.length) > 100 }]}>
+<div class:list={['comic-duo', 'comparison-grid', { 'long-quotes': Math.max(p.fictionQuote.length, p.sourceQuote.length) > 100, 'has-reflection': closingReflection }]}>
 <div class="panel fictional"><p class="label">Honestly fake</p><p><a class="quote-link" href={`#the-${p.id}`} aria-label={p.fictionQuote + ' — highlight this in our story'}><mark class="match">{p.fictionQuote}</mark><span class="quote-direction" aria-hidden="true">↑</span></a></p></div>
 <div class="panel original-panel"><p class="label">Technically true</p><p><a class="quote-link" href={p.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={p.sourceQuote + ' — open the original source in a new tab'}><q><mark class="match">{p.sourceQuote}</mark></q><span class="quote-direction" aria-hidden="true">↗</span></a></p></div>
 <aside class="bubble comparison-note"><p><strong>Margin note</strong> {p.note}</p></aside>
 <section class="panel analysis-panel" id={`evidence-${p.id}`} aria-labelledby={`analysis-question-${p.id}`}>
 <p class="label">Our analysis</p>
 <div class="pair-top"><h4 id={`analysis-question-${p.id}`}>{p.question}</h4><Share target={`evidence-${p.id}`} kind="analysis" title={p.question} whatsappPreview={c.editorial.status === 'approved' ? base + evidencePagePath(entry.id, p.id) : undefined} /></div>
+<p class="analysis-take"><strong>Our take:</strong> {p.take}</p>
+{keySource && <p class="key-source"><strong>Key source</strong> <a href={keySource.url}>{keySource.label}</a></p>}
+<details class="analysis-more" open>
+<summary>Read analysis</summary>
+<div class="analysis-context">
 <p class="note">{p.context}</p>
 <p class="assumption"><strong>The assumption:</strong> {p.assumption}</p>
-<p><strong>Our take:</strong> {p.take}</p>
-{keySource && <p class="key-source"><strong>Key source</strong> <a href={keySource.url}>{keySource.label}</a></p>}
 <details class="analysis-sources"><summary>The evidence</summary><p class="receipt"><Inline parts={p.evidence} /></p></details>
+</div>
+</details>
 </section>
+{closingReflection && <p class="comparison-reflection">{closingReflection}</p>}
 </div>
 </article>; })}
-{reflection && <p class="comparison-reflection">{reflection}</p>}
+{!c.points.length && reflection && <p class="comparison-reflection">{reflection}</p>}
 {c.readerReview && <ReaderReview review={c.readerReview} preserveInterpretationLink={!c.interpretation?.length}><ReaderChallenges groups={challengeGroups} article={entry.id} /></ReaderReview>}
 {c.interpretation?.length ? <details class="gate invest" id="interpretation" data-legacy-share-target><summary>Our reading, if you want it</summary><div class="intro section-gap"><div class="pair-top"><h3>Our reading</h3></div>{c.interpretation.map(p => <p><strong>{p.label}</strong> <Inline parts={p.body} /></p>)}</div></details> : null}
 <section class="toolkit" id="toolkit" data-legacy-share-target aria-labelledby="toolkit-title"><div class="pair-top"><h3 id="toolkit-title">Questions worth keeping</h3></div><ul>{c.questions.map(question => <li>{question}</li>)}</ul></section>
 </section></section></details></div></main>
 <MoreStories stories={recommendations} />
 <Sharing />
+<script is:inline>
+  (() => {
+    const disclosures = document.querySelectorAll('.analysis-panel > .analysis-more');
+    const desktop = matchMedia('(min-width: 59rem)');
+    const targetPanel = () => document.getElementById(location.hash.slice(1))?.closest('.analysis-panel');
+    const sync = () => {
+      const target = targetPanel();
+      disclosures.forEach(detail => { detail.open = !desktop.matches || detail.parentElement === target; });
+    };
+    sync();
+    desktop.addEventListener('change', sync);
+    addEventListener('hashchange', () => {
+      const detail = targetPanel()?.querySelector('.analysis-more');
+      if (detail) detail.open = true;
+    });
+  })();
+</script>
 </Site>
 
 <style is:global>
@@ -145,6 +168,10 @@ const meta = satireLabel + '. ' + c.summary;
 .analysis-panel .pair-top{align-items:flex-start}
 .analysis-panel h4{margin:0;min-width:0;font:700 1.12rem/1.26 var(--serif)}
 .analysis-panel .note{font-size:inherit}
+.comparison-grid .quote-link .match,.comparison-grid .quote-link:hover .match{background:transparent;padding:0}
+.analysis-more{margin:.48rem 0 0;border-block-start:1px solid var(--border)}
+.analysis-more>summary{min-height:44px;padding:.5rem 0;align-content:center;cursor:pointer;font-weight:740}
+.analysis-context{padding-block-end:.1rem}
 .analysis-sources{margin:.65rem 0;border-block-start:1px solid var(--border)}
 .analysis-sources summary{cursor:pointer;font-weight:740;padding:.42rem 0}
 .analysis-panel:target{outline:3px solid var(--red);outline-offset:3px}
@@ -152,8 +179,11 @@ const meta = satireLabel + '. ' + c.summary;
 .lead-illustration img{display:block;width:100%;height:auto;border:2px solid var(--ink)}
 .lead-illustration figcaption{color:var(--muted);font:.8rem/1.4 var(--sans);margin-top:.35rem}
 .comparison-reflection{max-width:65ch}
+.comparison-grid.has-reflection{grid-template-areas:"fiction original" "note note" "analysis analysis" "reflection reflection"}
+.comparison-grid>.comparison-reflection{grid-area:reflection;margin:.15rem 0 0}
 @media(min-width:59rem){
   .comparison-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.42fr);grid-template-rows:auto 1fr;grid-template-areas:"fiction original analysis" "note note analysis";gap:.8rem 1rem}
+  .comparison-grid.has-reflection{grid-template-rows:auto auto 1fr;grid-template-areas:"fiction original analysis" "note note analysis" "reflection reflection analysis"}
   .comparison-grid .label{min-height:0}
 }
 @media(max-width:38rem){
@@ -163,6 +193,7 @@ const meta = satireLabel + '. ' + c.summary;
 }
 @media(max-width:32rem){
   .comparison-grid.long-quotes{grid-template-columns:minmax(0,1fr);grid-template-areas:"fiction" "original" "note" "analysis"}
+  .comparison-grid.has-reflection.long-quotes{grid-template-areas:"fiction" "original" "note" "analysis" "reflection"}
   .comparison-grid.long-quotes .label{min-height:0}
 }
 .analysis-panel .key-source{margin:.6rem 0 .55rem;padding:.5rem .6rem;border-inline-start:3px solid var(--comic);background:var(--wash);overflow-wrap:anywhere}
