@@ -23,7 +23,11 @@ export function toFile(form) {
     point.fictionQuote = passages.get(point.id);
   }
   if (matched.size !== passages.size) throw new Error('Every marked passage needs a matching comparison.');
-  for (const section of [...data.points.map(p => p.evidence), ...(data.interpretation ?? []).map(p => p.body)]) {
+  const review = data.readerReview;
+  if (review && ![...review.fairReading ?? [], review.changeOurMind, ...Object.values(review.check ?? {})].some(value =>
+    typeof value === 'string' ? value.trim() : value?.text?.trim() || value?.url?.trim()
+  )) delete data.readerReview;
+  for (const section of [...data.points.map(p => p.evidence), ...(data.interpretation ?? []).map(p => p.body), ...(data.readerReview?.fairReading ? [data.readerReview.fairReading] : [])]) {
     for (const field of section) {
       field.text ??= '';
       if (!field.url) delete field.url;

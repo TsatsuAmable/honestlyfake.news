@@ -111,21 +111,24 @@
     "What did the other side do besides welcome the result?",
     "Did a ruling settle the dispute, or did the parties reach an agreement?"
   ],
-  "interpretation": [
-    {
-      "label": "A fair reading",
-      "body": [
-        {
-          "text": "A short dispatch may reasonably lead with the announcement and reaction. The lead is accurate. "
-        },
-        {
-          "text": "ABC’s same-day report",
-          "url": "https://www.abc.net.au/news/2024-03-28/china-government-officially-abolishes-heavy-tariffs-on-wine/103644884"
-        },
-        {
-          "text": " shows that the WTO context was reportable; that does not establish Xinhua’s intent or a broader pattern."
-        }
-      ]
+  "readerReview": {
+    "fairReading": [
+      {
+        "text": "A short dispatch may reasonably lead with the announcement and reaction. The lead is accurate. "
+      },
+      {
+        "text": "ABC’s same-day report",
+        "url": "https://www.abc.net.au/news/2024-03-28/china-government-officially-abolishes-heavy-tariffs-on-wine/103644884"
+      },
+      {
+        "text": " shows that the WTO context was reportable; that does not establish Xinhua’s intent or a broader pattern."
+      }
+    ],
+    "changeOurMind": "If the dispatch stated that Australia was ending its WTO case, the omission we identify would disappear. If the docket or the Australian release did not support that step, we would revise our own description. The lift and the welcome alone do not prove that either side acted out of generosity or under compulsion.",
+    "check": {
+      "prompt": "Read the Australian release after the welcome. What action does Australia say it will take in the WTO dispute?",
+      "sourceLabel": "Read Australia’s original statement",
+      "sourceUrl": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/resolution-wine-dispute-china"
     }
-  ]
+  }
 }

@@ -147,7 +147,7 @@
       ]
     }
   ],
-  "aiDisclosure": "AI helped draft the satire and analysis and generated the illustration.",
+  "aiDisclosure": "AI helped draft the satire and analysis.",
   "illustration": {
     "path": "illustrations/delhi-ledger-blinds.jpg",
     "width": 1672,
@@ -158,5 +158,18 @@
     "path": "social/delhi-ledger-blinds-art.jpg",
     "alt": "Ink illustration of a ledger with a blue Venetian blind covering one page.",
     "artwork": true
+  },
+  "readerReview": {
+    "fairReading": [
+      {
+        "text": "The Indian Express was describing what the public could know. Its use of “anonymous” is reasonable shorthand in that context, and it did report a claim that the government could identify donors. The stronger objection is to the scheme: bank traceability and donor privacy can both be legitimate aims, even though neither gives voters access to donor-to-party records."
+      }
+    ],
+    "changeOurMind": "If voters could already match purchasers to recipient parties using disclosures available when the story ran, our critique of public opacity would change. A bank being able to identify a buyer, or later court-ordered publication, does not show that.",
+    "check": {
+      "prompt": "Read the purchase rules. What does the buyer have to disclose to the bank, and what does a voter get to see? Keep the two questions separate.",
+      "sourceLabel": "Read the Finance Ministry’s explanation",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1515123&lang=2&reg=48"
+    }
   }
 }

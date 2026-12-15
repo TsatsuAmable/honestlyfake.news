@@ -21,7 +21,7 @@
     "approvedBy": "Tsatsu Amable",
     "approvedAt": "2026-12-14T16:04:28Z"
   },
-  "aiDisclosure": "AI helped draft the satire and analysis and generated the illustration.",
+  "aiDisclosure": "AI helped draft the satire and analysis.",
   "paragraphs": [
     [
       {
@@ -69,16 +69,6 @@
   "questions": [
     "Which number was observed, and which was estimated against a world without the policy?"
   ],
-  "interpretation": [
-    {
-      "label": "The fair reading",
-      "body": [
-        {
-          "text": "There was genuine improvement. The article’s chart shows outer London with and without the zone, and a later paragraph identifies a different exposure estimate as modelled. This is a criticism of one bullet, not of the whole report, the model’s validity, or the policy’s effectiveness."
-        }
-      ]
-    }
-  ],
   "illustration": {
     "path": "illustrations/ulez-price-cut-editorial-v2.jpg",
     "width": 1440,
@@ -89,5 +79,18 @@
     "path": "social/ulez-price-cut-editorial-v2-art.jpg",
     "alt": "Satirical illustration: a baker snips a tiny corner off a price tag with oversized scissors.",
     "artwork": true
+  },
+  "readerReview": {
+    "fairReading": [
+      {
+        "text": "There was genuine improvement. The article’s chart shows outer London with and without the zone, and a later paragraph identifies a different exposure estimate as modelled. This is a criticism of one bullet, not of the whole report, the model’s validity, or the policy’s effectiveness."
+      }
+    ],
+    "changeOurMind": "If the underlying study reported a measured 27% London-wide roadside fall across the dates in that bullet, we would revise this criticism. That evidence would have to be about the same pollutant, geography and dates, not a different percentage measuring the policy effect.",
+    "check": {
+      "prompt": "Find the 27% figure in the findings summary. What is compared with what: measurements in two years, or two versions of 2024?",
+      "sourceLabel": "Check City Hall’s findings summary",
+      "sourceUrl": "https://www.london.gov.uk/print/pdf/node/1277791#page=2"
+    }
   }
 }
