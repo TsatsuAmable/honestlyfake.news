@@ -1,3 +1,5 @@
+import { createSheetsSink } from './sheets-intake.mjs';
+
 const route='/api/reader-challenges';
 const origin='https://honestlyfake.news';
 const maxBytes=8192;
@@ -29,8 +31,10 @@ export async function handleChallenge(request,env,send=fetch) {
   if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||'')) return error(415);
   if (Number(request.headers.get('content-length'))>maxBytes) return error(413);
   const ip=request.headers.get('CF-Connecting-IP');
-  if (!ip||!env.CHALLENGE_LIMIT||!env.INGRESS_SECRET||
-      !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(env.SHEET_INGRESS||'')) return error(503);
+  const direct=env.SHEETS_MODE==='direct';
+  if (!ip||!env.CHALLENGE_LIMIT||
+      (direct ? !env.SHEETS_SERVICE_ACCOUNT||!env.SHEETS_WORKBOOK_ID||!env.SHEETS_TAB_ID :
+      !env.INGRESS_SECRET||!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(env.SHEET_INGRESS||''))) return error(503);
   try {
     if (!(await env.CHALLENGE_LIMIT.limit({key:ip})).success) return error(429);
   } catch { return error(503); }
@@ -52,6 +56,14 @@ export async function handleChallenge(request,env,send=fetch) {
   }
   const {id,article,point,publicationConsent}=data;
   try {
+    if (direct) {
+      const credentials=JSON.parse(env.SHEETS_SERVICE_ACCOUNT);
+      if(!env.SHEETS_EXPECTED_EMAIL||credentials.client_email!==env.SHEETS_EXPECTED_EMAIL||
+        !/^\d+$/.test(env.SHEETS_TAB_ID)) return error(503);
+      const store=createSheetsSink({spreadsheet:env.SHEETS_WORKBOOK_ID,tab:Number(env.SHEETS_TAB_ID),credentials,send});
+      const receipt=await store({id,article,point,message:data.message.trim(),source:data.source,publicationConsent});
+      return receipt.ok&&receipt.id===id ? reply(201,{ok:true,id}) : error(503);
+    }
     const upstream=await send(env.SHEET_INGRESS,{
       method:'POST', headers:{'Content-Type':'application/json'},
       body:JSON.stringify({secret:env.INGRESS_SECRET,id,article,point,message:data.message.trim(),source:data.source,publicationConsent}),
