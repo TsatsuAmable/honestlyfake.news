@@ -168,7 +168,7 @@ for (const { slug, data } of published) {
     const row = comparison.locator('#share-' + point.id);
     const original = row.locator('.original-panel');
     const fictional = row.locator('.fictional');
-    const source = original.getByRole('link', { name: /open the original source/ });
+    const source = original.getByRole('link', { name: 'Original source (opens in a new tab)', exact: true });
     await expect(source).toHaveAttribute('href', point.sourceUrl);
     await expect(source).toHaveAttribute('target', '_blank');
     const left = await fictional.boundingBox();
@@ -178,7 +178,7 @@ for (const { slug, data } of published) {
     } else {
       expect(right.x).toBeGreaterThan(left.x);
     }
-    await fictional.getByRole('link', { name: /highlight this in our story/ }).click();
+    await fictional.getByRole('link', { name: 'In our story', exact: true }).click();
     await expect.poll(() => page.evaluate(() => location.hash)).toBe('#the-' + point.id);
     await expect(page.locator('#the-' + point.id)).toBeInViewport();
 

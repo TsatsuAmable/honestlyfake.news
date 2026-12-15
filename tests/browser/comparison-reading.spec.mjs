@@ -1,16 +1,24 @@
 import { test, expect } from '@playwright/test';
 
 for (const slug of ['huawei-backup', 'delhi-electoral-bonds']) {
-  test(`${slug}: linked comparison quotes sit directly on their cards`, async ({ page }) => {
+  test(`${slug}: quotes are plain text with separate action links`, async ({ page }) => {
     await page.goto(`/cases/${slug}/#investigate`);
-    for (const anchor of await page.locator('.comparison-grid .quote-link').all()) {
-      const mark = anchor.locator('mark');
-      await expect(mark).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-      await expect(anchor).toHaveCSS('text-decoration-line', 'underline');
-      await expect(anchor.locator('.quote-direction')).toBeVisible();
-      if (page.viewportSize().width >= 944) {
-        await anchor.hover();
-        await expect(mark).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    for (const card of await page.locator('.comparison-grid :is(.fictional,.original-panel)').all()) {
+      const quote = card.locator('.comparison-quote');
+      const source = await card.evaluate(el => el.classList.contains('original-panel'));
+      const link = card.getByRole('link', { name: source ? 'Original source (opens in a new tab)' : 'In our story', exact: true });
+      await expect(quote).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      await expect(quote).toHaveCSS('text-decoration-line', 'none');
+      await expect(quote.locator('a,mark')).toHaveCount(0);
+      await expect(link).toHaveCSS('text-decoration-line', 'underline');
+      await expect(link.locator('svg[aria-hidden=true]')).toBeVisible();
+      expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
+      expect((await link.boundingBox()).y).toBeGreaterThanOrEqual((await quote.boundingBox()).y + (await quote.boundingBox()).height - 1);
+      if (source) {
+        await expect(link).toHaveAttribute('href', /^https:/);
+        await expect(link).toHaveAttribute('target', '_blank');
+      } else {
+        await expect(link).toHaveAttribute('href', /^#the-/);
       }
     }
   });

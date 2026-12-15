@@ -89,8 +89,16 @@ const meta = satireLabel + '. ' + c.summary;
 {c.points.map((p,i) => { const keySource = keySources?.[p.id]; const closingReflection = i === c.points.length - 1 && reflection; return <article id={`share-${p.id}`} class="pair comparison-row">
 <div class="pair-top comparison-heading"><h3><span>{i+1}.</span> {p.headline}</h3><Share target={`share-${p.id}`} kind="comparison" title={p.headline}/></div>
 <div class:list={['comic-duo', 'comparison-grid', { 'long-quotes': Math.max(p.fictionQuote.length, p.sourceQuote.length) > 100, 'has-reflection': closingReflection }]}>
-<div class="panel fictional"><p class="label">Honestly fake</p><p><a class="quote-link" href={`#the-${p.id}`} aria-label={p.fictionQuote + ' — highlight this in our story'}><mark class="match">{p.fictionQuote}</mark><span class="quote-direction" aria-hidden="true">↑</span></a></p></div>
-<div class="panel original-panel"><p class="label">Technically true</p><p><a class="quote-link" href={p.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={p.sourceQuote + ' — open the original source in a new tab'}><q><mark class="match">{p.sourceQuote}</mark></q><span class="quote-direction" aria-hidden="true">↗</span></a></p></div>
+<div class="panel fictional">
+<p class="label">Honestly fake</p>
+<p class="comparison-quote">{p.fictionQuote}</p>
+<p class="comparison-action"><a href={`#the-${p.id}`}>In our story<svg class="quote-direction" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 13V3m-4 4 4-4 4 4"/></svg></a></p>
+</div>
+<div class="panel original-panel">
+<p class="label">Technically true</p>
+<p class="comparison-quote"><q>{p.sourceQuote}</q></p>
+<p class="comparison-action"><a href={p.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label="Original source (opens in a new tab)">Original source<svg class="quote-direction" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 12 8-8M6 4h6v6"/></svg></a></p>
+</div>
 <aside class="bubble comparison-note"><p><strong>Margin note</strong> {p.note}</p></aside>
 <section class="panel analysis-panel" id={`evidence-${p.id}`} aria-labelledby={`analysis-question-${p.id}`}>
 <p class="label">Our analysis</p>
@@ -158,17 +166,18 @@ const meta = satireLabel + '. ' + c.summary;
 .comparison-grid{grid-auto-rows:auto;grid-template-areas:"fiction original" "note note" "analysis analysis";align-items:start;gap:.75rem;overflow-wrap:anywhere;text-align:start}
 .comparison-grid .fictional{grid-area:fiction}
 .comparison-grid .original-panel{grid-area:original}
-.comparison-grid .fictional,.comparison-grid .original-panel{align-self:stretch}
+.comparison-grid .fictional,.comparison-grid .original-panel{align-self:stretch;display:flex;flex-direction:column}
 .comparison-grid .label{min-height:2.5em}
-.comparison-grid :is(.fictional,.original-panel) p:not(.label){hyphens:auto;line-height:1.55}
-.quote-direction{display:inline-block;margin-inline-start:.25em;font:700 .9em/1 var(--sans);text-decoration:none}
+.comparison-grid .comparison-quote{hyphens:auto;line-height:1.55}
+.comparison-grid .comparison-action{margin-block:auto 0}
+.comparison-action a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font:750 .81rem/1.25 var(--sans);text-underline-offset:.17em}
+.quote-direction{display:inline-block;flex:none;width:.9em;height:.9em;margin-inline-start:.25em}
 .comparison-grid .comparison-note{grid-area:note;margin:.2rem 0;max-width:100%}
 .comparison-grid .analysis-panel{grid-area:analysis;background:var(--cream);border-top:4px solid var(--red);font: .93rem/1.55 var(--sans)}
 .analysis-panel>p.label{min-height:0;margin-bottom:.5rem}
 .analysis-panel .pair-top{align-items:flex-start}
 .analysis-panel h4{margin:0;min-width:0;font:700 1.12rem/1.26 var(--serif)}
 .analysis-panel .note{font-size:inherit}
-.comparison-grid .quote-link .match,.comparison-grid .quote-link:hover .match{background:transparent;padding:0}
 .analysis-more{margin:.48rem 0 0;border-block-start:1px solid var(--border)}
 .analysis-more>summary{min-height:44px;padding:.5rem 0;align-content:center;cursor:pointer;font-weight:740}
 .analysis-context{padding-block-end:.1rem}
