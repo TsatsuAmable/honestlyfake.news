@@ -318,18 +318,39 @@ test('lead illustrations retain alt text without boilerplate or empty captions',
   }
 });
 
-test('the feedback pilot demo is scoped to one card and never ships in release', () => {
-  const html = readFileSync('dist/cases/venezuela/index.html', 'utf8');
-  const count = [...html.matchAll(/data-challenge-demo(?=[\s=>])/g)].length;
-  assert.equal(count, preview ? 1 : 0);
-  if (preview) assert.match(html, /data-native-challenge[^>]*data-preview="true"/);
-  else assert.doesNotMatch(html, /<form[^>]*data-native-challenge/);
-  if (preview) {
-    assert.match(html, /id="mistrust-editor"[\s\S]*?id="reader-challenges"[^>]*><summary[^>]*>Reader challenges \(1\)<\/summary>/);
-    assert.match(html, /id="challenges-rescue"[\s\S]*?<details[^>]*id="objection-preview-example"[^>]*>\s*<summary[^>]*>[^<]+<\/summary>/);
-    assert.doesNotMatch(html, /https:\/\/docs\.google\.com\/forms\//);
+test('the feedback pilot matches its release flag and the demo never ships in release', () => {
+  const pilot = JSON.parse(readFileSync('src/data/challenge-pilot.json', 'utf8'));
+  const rendered = readdirSync('dist/cases', { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && existsSync(`dist/cases/${entry.name}/index.html`))
+    .map(entry => ({ slug: entry.name, html: readFileSync(`dist/cases/${entry.name}/index.html`, 'utf8') }));
+  const html = rendered.find(page => page.slug === pilot.article)?.html;
+  assert.ok(html, 'the pilot article must exist');
+  const forms = rendered.flatMap(({ slug, html }) =>
+    [...html.matchAll(/<form[^>]*\sdata-native-challenge(?=[\s=>])[^>]*>/g)].map(([form]) => ({ slug, form })));
+  assert.deepEqual(forms.map(({ slug }) => slug), preview || pilot.enabled ? [pilot.article] : []);
+  if (forms.length) {
+    const attr = name => forms[0].form.match(new RegExp(name + '="([^"]*)"'))?.[1];
+    assert.equal(attr('data-preview'), String(preview));
+    assert.equal(attr('data-article'), pilot.article);
+    assert.equal(attr('data-point'), pilot.point);
+    assert.equal(decode(attr('data-endpoint') ?? ''), pilot.endpoint ?? '/api/reader-challenges');
+    assert.ok(html.indexOf('id="mistrust-editor"') >= 0 &&
+      html.indexOf('id="mistrust-editor"') < html.indexOf(`id="challenges-${pilot.point}"`) &&
+      html.indexOf(`id="challenges-${pilot.point}"`) < html.indexOf(forms[0].form));
+  }
+  const approvedDir = 'src/data/reader-challenges';
+  const hasApproved = existsSync(approvedDir) && readdirSync(approvedDir).filter(file => file.endsWith('.json'))
+    .map(file => JSON.parse(readFileSync(`${approvedDir}/${file}`, 'utf8')))
+    .some(record => record.article === pilot.article && record.point === pilot.point);
+  const demo = rendered.flatMap(({ slug, html }) =>
+    [...html.matchAll(/data-challenge-demo(?=[\s=>])/g)].map(() => slug));
+  assert.deepEqual(demo, preview && !hasApproved ? [pilot.article] : []);
+  assert.doesNotMatch(html, /https:\/\/docs\.google\.com\/forms\//);
+  if (preview && !hasApproved) {
+    assert.match(html, /<details[^>]*id="objection-preview-example"[^>]*>\s*<summary[^>]*>[^<]+<\/summary>/);
     assert.match(html, /Example only, not a reader submission/);
-    assert.doesNotMatch(html, /id="challenges-mandate"/);
+  } else {
+    assert.doesNotMatch(html, /id="objection-preview-example"|Example only, not a reader submission/);
   }
 });
 
