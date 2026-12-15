@@ -58,5 +58,11 @@
       "label": "Australia’s statement on ending its WTO case",
       "url": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/resolution-wine-dispute-china"
     }
+  },
+  "delhi-electoral-bonds": {
+    "whose-name": {
+      "label": "Supreme Court of India: why the scheme was struck down",
+      "url": "https://api.sci.gov.in/supremecourt/2024/10865/10865_2024_1_302_51365_Judgement_11-Mar-2024.pdf#page=2"
+    }
   }
 }
