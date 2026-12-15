@@ -5,7 +5,7 @@ const { article, point, preview, endpoint } = Astro.props;
 <details class="challenge-form-panel">
   <summary>Challenge this reading</summary>
   <form aria-label="Challenge this reading" data-native-challenge data-preview={String(preview)} data-article={article} data-point={point} data-endpoint={endpoint}>
-    <p>Tell us what we got wrong or left out. This goes to the editor, not the comments. Please leave out names and contact details.</p>
+    <p>Tell us what we got wrong or left out. This goes to the editor, not the comments. Please leave out names and contact details. We remove submissions from the inbox after 30 days.</p>
     <label>What did we get wrong or leave out?
       <textarea name="message" rows="4" maxlength="1500" required></textarea>
     </label>

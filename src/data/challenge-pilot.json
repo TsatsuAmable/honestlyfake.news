@@ -1,6 +1,6 @@
 {
   "article": "venezuela",
   "point": "rescue",
-  "enabled": false,
-  "endpoint": null
+  "enabled": true,
+  "endpoint": "https://hfn-reader-challenge-pilot.gsvaineko.workers.dev/api/reader-challenges"
 }

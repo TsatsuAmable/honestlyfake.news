@@ -79,3 +79,35 @@ test('native form preserves a challenge on failure and clears only after a match
   expect(calls[0]).toMatchObject({article:'venezuela',point:'rescue',publicationConsent:false,company:''});
   expect(calls[1].id).toBe(calls[0].id);
 });
+
+test('public Venezuela challenge stays in the article and retries a private submission', async ({page}) => {
+  await page.goto('/cases/venezuela/#reader-challenges');
+  const formPanel=page.locator('.challenge-form-panel');
+  test.skip(await formPanel.count()!==1 || process.env.HFN_PREVIEW==='1','requires the enabled release build');
+  const bodies=[];
+  await page.route('**/api/reader-challenges', async route => {
+    const req=route.request();
+    const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'POST'};
+    if(req.method()==='OPTIONS') return route.fulfill({status:204,headers});
+    const body=req.postDataJSON();
+    bodies.push(body);
+    return route.fulfill(bodies.length===1 ? {status:503,json:{ok:false},headers} : {status:201,json:{ok:true,id:body.id},headers});
+  });
+  await formPanel.getByText('Challenge this reading',{exact:true}).click();
+  const form=formPanel.getByRole('form',{name:'Challenge this reading'});
+  const note=form.getByLabel('What did we get wrong or leave out?');
+  const submit=form.getByRole('button',{name:'Send privately'});
+  await expect(form.getByLabel('You may publish a redacted excerpt')).not.toBeChecked();
+  await note.fill('Synthetic browser test: the conclusion may be too broad.');
+  await submit.click();
+  await expect(form.getByRole('status')).toContainText('couldn’t confirm receipt');
+  await expect(note).toHaveValue('Synthetic browser test: the conclusion may be too broad.');
+  await submit.click();
+  await expect(form.getByRole('status')).toContainText('Received privately');
+  await expect(note).toHaveValue('');
+  expect(bodies).toHaveLength(2);
+  expect(bodies[0]).toMatchObject({article:'venezuela',point:'rescue',publicationConsent:false,company:''});
+  expect(bodies[1]).toEqual(bodies[0]);
+  await expect(page).toHaveURL(/\/cases\/venezuela\/#reader-challenges$/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+});

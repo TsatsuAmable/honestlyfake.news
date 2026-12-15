@@ -111,3 +111,63 @@ test('a redirect on a Google write is not followed or reported as a success',asy
  assert.equal(sends,2);
  assert.equal(google.writes.length,0);
 });
+
+function mockRetention({wrongHeader=false,move=false,duplicate=false,unmatched=false}={}){
+ const headers=['Received (UTC)','Receipt','Article','Comparison','Challenge','Source','May publish redacted excerpt'];
+ const old=['2026-10-01T00:00:00.000Z',sample.id,sample.article,sample.point,sample.message,sample.source,false];
+ const fresh=['2026-12-15T00:00:00.000Z','00000000-0000-4000-8000-000000000001','venezuela','rescue','Untouched','',false];
+ const data=[wrongHeader?['Another sheet']:headers,old,fresh,...(duplicate?[old]:[])];
+ const writes=[];
+ let reads=0;
+ return {data,writes,send:async(url,req)=>{
+   if(url===endpoint) return Response.json({access_token:'synthetic',expires_in:3600});
+   const x=JSON.parse(req.body);
+   if(url.endsWith('/values:batchGetByDataFilter')){
+     assert.deepEqual(x.dataFilters,[{gridRange:{sheetId:908,startColumnIndex:0,endColumnIndex:7}}]);
+     if(++reads===2&&move) [data[1],data[2]]=[data[2],data[1]];
+     return Response.json({valueRanges:[{valueRange:{values:data}}]});
+   }
+   if(url.endsWith('/developerMetadata:search')){
+     assert.equal(x.dataFilters.length,1);
+     const m=x.dataFilters[0].developerMetadataLookup;
+     assert.equal(m.visibility,'PROJECT');
+     assert.match(m.metadataValue,new RegExp('^'+sample.id+':'));
+     return Response.json({matchedDeveloperMetadata:unmatched?[]:[{developerMetadata:m}]});
+   }
+   assert.ok(url.endsWith(':batchUpdate'));
+   const [row,del]=x.requests;
+   writes.push(x.requests);
+   assert.deepEqual(row.updateCells.range,{sheetId:908,startColumnIndex:0,endColumnIndex:7,startRowIndex:1,endRowIndex:2});
+   assert.deepEqual(row.updateCells.rows,[{values:Array.from({length:7},()=>({}))}]);
+   assert.equal(row.updateCells.fields,'userEnteredValue');
+   const m=del.deleteDeveloperMetadata.dataFilter.developerMetadataLookup;
+   data[1]=[];
+   return Response.json({replies:[{updateCells:{}},{deleteDeveloperMetadata:{deletedDeveloperMetadata:[m]}}]});
+ }};
+}
+const retentionStore=google=>createSheetsSink({spreadsheet:'exampleSheet',tab:908,credentials:creds,send:google.send,clock:()=>Date.parse('2026-12-16T00:00:00.000Z')});
+test('retention clears only an expired row and its exact receipt atomically',async()=>{
+ const google=mockRetention();
+ assert.equal(await retentionStore(google).prune(),1);
+ assert.equal(google.writes.length,1);
+ assert.deepEqual(google.data[1],[]);
+ assert.equal(google.data[2][4],'Untouched');
+ assert.equal(google.data[0][0],'Received (UTC)');
+});
+test('retention refuses write after header mismatch, moved row or missing receipt',async()=>{
+ for(const options of [{wrongHeader:true},{move:true},{unmatched:true}]){
+  const google=mockRetention(options);
+  await assert.rejects(retentionStore(google).prune());
+  assert.equal(google.writes.length,0);
+ }
+});
+test('duplicate receipt rows are quarantined rather than erased',async()=>{
+ const google=mockRetention({duplicate:true});
+ assert.equal(await retentionStore(google).prune(),0);
+ assert.equal(google.writes.length,0);
+});
+test('operator test cleanup refuses a mismatched synthetic marker',async()=>{
+ const google=mockRetention();
+ await assert.rejects(retentionStore(google).prune({exactTest:{id:sample.id,message:'wrong'}}));
+ assert.equal(google.writes.length,0);
+});
