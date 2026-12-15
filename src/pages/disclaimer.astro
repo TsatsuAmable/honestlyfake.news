@@ -5,9 +5,9 @@ import '../styles/site-info.css';
 const art = import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'illustrations/technically-true-disclaimer';
 ---
 <Site title={frontmatter.title + ' | HonestlyFake.news'} description={frontmatter.description}>
-  <main class="site-info" id="main-content" tabindex="-1">
+  <main class="site-info disclaimer-layout" id="main-content" tabindex="-1">
     <h1>{frontmatter.title}</h1>
-    <div class="site-info-pair disclaimer-pair">
+    <div class="site-info-pair">
       <section class="site-info-card fictional" id="honestly-fake" aria-labelledby="explain-fake">
         <h2 id="explain-fake">Honestly fake</h2>
         <p>{frontmatter.honestlyFake}</p>
@@ -15,19 +15,27 @@ const art = import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'illustrations/techn
       <section class="site-info-card original-panel" id="technically-true" aria-labelledby="explain-true">
         <h2 id="explain-true">Technically true</h2>
         <p>{frontmatter.technicallyTrue}</p>
-        <img class="disclaimer-spot" src={art + '-360.webp'}
-          srcset={art + '-360.webp 360w, ' + art + '-720.webp 720w'}
-          sizes="(max-width: 21rem) calc(100vw - 4.625rem), 18rem"
-          width="720" height="480" decoding="async"
-          alt="A fact-checker scrutinises a tiny clipping while the rest of the newspaper unfolds out of sight." />
       </section>
     </div>
+    <figure class="disclaimer-spot">
+      <img src={art + '-360.webp'}
+        srcset={art + '-360.webp 360w, ' + art + '-720.webp 720w'}
+        sizes="14rem"
+        width="720" height="480" decoding="async"
+        alt="A fact-checker scrutinises a tiny clipping while the rest of the newspaper unfolds out of sight." />
+    </figure>
     <div class="site-info-copy"><Content /></div>
   </main>
 </Site>
 
 
 <style>
-.disclaimer-pair{align-items:start}
-.disclaimer-spot{display:block;width:min(100%,18rem);height:auto;margin:.9rem auto 0;border:1px solid var(--border)}
+.disclaimer-spot{width:min(100%,14rem);margin:0 auto 1.4rem}
+.disclaimer-spot img{display:block;width:100%;height:auto;border:1px solid var(--border)}
+@media(width > 40rem){
+  .disclaimer-layout{display:grid;grid-template-columns:minmax(0,1fr) 14rem;column-gap:1.5rem}
+  .disclaimer-layout h1{grid-area:1/1;align-self:center;margin-bottom:0}
+  .disclaimer-spot{grid-area:1/2;margin:0}
+  .site-info-pair,.site-info-copy{grid-column:1/-1}
+}
 </style>
