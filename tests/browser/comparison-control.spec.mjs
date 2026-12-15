@@ -45,3 +45,54 @@ test('readers can reach the fair reading and verify the claim on narrow and wide
   await page.goto('/cases/ulez-price-cut/#interpretation');
   await expect(review).toBeVisible();
 });
+
+test('reader review spans the editorial grid and stacks in reading order on phones', async ({ page }) => {
+  await page.goto('/cases/delhi-electoral-bonds/#mistrust-editor');
+  const review = page.locator('#mistrust-editor');
+  await expect(review).toBeVisible();
+  const boxes = await page.evaluate(() => {
+    const box = selector => {
+      const el = document.querySelector(selector);
+      if (!el) return null;
+      const { x, y, width, height } = el.getBoundingClientRect();
+      return { x, y, width, height };
+    };
+    return { review: box('#mistrust-editor'), comparison: box('#investigate'), fair: box('.reader-fair'), checks: box('.reader-checks') };
+  });
+  const { width } = page.viewportSize();
+  expect(boxes.fair).not.toBeNull();
+  expect(boxes.checks).not.toBeNull();
+  expect(Math.abs(boxes.review.width - boxes.comparison.width)).toBeLessThan(3);
+  if (width >= 944) {
+    expect(Math.abs(boxes.fair.y - boxes.checks.y)).toBeLessThan(3);
+    expect(boxes.checks.x).toBeGreaterThan(boxes.fair.x + boxes.fair.width - 1);
+  } else {
+    expect(boxes.checks.y).toBeGreaterThanOrEqual(boxes.fair.y + boxes.fair.height);
+    expect(Math.abs(boxes.checks.x - boxes.fair.x)).toBeLessThan(2);
+  }
+});
+
+test('the reader review starts collapsed on phones, stays open on desktop, and honours direct links', async ({ page }) => {
+  await page.goto('/cases/delhi-electoral-bonds/');
+  await page.locator('#compare > summary').click();
+  const panel = page.locator('#reader-review-details');
+  const summary = panel.locator('summary');
+  const content = panel.locator('.reader-review-grid');
+  if (page.viewportSize().width < 944) {
+    await expect(panel).toHaveJSProperty('open', false);
+    await expect(content).toBeHidden();
+    await expect(summary).toBeVisible();
+    await summary.focus();
+    await page.keyboard.press('Enter');
+    await expect(content).toBeVisible();
+    await summary.click();
+    await expect(content).toBeHidden();
+    await page.getByRole('link', { name: /Mistrust the editor/ }).click();
+    await expect(content).toBeVisible();
+  } else {
+    await expect(content).toBeVisible();
+    await expect(summary).toBeHidden();
+  }
+  await page.goto('/cases/delhi-electoral-bonds/#mistrust-editor');
+  await expect(content).toBeVisible();
+});
