@@ -618,3 +618,14 @@ test('shared footer keeps both summaries visible and puts Methods one click away
   await expect(page.locator('main #technically-true')).toBeInViewport();
   await expectNoHorizontalScroll(page);
 });
+
+test('desktop article masthead gives search its own space', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'The wider gap is only for desktop.');
+  await page.goto('/cases/ulez-price-cut/');
+  const header = page.locator('.brand-header');
+  const tag = await header.locator('.tag').boundingBox();
+  const search = await header.getByRole('link', {name:'Search and browse stories'}).boundingBox();
+  expect(search.x - (tag.x + tag.width)).toBeGreaterThanOrEqual(20);
+  expect(Math.abs(search.y + search.height / 2 - tag.y - tag.height / 2)).toBeLessThan(4);
+  await expectNoHorizontalScroll(page);
+});
