@@ -118,14 +118,17 @@
     "Who is making the accusation: a source, the reporter, or a court?",
     "What conditions have to hold before the cited rule applies?"
   ],
-  "interpretation": [
-    {
-      "label": "A fair reading",
-      "body": [
-        {
-          "text": "The treaty reference may have been intended as background. The accusation is clearly attributed, and its factual and moral substance is not answered by testing that citation alone."
-        }
-      ]
+  "readerReview": {
+    "fairReading": [
+      {
+        "text": "The treaty reference may have been intended as background. The accusation is clearly attributed, and its factual and moral substance is not answered by testing that citation alone."
+      }
+    ],
+    "changeOurMind": "If the treaty citation is explicitly offered only as background, the inference we flag gets much weaker. To assess whether its rule actually applies, we would need evidence on the circumstances and people covered by the Convention, not just the severity of the shortages.",
+    "check": {
+      "prompt": "Read where the quoted article appears. Who is making the legal allegation? Does the article distinguish the treaty rule from whether its conditions are met?",
+      "sourceLabel": "Read the Al Jazeera article",
+      "sourceUrl": "https://www.aljazeera.com/news/2026/2/13/cuban-official-decries-massive-punishment-by-us-oil-blockade"
     }
-  ]
+  }
 }

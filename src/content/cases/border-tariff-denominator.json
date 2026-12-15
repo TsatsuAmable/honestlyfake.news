@@ -96,5 +96,18 @@
   "questions": [
     "Does the statistic describe the place being blamed?",
     "What would show that this particular policy reduces the harm?"
-  ]
+  ],
+  "readerReview": {
+    "fairReading": [
+      {
+        "text": "The White House was making a case for action against a cross-border problem, not giving a route-by-route statistical report. The national seizure total conveys the scale of enforcement, and the fact sheet makes separate claims about Canadian production and trafficking. A small share of seizures would not establish that a route is harmless."
+      }
+    ],
+    "changeOurMind": "A reliable estimate of Canada-linked flows, with a clear denominator and limits, would change our judgment of the case against that route. Evidence that this tariff reduced those flows would address a different claim, about whether the policy works.",
+    "check": {
+      "prompt": "The fact sheet uses “at our borders.” Does the surrounding text give a Canada-specific figure from the same period, or are we reading a national total as a local one?",
+      "sourceLabel": "Read the White House fact sheet",
+      "sourceUrl": "https://www.whitehouse.gov/fact-sheets/2025/02/fact-sheet-president-donald-j-trump-imposes-tariffs-on-imports-from-canada-mexico-and-china/"
+    }
+  }
 }

@@ -30,3 +30,18 @@ test('the comparison label fits beside Share in both states', async ({ page }) =
     if (!open) await toggle.click();
   }
 });
+
+test('readers can reach the fair reading and verify the claim on narrow and wide screens', async ({ page }) => {
+  await page.goto('/cases/ulez-price-cut/');
+  const review = page.locator('#mistrust-editor');
+  await expect(review).toBeHidden();
+  await page.locator('#compare > summary').click();
+  await page.getByRole('link', { name: /Mistrust the editor/ }).click();
+  await expect(page).toHaveURL(/#mistrust-editor$/);
+  await expect(review.getByRole('heading', { name: 'A fair reading' })).toBeVisible();
+  await expect(review.getByRole('link', { name: /City Hall/ })).toHaveAttribute('href', /london.gov.uk/);
+  await expect(review.getByRole('link', { name: /Report an error/ })).toHaveAttribute('href', /github.com/);
+  expect(await review.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await page.goto('/cases/ulez-price-cut/#interpretation');
+  await expect(review).toBeVisible();
+});

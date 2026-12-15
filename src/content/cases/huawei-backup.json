@@ -21,7 +21,7 @@
     "approvedBy": "Tsatsu Amable",
     "approvedAt": "2026-12-14T16:04:28Z"
   },
-  "aiDisclosure": "AI helped draft the satire and analysis and generated the illustration.",
+  "aiDisclosure": "AI helped draft the satire and analysis.",
   "paragraphs": [
     [
       {
@@ -86,16 +86,6 @@
   "questions": [
     "When a country is reported to have picked a side, what could it still choose if that side stopped cooperating?"
   ],
-  "interpretation": [
-    {
-      "label": "The fair reading",
-      "body": [
-        {
-          "text": "The diplomatic frame was relevant. Both Reuters dispatches also explained the security judgment and restrictions. The January story included diversification; the July story included the new US rules and British security advice. This comparison does not establish a double standard, a false security concern, a sole motive or the current state of networks."
-        }
-      ]
-    }
-  ],
   "illustration": {
     "path": "illustrations/huawei-backup-editorial-v4.jpg",
     "width": 1440,
@@ -106,5 +96,18 @@
     "path": "social/huawei-backup-editorial-v4-art.jpg",
     "alt": "Satirical illustration: a woman network planner holds a clipboard as a supplier presents a cardboard double beside an open telecom cabinet.",
     "artwork": true
+  },
+  "readerReview": {
+    "fairReading": [
+      {
+        "text": "The diplomatic frame was relevant. Both Reuters dispatches also explained the security judgment and restrictions. The January story included diversification; the July story included the new US rules and British security advice. This comparison does not establish a double standard, a false security concern, a sole motive or the current state of networks."
+      }
+    ],
+    "changeOurMind": "If the July story gave vendor concentration the same prominence as the diplomatic shift, our criticism of its emphasis would be weaker. If credible independent suppliers were available at comparable scale, the specific resilience trade-off in our satire would also be weaker.",
+    "check": {
+      "prompt": "Compare the headline with the paragraphs on the US restrictions and the UK security advice. Which explanation is in the headline, and which is already in the story?",
+      "sourceLabel": "Read the July Reuters dispatch",
+      "sourceUrl": "https://uk.investing.com/news/stock-market-news/huawei-faces-ban-in-britain-uncertainty-swirls-over-timing-extent-2161340"
+    }
   }
 }

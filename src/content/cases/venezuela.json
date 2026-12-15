@@ -74,7 +74,7 @@
   },
   "comparisonHeading": "What the reporting leaves out",
   "reflection": "Did your judgment change when we swapped the roles? What difference between the cases would make that change fair?",
-  "aiDisclosure": "AI helped draft the counterfactual, develop and check the analysis, create the illustration, and build this page.",
+  "aiDisclosure": "AI helped draft the counterfactual, develop and check the analysis, and build this page.",
   "points": [
     {
       "id": "rescue",
@@ -291,5 +291,18 @@
     "width": 1400,
     "height": 700,
     "alt": "Editorial cartoon of an American oil tanker waiting at a gate controlled from a Chinese checkpoint."
+  },
+  "readerReview": {
+    "fairReading": [
+      {
+        "text": "Semafor was reporting a real rise in optimism, and the poll did find support for some specific US actions. It is fair to report those results together. The narrower question is whether putting them together invites readers to treat hope as endorsement of a broader programme or as proof of what caused the change."
+      }
+    ],
+    "changeOurMind": "If the quoted results directly measured endorsement of the wider US programme, or the brief clearly tied each approval claim to the specific action respondents were asked about, we would narrow the critique. Neither result by itself would establish the cause of optimism or the legality of the intervention.",
+    "check": {
+      "prompt": "Read the optimism question. What did it ask respondents to predict? What did it not ask them to approve?",
+      "sourceLabel": "Read the poll’s optimism question",
+      "sourceUrl": "https://www.atlanticcouncil.org/wp-content/uploads/2026/02/02.06.2026-ENG-VZLA-Gold-Glove-PPTX.v3.nd-1-public-2-18-AC-1.pdf#page=8"
+    }
   }
 }

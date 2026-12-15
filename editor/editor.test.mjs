@@ -77,3 +77,12 @@ test('an edited synthetic draft renders in the actual Astro template and stays o
     await rm(work, { recursive: true, force: true });
   }
 });
+
+test('the draft editor exposes and preserves the article reader checks', () => {
+  const field = makeConfig('example/private-drafts').collections[0].fields.find(item => item.name === 'readerReview');
+  assert.deepEqual(field?.fields.map(item => item.name), ['fairReading', 'changeOurMind', 'check']);
+  assert.deepEqual(JSON.parse(toFile(fromFile(JSON.stringify(draft)))).readerReview, draft.readerReview);
+  const empty = fromFile(JSON.stringify(draft));
+  empty.readerReview = { fairReading: [], check: {} };
+  assert.ok(!('readerReview' in JSON.parse(toFile(empty))));
+});

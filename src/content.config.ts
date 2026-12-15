@@ -22,12 +22,26 @@ const cases = defineCollection({
     })).min(1),
     questions: z.array(text).min(1),
     interpretation: z.array(z.object({ label: text, body: prose })).optional(),
+    readerReview: z.object({
+      fairReading: prose,
+      changeOurMind: text,
+      check: z.object({ prompt: text, sourceLabel: text, sourceUrl: https }),
+    }).optional(),
     aiDisclosure: text.optional(),
     illustration: z.object({ path: z.string().regex(/^illustrations\/[a-z0-9-]+\.jpg$/), width: z.number().int().positive(), height: z.number().int().positive(), alt: text, caption: text.optional() }).optional(),
     shareImage: z.object({ path: z.string().regex(/^social\/[a-z0-9-]+\.jpg$/), alt: text, artwork: z.boolean().optional() }).optional(),
   }).superRefine((entry, ctx) => {
     const refs = [...entry.headline, ...entry.paragraphs.flat()].filter(part => part.id);
     const pointIds = new Set();
+    if (entry.editorial.status === 'approved' && !entry.readerReview) {
+      ctx.addIssue({code:'custom', path:['readerReview'], message:'Approved cases need a fair reading and a sourced reader check'});
+    }
+    if (entry.readerReview) {
+      const allowedSources = [entry.source.url, ...entry.points.flatMap(point => point.evidence.map(part => part.url))];
+      if (!allowedSources.includes(entry.readerReview.check.sourceUrl)) {
+        ctx.addIssue({code:'custom', path:['readerReview','check','sourceUrl'], message:'Use the original report or an existing evidence link'});
+      }
+    }
     if (entry.headline.map(part => part.text).join('') !== entry.title) ctx.addIssue({code:'custom', message:'Title must match the displayed headline'});
     for (const [i, point] of entry.points.entries()) {
       if (pointIds.has(point.id) || refs.filter(ref => ref.id === point.id && ref.text === point.fictionQuote).length !== 1) {

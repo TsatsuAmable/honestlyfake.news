@@ -484,3 +484,24 @@ test('the shared masthead uses a decorative line-drawn wink', () => {
     assert.doesNotMatch(tagline, /😉/, path);
   }
 });
+
+test('published cases expose a fair reading and a sourced way to challenge our take', () => {
+  for (const { slug, data } of cases.filter(({ data }) => data.editorial.status === 'approved')) {
+    const story = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
+    const review = data.readerReview;
+    assert.ok(review?.fairReading.length && review?.changeOurMind && review?.check.prompt, slug);
+    const validSources = [data.source.url, ...data.points.flatMap(point => point.evidence.map(part => part.url))];
+    assert.ok(validSources.includes(review.check.sourceUrl), slug);
+    const section = story.match(/<section[^>]*id="mistrust-editor"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    assert.ok(section, slug);
+    assert.match(section, /A fair reading/);
+    assert.match(section, /What would change our minds/);
+    assert.match(section, /Check it yourself/);
+    assert.match(section, /Report an error or request a reply/);
+    assert.ok(decode(section).includes(review.check.sourceUrl), slug);
+    assert.match(story, /href="#mistrust-editor"/);
+    const disclosure = story.match(/<p class="ai-disclosure"[^>]*>[\s\S]*?<\/p>/)?.[0] ?? '';
+    assert.doesNotMatch(disclosure, /generat\w+ the (?:image|illustration)|AI-generated (?:image|illustration)/i, slug);
+    if (data.aiDisclosure) assert.match(disclosure, /How this was made/);
+  }
+});

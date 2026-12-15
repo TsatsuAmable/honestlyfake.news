@@ -101,5 +101,18 @@
   "questions": [
     "Who signed, and who has to live with the settlement?",
     "What is guaranteed, and what is only permitted?"
-  ]
+  ],
+  "readerReview": {
+    "fairReading": [
+      {
+        "text": "The communiqué is about what the two governments agreed. Recognition of Mauritian sovereignty and the provisions for a trust fund and possible resettlement are real parts of the bargain. It is reasonable to report a diplomatic achievement without claiming that every Chagossian family can return or wanted the same settlement."
+      }
+    ],
+    "changeOurMind": "A binding guarantee giving displaced Chagossians an enforceable route to return would change our reading. Permission for Mauritius to put a programme in place is not the same guarantee.",
+    "check": {
+      "prompt": "Read the clause on resettlement. Does it give a family a right to return, permit a government to run a programme, or both?",
+      "sourceLabel": "Read the signed UK–Mauritius treaty",
+      "sourceUrl": "https://www.gov.uk/government/publications/ukmauritius-agreement-concerning-the-chagos-archipelago-including-diego-garcia-cs-mauritius-no12025"
+    }
+  }
 }

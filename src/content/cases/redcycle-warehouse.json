@@ -20,7 +20,7 @@
     "approvedBy": "Tsatsu Amable",
     "approvedAt": "2026-12-14T16:04:28Z"
   },
-  "aiDisclosure": "AI helped draft the satire and analysis and generated the illustration.",
+  "aiDisclosure": "AI helped draft the satire and analysis.",
   "paragraphs": [
     [
       {
@@ -83,16 +83,6 @@
   "questions": [
     "How much became usable material, how much became a finished product, and how much went to landfill?"
   ],
-  "interpretation": [
-    {
-      "label": "The fair reading",
-      "body": [
-        {
-          "text": "ABC did not explicitly say that all the plastic was recycled. Clearing the stockpiles was worth reporting. The distinction concerns the legacy stockpile, not whether the successor collection programme works."
-        }
-      ]
-    }
-  ],
   "illustration": {
     "path": "illustrations/redcycle-warehouse-editorial-v2.jpg",
     "width": 1440,
@@ -103,5 +93,18 @@
     "path": "social/redcycle-warehouse-editorial-v2-art.jpg",
     "alt": "Satirical illustration: a forklift loads a framed certificate while a bag of plastic waste sits untouched.",
     "artwork": true
+  },
+  "readerReview": {
+    "fairReading": [
+      {
+        "text": "ABC did not explicitly say that all the plastic was recycled. Clearing the stockpiles was worth reporting. The distinction concerns the legacy stockpile, not whether the successor collection programme works."
+      }
+    ],
+    "changeOurMind": "An audited final breakdown could tell us what happened to the material and narrow our uncertainty. If the original lead or an adjacent note clearly separated clearance, recycling and landfill, our criticism of the lead would be weaker.",
+    "check": {
+      "prompt": "Read the report’s stockpile progress graphic and its description of the outputs. Does 100% measure removal from warehouses or conversion into new products?",
+      "sourceLabel": "Check the SPSA progress report",
+      "sourceUrl": "https://spsa.au/wp-content/uploads/2026/11/July-September-2026-SPSA-Quarterly-Report.pdf#page=8"
+    }
   }
 }

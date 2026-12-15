@@ -46,6 +46,13 @@ export function makeConfig(repo, branch = 'main') {
           f('question', 'Evidence question'), text('context', 'Context'), text('assumption', 'Assumption'),
           text('take', 'Our take'), prose('evidence', 'Evidence'),
         ]),
+        group('readerReview', 'Mistrust the editor', [
+          prose('fairReading', 'A fair reading'),
+          text('changeOurMind', 'What would change our minds'),
+          group('check', 'Check it yourself', [
+            text('prompt', 'Reader check'), f('sourceLabel', 'Source link text'), f('sourceUrl', 'Existing evidence or original article URL'),
+          ]),
+        ], { required: false }),
         f('questions', 'Questions worth keeping', 'list', { min: 1 }),
         list('interpretation', 'Additional interpretation', [f('label', 'Heading'), prose('body', 'Prose')], { required: false, min: 0 }),
         f('tags', 'Themes', 'list', { min: 1 }), opt('regions', 'Regions', 'list'),
