@@ -1,34 +1,64 @@
 ---
 import type { Challenge } from '../lib/reader-challenges';
-interface Props { point: string; items: Challenge[]; demo: boolean; formUrl: string | null; }
-const { point, items, demo, formUrl } = Astro.props;
+
+interface Group {
+  point: string;
+  headline: string;
+  items: Challenge[];
+  demo: boolean;
+  formUrl: string | null;
+}
+interface Props { groups: Group[]; }
+const { groups } = Astro.props;
+const count = groups.reduce((sum, group) => sum + group.items.length, 0);
+const excerpt = (objection: string) => {
+  const chars = Array.from(objection);
+  if (chars.length <= 100) return objection;
+  const prefix = chars.slice(0, 98).join('').trimEnd();
+  const boundary = prefix.lastIndexOf(' ');
+  return (boundary > 72 ? prefix.slice(0, boundary) : prefix) + '…';
+};
 ---
-{(items.length > 0 || formUrl) && (
-  <details class="reader-challenges" id={`challenges-${point}`} data-challenge-demo={demo ? '' : undefined}>
-    <summary>{items.length ? `Reader challenges (${items.length})` : 'Challenge this comparison'}</summary>
-    <section class="challenge-pane" aria-label="Reader challenges">
-      {demo && <p class="challenge-example">Example only, not a reader submission</p>}
-      {items.length > 0 && (
-        <ol class="challenge-list" tabindex="0" aria-label="Published challenges">
-          {items.map(item => <li id={`objection-${item.id}`}>
-            <blockquote>{item.disputed}</blockquote>
-            <p><strong>Challenge:</strong> {item.objection}</p>
-            {item.source && <p><a href={item.source} rel="noreferrer">Source for the challenge</a></p>}
-            <p><strong>Our response:</strong> {item.reply}</p>
-          </li>)}
-        </ol>
-      )}
-      {formUrl && <p class="challenge-submit"><a href={formUrl} rel="noreferrer">{items.length ? 'Challenge this comparison' : 'Open the Google Form'}</a></p>}
-    </section>
+{groups.length > 0 && (
+  <details class="reader-challenges" id="reader-challenges" data-legacy-share-target><summary>{count ? `Reader challenges (${count})` : 'Reader challenges'}</summary>
+    <div class="challenge-pane">
+      {groups.map(({ point, headline, items, demo, formUrl }) => (
+        <div class="challenge-group" id={`challenges-${point}`} data-legacy-share-target data-challenge-demo={demo ? '' : undefined}>
+          <p class="challenge-reference">On <a href={`#share-${point}`}>{headline}</a></p>
+          {demo && <p class="challenge-example">Example only, not a reader submission</p>}
+          {items.length > 0 && (
+            <ol class="challenge-list" aria-label="Published challenges">
+              {items.map(item => <li>
+                <details class="challenge-comment" id={`objection-${item.id}`} data-legacy-share-target>
+                  <summary>{excerpt(item.objection)}</summary>
+                  <div class="challenge-reply">
+                    <blockquote>{item.disputed}</blockquote>
+                    <p><strong>Challenge:</strong>{' '}{item.objection}</p>
+                    {item.source && <p><a href={item.source} rel="noreferrer">Source for the challenge</a></p>}
+                    <p><strong>Our response:</strong>{' '}{item.reply}</p>
+                  </div>
+                </details>
+              </li>)}
+            </ol>
+          )}
+          {formUrl && <p class="challenge-submit"><a href={formUrl} rel="noreferrer">Send a private challenge</a>. Opens Google Forms. Please don’t include personal details.</p>}
+        </div>
+      ))}
+    </div>
   </details>
 )}
 <style>
-.reader-challenges{min-width:0;margin:.65rem 0 .85rem;font:.9rem/1.45 var(--sans)}
-.reader-challenges summary{cursor:pointer;width:fit-content;font-weight:750;padding:.4rem .65rem;border:1px solid var(--ink);background:var(--paper)}
-.challenge-pane{margin-top:.45rem;border:1px solid var(--ink);background:var(--paper);padding:.75rem;overflow-wrap:anywhere}
-.challenge-example{margin:0 0 .45rem;font-size:.8rem;font-weight:700}
-.challenge-list{max-height:min(22rem,60vh);overflow:auto;list-style:none;padding:0;margin:0}
-.challenge-list li+li{border-top:1px solid var(--border);margin-top:.7rem;padding-top:.7rem}
+.reader-challenges{min-width:0;margin:.85rem 0 .25rem;border-block-start:1px solid var(--border);font:.9rem/1.45 var(--sans)}
+.reader-challenges>summary,.challenge-comment>summary{cursor:pointer;min-height:44px;padding:.55rem .15rem;font-weight:750}
+.challenge-pane{padding:0 .15rem .5rem;overflow-wrap:anywhere}
+.challenge-group+.challenge-group{border-block-start:1px solid var(--border);margin-block-start:.7rem;padding-block-start:.65rem}
+.challenge-reference,.challenge-example{font-size:.83rem;margin:.15rem 0 .45rem}
+.challenge-example{color:var(--muted);font-weight:700}
+.challenge-list{list-style:none;padding:0;margin:0}
+.challenge-comment{border-block-end:1px solid var(--border)}
+.challenge-comment>summary{padding-inline:.55rem;background:var(--cream)}
+.challenge-reply{padding:.45rem .6rem .75rem}
 .challenge-list blockquote{margin:.25rem 0;border-inline-start:3px solid var(--red);padding-inline-start:.55rem;font-family:var(--serif)}
-.challenge-list p,.challenge-submit{margin:.45rem 0 0}
+.challenge-reply p,.challenge-submit{margin:.45rem 0 0}
+.challenge-submit a{font-weight:750}
 </style>

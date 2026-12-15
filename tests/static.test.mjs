@@ -323,7 +323,9 @@ test('the feedback pilot demo is scoped to one card and never ships in release',
   const count = [...html.matchAll(/data-challenge-demo(?=[\s=>])/g)].length;
   assert.equal(count, preview ? 1 : 0);
   if (preview) {
-    assert.match(html, /id="challenges-rescue"[^>]*><summary[^>]*>Reader challenges \(1\)<\/summary>/);
+    assert.match(html, /id="mistrust-editor"[\s\S]*?id="reader-challenges"[^>]*><summary[^>]*>Reader challenges \(1\)<\/summary>/);
+    assert.match(html, /id="challenges-rescue"[\s\S]*?<details[^>]*id="objection-preview-example"[^>]*>\s*<summary[^>]*>[^<]+<\/summary>/);
+    assert.doesNotMatch(html, /https:\/\/docs\.google\.com\/forms\//);
     assert.match(html, /Example only, not a reader submission/);
     assert.doesNotMatch(html, /id="challenges-mandate"/);
   }

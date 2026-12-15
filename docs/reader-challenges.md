@@ -1,6 +1,6 @@
 # Reader challenges: one-card pilot
 
-Preview the Venezuela article with `HFN_PREVIEW=1`. Expand **Compare the stories**, then **Reader challenges (1)** beneath the oil-sales comparison. The sample is clearly marked, never included in a normal release, and does not submit data.
+Preview the Venezuela article with `HFN_PREVIEW=1`. Open **Compare → Mistrust the editor → Reader challenges (1)**, then expand the comment header. Approved comments stay linked to the specific comparison, without widening or interrupting the comparison cards. The sample is clearly marked, never included in a normal release, and does not submit data.
 
 ## Connect the private inbox
 
