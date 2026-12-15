@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('the disclaimer illustration leaves both cards balanced and preserves the deep link', async ({page,isMobile}) => {
+test('the disclaimer illustration spans the cards and follows the requested reading order', async ({page,isMobile}) => {
   await page.goto('/disclaimer/#technically-true');
   const original = page.locator('#technically-true');
   const fiction = page.locator('#honestly-fake');
@@ -12,14 +12,17 @@ test('the disclaimer illustration leaves both cards balanced and preserves the d
   await expect.poll(() => art.evaluate(el => el.complete && el.naturalWidth > 0)).toBe(true);
   const [image,heading,first,second] = await Promise.all([art.boundingBox(),title.boundingBox(),fiction.boundingBox(),original.boundingBox()]);
   if (isMobile) {
-    expect(image.y).toBeGreaterThan(second.y + second.height);
-  } else {
-    expect(image.x).toBeGreaterThanOrEqual(heading.x + heading.width);
+    expect(image.y).toBeGreaterThan(heading.y + heading.height);
     expect(image.y + image.height).toBeLessThan(first.y);
+    expect(Math.abs(image.x - first.x)).toBeLessThan(1);
+    expect(Math.abs(image.width - first.width)).toBeLessThan(1);
+  } else {
+    expect(image.y).toBeGreaterThan(Math.max(first.y + first.height, second.y + second.height));
+    expect(Math.abs(image.x - first.x)).toBeLessThan(1);
+    expect(Math.abs(image.x + image.width - (second.x + second.width))).toBeLessThan(1);
     expect(Math.abs(first.y-second.y)).toBeLessThan(1);
     expect(Math.abs(first.height-second.height)).toBeLessThan(1);
   }
-  expect(image.width).toBeLessThanOrEqual(240);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   await expect(page).toHaveURL(/#technically-true$/);
 });

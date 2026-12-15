@@ -20,7 +20,7 @@ const art = import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'illustrations/techn
     <figure class="disclaimer-spot">
       <img src={art + '-360.webp'}
         srcset={art + '-360.webp 360w, ' + art + '-720.webp 720w'}
-        sizes="14rem"
+        sizes="(max-width: 49.5rem) calc(100vw - 2.5rem), 47rem"
         width="720" height="480" decoding="async"
         alt="A fact-checker scrutinises a tiny clipping while the rest of the newspaper unfolds out of sight." />
     </figure>
@@ -30,12 +30,11 @@ const art = import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'illustrations/techn
 
 
 <style>
-.disclaimer-spot{width:min(100%,14rem);margin:0 auto 1.4rem}
-.disclaimer-spot img{display:block;width:100%;height:auto;border:1px solid var(--border)}
-@media(width > 40rem){
-  .disclaimer-layout{display:grid;grid-template-columns:minmax(0,1fr) 14rem;column-gap:1.5rem}
-  .disclaimer-layout h1{grid-area:1/1;align-self:center;margin-bottom:0}
-  .disclaimer-spot{grid-area:1/2;margin:0}
-  .site-info-pair,.site-info-copy{grid-column:1/-1}
+.disclaimer-spot{width:100%;margin:0 0 1rem}
+.disclaimer-spot img{display:block;box-sizing:border-box;width:100%;height:auto;border:1px solid var(--border)}
+@media(max-width:40rem){
+  .disclaimer-layout{display:grid;grid-template-columns:minmax(0,1fr)}
+  .disclaimer-spot{grid-row:2;margin:.35rem 0 0}
+  .site-info-pair{margin-top:1rem}
 }
 </style>
