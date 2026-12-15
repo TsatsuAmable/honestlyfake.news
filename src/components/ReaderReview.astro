@@ -9,32 +9,53 @@ type Props = {
 const { review, preserveInterpretationLink } = Astro.props;
 ---
 <section class="reader-review" id="mistrust-editor" data-legacy-share-target aria-labelledby="reader-review-title">
-  {preserveInterpretationLink && <span id="interpretation" data-legacy-share-target></span>}
   <h3 id="reader-review-title">Mistrust the editor</h3>
-  <div class="reader-review-grid">
-    <div class="reader-fair">
-      <h4>A fair reading</h4>
-      <p><Inline parts={review.fairReading} /></p>
+  <details id="reader-review-details" open>
+    <summary>Mistrust the editor</summary>
+    {preserveInterpretationLink && <span id="interpretation" data-legacy-share-target></span>}
+    <div class="reader-review-grid">
+      <div class="reader-fair">
+        <h4>A fair reading</h4>
+        <p><Inline parts={review.fairReading} /></p>
+      </div>
+      <div class="reader-checks">
+        <h4>What would change our minds</h4>
+        <p>{review.changeOurMind}</p>
+        <h4>Check it yourself</h4>
+        <p>{review.check.prompt} <a href={review.check.sourceUrl}>{review.check.sourceLabel}</a></p>
+      </div>
     </div>
-    <div class="reader-checks">
-      <h4>What would change our minds</h4>
-      <p>{review.changeOurMind}</p>
-      <h4>Check it yourself</h4>
-      <p>{review.check.prompt} <a href={review.check.sourceUrl}>{review.check.sourceLabel}</a></p>
-    </div>
-  </div>
-  <p class="reader-review-corrections"><a href="https://github.com/TsatsuAmable/honestlyfake.news/issues">Report an error or request a reply</a>. Include the article link and the passage. This is a public tracker, so don’t post private information.</p>
+    <p class="reader-review-corrections"><a href="https://github.com/TsatsuAmable/honestlyfake.news/issues">Report an error or request a reply</a>. Include the article link and the passage. This is a public tracker, so don’t post private information.</p>
+  </details>
 </section>
+
+<script is:inline>
+  (() => {
+    const panel = document.getElementById('reader-review-details');
+    const wide = matchMedia('(min-width: 59rem)');
+    const linksToReview = () => location.hash === '#mistrust-editor' ||
+      (location.hash === '#interpretation' && panel.querySelector('#interpretation'));
+    const sync = () => { panel.open = wide.matches || !!linksToReview(); };
+    sync();
+    wide.addEventListener('change', sync);
+    addEventListener('hashchange', () => { if (linksToReview()) panel.open = true; });
+  })();
+</script>
 
 <style>
 .reader-review{margin:1.65rem 0 1.35rem;padding:1rem 0 0;border-block-start:2px solid var(--ink);overflow-wrap:anywhere}
-.reader-review h3{margin:0 0 .9rem;font:700 clamp(1.35rem,3.5vw,1.8rem)/1.15 var(--serif)}
+.reader-review h3,.reader-review summary{font:700 clamp(1.35rem,3.5vw,1.8rem)/1.15 var(--serif)}
+.reader-review h3{display:none;margin:0 0 .9rem}
+.reader-review summary{cursor:pointer;min-height:44px;padding:.35rem 0}
+.reader-review details[open]>summary{margin-bottom:.5rem}
 .reader-review-grid{display:grid;gap:.85rem;align-items:start}
 .reader-review h4{margin:0 0 .22rem;font:700 1rem/1.25 var(--sans)}
 .reader-review p{max-width:66ch;margin:.2rem 0 0;line-height:1.52}
 .reader-checks h4:not(:first-child){margin-top:.9rem}
 .reader-review p.reader-review-corrections{max-width:none;margin:.85rem 0 0;padding:.65rem 0 0;border-top:1px solid var(--border);font-size:.88rem}
 @media(min-width:59rem){
+  .reader-review h3{display:block}
+  .reader-review details[open]>summary{display:none}
   .reader-review-grid{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:clamp(1.4rem,4vw,3.2rem)}
   .reader-checks{border-inline-start:1px solid var(--border);padding-inline-start:clamp(1rem,3vw,2rem)}
 }
