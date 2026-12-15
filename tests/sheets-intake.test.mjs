@@ -1,0 +1,76 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { generateKeyPairSync, verify } from 'node:crypto';
+import { createSheetsSink } from '../intake/sheets-intake.mjs';
+
+const {privateKey,publicKey}=generateKeyPairSync('rsa',{modulusLength:2048});
+const creds={client_email:'test@fictional.iam.gserviceaccount.com',
+ private_key:privateKey.export({type:'pkcs8',format:'pem'}),private_key_id:'mock-key'};
+const sample={id:'abcdabcd-abcd-4abc-8abc-abcdabcdabcd',article:'venezuela',point:'rescue',
+ message:'=not-a-formula',source:'https://example.test/source',publicationConsent:false};
+const endpoint='https://oauth2.googleapis.com/token';
+function mockGoogle(){
+ const metadata=new Map(), writes=[];
+ let deny=false;
+ return {writes,disable:()=>{deny=true;},send:async(url,req)=>{
+   if(url===endpoint){
+     const assertion=req.body.get('assertion');
+     const [h,p,s]=assertion.split('.');
+     assert.equal(req.redirect,'error');
+     assert.ok(verify('RSA-SHA256',Buffer.from(h+'.'+p),publicKey,Buffer.from(s,'base64url')));
+     const claims=JSON.parse(Buffer.from(p,'base64url'));
+     assert.equal(claims.iss,creds.client_email);
+     assert.equal(claims.scope,'https://www.googleapis.com/auth/spreadsheets');
+     assert.equal(claims.aud,endpoint); assert.ok(!claims.sub);
+     assert.ok(claims.exp-claims.iat<=3600);
+     return Response.json({access_token:'synthetic',expires_in:3600});
+   }
+   assert.match(url,/^https:\/\/sheets\.googleapis\.com\/v4\/spreadsheets\/exampleSheet/);
+   assert.equal(req.headers.Authorization,'Bearer synthetic');
+   if(deny) return new Response('',{status:403});
+   if(url.endsWith(':batchUpdate')){
+     const {requests}=JSON.parse(req.body);
+     const m=requests[0].createDeveloperMetadata.developerMetadata;
+     if(metadata.has(m.metadataId)) return new Response('',{status:400});
+     const cells=requests[1].appendCells.rows[0].values;
+     assert.equal(requests[1].appendCells.sheetId,908);
+     assert.deepEqual(cells[4],{userEnteredValue:{stringValue:sample.message}});
+     assert.deepEqual(cells[6],{userEnteredValue:{boolValue:false}});
+     metadata.set(m.metadataId,m);writes.push(cells);
+     return Response.json({replies:[{createDeveloperMetadata:{developerMetadata:m}},{appendCells:{}}]});
+   }
+   const id=Number(url.split('/').at(-1));
+   return metadata.has(id)?Response.json(metadata.get(id)):new Response('',{status:404});
+ }};
+}
+
+test('an atomic Sheets write records literal text and repeats the receipt without duplicating the row',async()=>{
+ const google=mockGoogle();
+ const store=createSheetsSink({spreadsheet:'exampleSheet',tab:908,credentials:creds,send:google.send});
+ assert.deepEqual(await store(sample),{ok:true,id:sample.id});
+ assert.deepEqual(await store(sample),{ok:true,id:sample.id});
+ await assert.rejects(store({...sample,source:'https://elsewhere.test'}));
+ assert.equal(google.writes.length,1);
+});
+test('a permission denial does not yield a receipt',async()=>{
+ const google=mockGoogle();google.disable();
+ const store=createSheetsSink({spreadsheet:'exampleSheet',tab:908,credentials:creds,send:google.send});
+ await assert.rejects(store(sample));
+ assert.equal(google.writes.length,0);
+});
+
+test('the public handler uses only the configured account and never returns a credential',async()=>{
+ const {handleChallenge}=await import('../intake/challenge.mjs');
+ const google=mockGoogle();
+ const req=()=>new Request('https://honestlyfake.news/api/reader-challenges',{
+  method:'POST',headers:{Origin:'https://honestlyfake.news','Content-Type':'application/json','CF-Connecting-IP':'192.0.2.1'},
+  body:JSON.stringify({...sample,company:''})});
+ const env={SHEETS_MODE:'direct',SHEETS_SERVICE_ACCOUNT:JSON.stringify(creds),SHEETS_WORKBOOK_ID:'exampleSheet',
+  SHEETS_TAB_ID:'908',SHEETS_EXPECTED_EMAIL:creds.client_email,CHALLENGE_LIMIT:{limit:async()=>({success:true})}};
+ assert.equal((await handleChallenge(req(),{...env,SHEETS_EXPECTED_EMAIL:'other@example.test'},google.send)).status,503);
+ assert.equal(google.writes.length,0);
+ const res=await handleChallenge(req(),env,google.send);
+ assert.equal(res.status,201);
+ assert.deepEqual(await res.json(),{ok:true,id:sample.id});
+ assert.equal(google.writes.length,1);
+});
