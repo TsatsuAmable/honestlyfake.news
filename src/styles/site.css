@@ -60,6 +60,9 @@
 .brand-header-with-search .brand-voice .tag{flex:none;white-space:nowrap}
 .article-archive-search{display:inline-grid;place-items:center;min-width:44px;min-height:44px;flex:none}
 .article-archive-search:hover{color:var(--ink)}
+@media(min-width:56rem){
+  .brand-header-with-search .brand-voice{column-gap:1.65rem}
+}
 @media(max-width:34rem){
   .brand-header-with-search .brand-voice{width:100%;justify-content:space-between}
 }
