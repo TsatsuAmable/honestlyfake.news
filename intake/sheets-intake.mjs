@@ -21,7 +21,7 @@ export function createSheetsSink({spreadsheet,tab,credentials,send=fetch,clock=D
       iss:credentials.client_email,scope,aud:tokenEndpoint,iat:now,exp:now+3600
     });
     const sig=await crypto.subtle.sign('RSASSA-PKCS1-v1_5',key,utf8.encode(input));
-    const res=await send(tokenEndpoint,{method:'POST',redirect:'error',signal,
+    const res=await send(tokenEndpoint,{method:'POST',redirect:'manual',signal,
       body:new URLSearchParams({grant_type:'urn:ietf:params:oauth:grant-type:jwt-bearer',assertion:input+'.'+as64(new Uint8Array(sig))})});
     if(!res.ok) throw new Error('Inbox identity rejected');
     const token=await res.json();
@@ -31,8 +31,7 @@ export function createSheetsSink({spreadsheet,tab,credentials,send=fetch,clock=D
     return cachedToken.token;
   }
   return async function store(body){
-    const signal=AbortSignal.timeout(9000);
-    const headers={Authorization:'Bearer '+await bearer(signal),'Content-Type':'application/json'};
+    const headers={Authorization:'Bearer '+await bearer(AbortSignal.timeout(5000)),'Content-Type':'application/json'};
     const {id,article,point,message,source,publicationConsent}=body;
     const rawId=await crypto.subtle.digest('SHA-256',utf8.encode(id.toLowerCase()));
     const metadataId=new DataView(rawId).getUint32(0)%2147483646+1;
@@ -44,18 +43,24 @@ export function createSheetsSink({spreadsheet,tab,credentials,send=fetch,clock=D
       {appendCells:{sheetId:tab,rows:[{values:[new Date(clock()).toISOString(),id,article,point,message,source].map(textCell)
         .concat({userEnteredValue:{boolValue:publicationConsent}})}],fields:'userEnteredValue'}}
     ]};
-    const res=await send(sheetUrl+':batchUpdate',{method:'POST',headers,body:JSON.stringify(request),redirect:'error',signal});
-    if(res.ok){
-      const response=await res.json();
-      if(match(response.replies?.[0]?.createDeveloperMetadata?.developerMetadata)&&response.replies[1]?.appendCells){
+    // Never follow a redirect carrying credentials. 'manual' is also supported
+    // on Workers whose compatibility date predates redirect:'error'.
+    let res;
+    try {
+      res=await send(sheetUrl+':batchUpdate',{method:'POST',headers,body:JSON.stringify(request),
+        redirect:'manual',signal:AbortSignal.timeout(5000)});
+    } catch { /* A timed-out write might have succeeded; verify, never re-append. */ }
+    if(res?.ok){
+      const response=await res.json().catch(()=>null);
+      if(match(response?.replies?.[0]?.createDeveloperMetadata?.developerMetadata)&&response.replies[1]?.appendCells){
         return {ok:true,id};
       }
-    } else if(res.status!==400&&res.status!==409){
+    } else if(res&&res.status!==400&&res.status!==409&&res.status<500){
       throw new Error('Private inbox unavailable');
     }
     // The metadata key and row append are atomic. Verify the original payload, not
     // just the numeric metadata ID; its bounded address space can collide.
-    const existing=await send(sheetUrl+'/developerMetadata/'+metadataId,{headers,redirect:'error',signal});
+    const existing=await send(sheetUrl+'/developerMetadata/'+metadataId,{headers,redirect:'manual',signal:AbortSignal.timeout(5000)});
     if(!existing.ok||!match(await existing.json())) throw new Error('Private write unconfirmed');
     return {ok:true,id};
   };

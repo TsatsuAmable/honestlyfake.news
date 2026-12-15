@@ -52,7 +52,7 @@ const { article, point, preview, endpoint } = Astro.props;
         const result = await fetch(form.dataset.endpoint || '/api/reader-challenges', {
           method: 'POST', credentials: 'omit', headers: {'Content-Type':'application/json'},
           body: JSON.stringify({...fields, id: retryId, article: form.dataset.article, point: form.dataset.point, company: data.get('company')}),
-          signal: AbortSignal.timeout(12000)
+          signal: AbortSignal.timeout(18000)
         });
         if (result.status === 429) {
           status.textContent = 'Too many attempts. Wait a minute and try again.';

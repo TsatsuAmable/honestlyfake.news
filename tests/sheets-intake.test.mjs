@@ -16,7 +16,7 @@ function mockGoogle(){
    if(url===endpoint){
      const assertion=req.body.get('assertion');
      const [h,p,s]=assertion.split('.');
-     assert.equal(req.redirect,'error');
+     assert.equal(req.redirect,'manual');
      assert.ok(verify('RSA-SHA256',Buffer.from(h+'.'+p),publicKey,Buffer.from(s,'base64url')));
      const claims=JSON.parse(Buffer.from(p,'base64url'));
      assert.equal(claims.iss,creds.client_email);
@@ -27,6 +27,7 @@ function mockGoogle(){
    }
    assert.match(url,/^https:\/\/sheets\.googleapis\.com\/v4\/spreadsheets\/exampleSheet/);
    assert.equal(req.headers.Authorization,'Bearer synthetic');
+   assert.equal(req.redirect,'manual');
    if(deny) return new Response('',{status:403});
    if(url.endsWith(':batchUpdate')){
      const {requests}=JSON.parse(req.body);
@@ -73,4 +74,40 @@ test('the public handler uses only the configured account and never returns a cr
  assert.equal(res.status,201);
  assert.deepEqual(await res.json(),{ok:true,id:sample.id});
  assert.equal(google.writes.length,1);
+});
+
+
+test('an ambiguous write gets a fresh read budget and is never re-appended',async()=>{
+ const google=mockGoogle();
+ let postSignal, writes=0;
+ const send=async(url,req)=>{
+   if(url.endsWith(':batchUpdate')){
+     writes++;
+     postSignal=req.signal;
+     await google.send(url,req);
+     throw new DOMException('Simulated connection dropped after append','TimeoutError');
+   }
+   if(url.includes('/developerMetadata/')) assert.notEqual(req.signal,postSignal);
+   return google.send(url,req);
+ };
+ const store=createSheetsSink({spreadsheet:'exampleSheet',tab:908,credentials:creds,send});
+ assert.deepEqual(await store(sample),{ok:true,id:sample.id});
+ assert.equal(writes,1);
+ assert.equal(google.writes.length,1);
+});
+test('a redirect on a Google write is not followed or reported as a success',async()=>{
+ const google=mockGoogle();
+ let sends=0;
+ const send=async(url,req)=>{
+   sends++;
+   if(url.endsWith(':batchUpdate')){
+     assert.equal(req.redirect,'manual');
+     return new Response(null,{status:302,headers:{Location:'https://example.test/redirect'}});
+   }
+   return google.send(url,req);
+ };
+ const store=createSheetsSink({spreadsheet:'exampleSheet',tab:908,credentials:creds,send});
+ await assert.rejects(store(sample));
+ assert.equal(sends,2);
+ assert.equal(google.writes.length,0);
 });
