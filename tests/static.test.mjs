@@ -269,8 +269,8 @@ test('comparison rows keep matched quotes and related evidence together', () => 
       assert.match(row, /<h3><span>\d+\.<\/span>/);
       assert.match(row, new RegExp('id="evidence-' + id + '"'));
       assert.ok(row.includes(`href="#the-${id}"`));
-      assert.match(row, /class="quote-direction" aria-hidden="true">↑<\/span>/);
-      assert.match(row, /class="quote-direction" aria-hidden="true">↗<\/span>/);
+      assert.match(row, /In our story<svg class="quote-direction" aria-hidden="true"/);
+      assert.match(row, /Original source<svg class="quote-direction" aria-hidden="true"/);
       assert.ok(row.includes(`data-share="evidence-${id}"`));
     }
   }
