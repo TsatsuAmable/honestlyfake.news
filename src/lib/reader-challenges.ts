@@ -10,10 +10,13 @@ const approvedChallenge = z.object({
 }).strict();
 const intake = z.object({
   article: slug, point: slug,
-  formUrl: z.string().url().refine(value => {
+  enabled: z.boolean(),
+  endpoint: z.string().url().refine(value => {
     const url = new URL(value);
-    return url.origin === 'https://docs.google.com' && /^\/forms\/d\/e\/[\w-]+\/viewform$/.test(url.pathname);
-  }, 'Use the full prefilled Google Forms responder URL').nullable()
+    return url.protocol === 'https:' && !url.username && !url.password &&
+      url.pathname === '/api/reader-challenges' && !url.search && !url.hash;
+  }).nullable()
+
 }).strict().parse(config);
 
 const records = Object.entries(import.meta.glob('../data/reader-challenges/*.json', { eager: true, import: 'default' }))
@@ -39,7 +42,7 @@ export function challengesFor(article: string, point: string) {
   const pilot = article === intake.article && point === intake.point;
   const items: Challenge[] = records.filter(item => item.article === article && item.point === point);
   const demo = pilot && items.length === 0 && process.env.HFN_PREVIEW === '1';
-  return { items: demo ? [sample] : items, demo, formUrl: pilot ? intake.formUrl : null };
+  return { items: demo ? [sample] : items, demo, intake: pilot && (intake.enabled || process.env.HFN_PREVIEW === '1'), endpoint: intake.endpoint || '/api/reader-challenges', preview: process.env.HFN_PREVIEW === '1' };
 }
 
 export function validateChallengeTargets(cases: Map<string, Set<string>>) {

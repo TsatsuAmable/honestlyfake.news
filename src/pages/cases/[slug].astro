@@ -59,6 +59,9 @@ const { entry, recommendations } = Astro.props as {
   recommendations: { id: string; title: string; teaser: string; illustration?: CollectionEntry<'cases'>['data']['illustration'] }[];
 };
 const c = entry.data;
+const challengeGroups = c.points.map(point => ({
+  point: point.id, headline: point.headline, ...challengesFor(entry.id, point.id)
+})).filter(group => group.items.length || group.intake);
 const keySources = (keySourceSelections as Record<string, Record<string, { label: string; url: string }>>)[entry.id];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const illustration = (articleArt as Record<string, typeof c.illustration>)[entry.id] ?? c.illustration;
@@ -83,7 +86,7 @@ const meta = satireLabel + '. ' + c.summary;
 <div class="source"><p><strong>The original:</strong> <a href={c.source.url}>{c.source.title}</a></p><p class="note">{c.source.credit}</p><p><a href={c.source.url}>Read the full original at {c.source.publication} ↗</a></p>{c.readerReview && <p><a href="#mistrust-editor">Mistrust the editor ↓</a></p>}</div></div>
 <section class="comparison-section" id="investigate" data-legacy-share-target aria-labelledby="investigate-title">
 <div class="intro"><div class="pair-top"><h2 id="investigate-title">{c.comparisonHeading ?? 'What the framing suggests'}</h2></div></div>
-{c.points.map((p,i) => { const challenge = challengesFor(entry.id, p.id); const keySource = keySources?.[p.id]; return <div class="challenge-layout"><article id={`share-${p.id}`} class="pair comparison-row">
+{c.points.map((p,i) => { const keySource = keySources?.[p.id]; return <article id={`share-${p.id}`} class="pair comparison-row">
 <div class="pair-top comparison-heading"><h3><span>{i+1}.</span> {p.headline}</h3><Share target={`share-${p.id}`} kind="comparison" title={p.headline}/></div>
 <div class:list={['comic-duo', 'comparison-grid', { 'long-quotes': Math.max(p.fictionQuote.length, p.sourceQuote.length) > 100 }]}>
 <div class="panel fictional"><p class="label">Honestly fake</p><p><a class="quote-link" href={`#the-${p.id}`} aria-label={p.fictionQuote + ' — highlight this in our story'}><mark class="match">{p.fictionQuote}</mark><span class="quote-direction" aria-hidden="true">↑</span></a></p></div>
@@ -99,11 +102,9 @@ const meta = satireLabel + '. ' + c.summary;
 <details class="analysis-sources"><summary>The evidence</summary><p class="receipt"><Inline parts={p.evidence} /></p></details>
 </section>
 </div>
-</article>
-<ReaderChallenges point={p.id} {...challenge} />
-</div>; })}
+</article>; })}
 {reflection && <p class="comparison-reflection">{reflection}</p>}
-{c.readerReview && <ReaderReview review={c.readerReview} preserveInterpretationLink={!c.interpretation?.length} />}
+{c.readerReview && <ReaderReview review={c.readerReview} preserveInterpretationLink={!c.interpretation?.length}><ReaderChallenges groups={challengeGroups} article={entry.id} /></ReaderReview>}
 {c.interpretation?.length ? <details class="gate invest" id="interpretation" data-legacy-share-target><summary>Our reading, if you want it</summary><div class="intro section-gap"><div class="pair-top"><h3>Our reading</h3></div>{c.interpretation.map(p => <p><strong>{p.label}</strong> <Inline parts={p.body} /></p>)}</div></details> : null}
 <section class="toolkit" id="toolkit" data-legacy-share-target aria-labelledby="toolkit-title"><div class="pair-top"><h3 id="toolkit-title">Questions worth keeping</h3></div><ul>{c.questions.map(question => <li>{question}</li>)}</ul></section>
 </section></section></details></div></main>
@@ -151,10 +152,6 @@ const meta = satireLabel + '. ' + c.summary;
 .lead-illustration img{display:block;width:100%;height:auto;border:2px solid var(--ink)}
 .lead-illustration figcaption{color:var(--muted);font:.8rem/1.4 var(--sans);margin-top:.35rem}
 .comparison-reflection{max-width:65ch}
-.challenge-layout>.comparison-row{min-width:0}
-@media(min-width:76rem){
-  .challenge-layout:has(>.reader-challenges[open]){display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,25%);gap:1rem;align-items:start}
-}
 @media(min-width:59rem){
   .comparison-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.42fr);grid-template-rows:auto 1fr;grid-template-areas:"fiction original analysis" "note note analysis";gap:.8rem 1rem}
   .comparison-grid .label{min-height:0}

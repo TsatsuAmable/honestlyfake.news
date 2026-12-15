@@ -25,6 +25,7 @@ const { review, preserveInterpretationLink } = Astro.props;
         <p>{review.check.prompt} <a href={review.check.sourceUrl}>{review.check.sourceLabel}</a></p>
       </div>
     </div>
+    <slot />
     <p class="reader-review-corrections"><a href="https://github.com/TsatsuAmable/honestlyfake.news/issues">Report an error or request a reply</a>. Include the article link and the passage. This is a public tracker, so don’t post private information.</p>
   </details>
 </section>
@@ -34,7 +35,7 @@ const { review, preserveInterpretationLink } = Astro.props;
     const panel = document.getElementById('reader-review-details');
     const wide = matchMedia('(min-width: 59rem)');
     const linksToReview = () => location.hash === '#mistrust-editor' ||
-      (location.hash === '#interpretation' && panel.querySelector('#interpretation'));
+      panel.contains(document.getElementById(location.hash.slice(1)));
     const sync = () => { panel.open = wide.matches || !!linksToReview(); };
     sync();
     wide.addEventListener('change', sync);

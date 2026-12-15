@@ -1,5 +1,6 @@
 {
   "article": "venezuela",
   "point": "rescue",
-  "formUrl": null
+  "enabled": false,
+  "endpoint": null
 }
