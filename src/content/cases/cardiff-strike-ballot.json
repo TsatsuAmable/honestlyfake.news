@@ -1,0 +1,220 @@
+{
+  "editorial": {
+    "status": "approved",
+    "approvedBy": "Tsatsu Amable",
+    "approvedAt": "2026-12-16T13:10:53Z"
+  },
+  "title": "Cardiff Union Branch Asks HMRC to Lend It 25 Ballots",
+  "headline": [
+    {
+      "text": "Cardiff Union Branch Asks HMRC to Lend It 25 Ballots"
+    }
+  ],
+  "standfirst": "The national tally cleared 50%. The branch has asked where it can collect its share.",
+  "summary": "The national tally cleared 50%. The branch has asked where it can collect its share.",
+  "tags": [
+    "Public policy",
+    "Labour"
+  ],
+  "regions": [
+    "Europe"
+  ],
+  "order": 13,
+  "paragraphs": [
+    [
+      {
+        "text": "CARDIFF — A union branch preparing for a civil service strike asked an HMRC union branch on Thursday whether it could borrow 25 ballot papers from its surplus turnout."
+      }
+    ],
+    [
+      {
+        "text": "Members of the Cardiff branch had returned 300 ballots. The branch needed 325 to qualify. Its organiser had pencilled the branch in for Thursday’s strike. The spreadsheet from head office showed turnout above 50% nationally, so she asked whether the difference could be transferred.",
+        "id": "comparison"
+      }
+    ],
+    [
+      {
+        "text": "The HMRC branch offered to send a copy of its result. The organiser asked if it could send the last page, where the spare votes were."
+      }
+    ],
+    [
+      {
+        "text": "At five, she crossed Cardiff off the draft strike list. Head office sent another copy of the national total."
+      }
+    ]
+  ],
+  "reveal": "The loan request, characters, exchange and draft strike list are invented. The Cardiff scene is not a report about a real Companies House branch or an actual request to HMRC. The 25-paper shortfall is the arithmetic from the published Companies House ballot, not an allegation that anyone moved or attempted to move votes.",
+  "reflection": "A national turnout figure is not a mandate for every workplace.",
+  "source": {
+    "url": "https://www.independent.co.uk/news/uk/home-news/civil-servants-strike-vote-pay-b3096430.html",
+    "title": "Civil servants’ strike vote over pay",
+    "credit": "The Independent · 3 December 2026",
+    "publication": "The Independent"
+  },
+  "points": [
+    {
+      "id": "comparison",
+      "headline": "Where can the branch collect its extra votes?",
+      "fictionQuote": "Members of the Cardiff branch had returned 300 ballots. The branch needed 325 to qualify. Its organiser had pencilled the branch in for Thursday’s strike. The spreadsheet from head office showed turnout above 50% nationally, so she asked whether the difference could be transferred.",
+      "sourceUrl": "https://www.independent.co.uk/news/uk/home-news/civil-servants-strike-vote-pay-b3096430.html",
+      "sourceQuote": "clearing the statutory level",
+      "note": "A national turnout figure is not a mandate for every workplace.",
+      "question": "Where can the branch collect its extra votes?",
+      "context": "On 3 December 2026, The Independent’s report said turnout across the PCS campaign reached 50.66%, “clearing the statutory level”. The total describes participation across the campaign. It did not give each workplace a mandate. PCS published results by employer and said the call to strike applied only where a mandate had been secured. Companies House members did not clear the turnout threshold for this ballot. HMRC members did. The Independent’s follow-up of 7 December narrowed the scope by reporting pro-strike votes across 86 areas and naming HMRC and DWP among them.",
+      "assumption": "The number answers the practical question raised by the story.",
+      "take": "A national turnout figure is not a mandate for every workplace.",
+      "evidence": [
+        {
+          "text": "On 3 December 2026, "
+        },
+        {
+          "text": "The Independent’s report",
+          "url": "https://www.independent.co.uk/news/uk/home-news/civil-servants-strike-vote-pay-b3096430.html"
+        },
+        {
+          "text": " said turnout across the PCS campaign reached 50.66%, “clearing the statutory level”. The total describes participation across the campaign. It did not give each workplace a mandate. PCS "
+        },
+        {
+          "text": "published results by employer",
+          "url": "https://www.pcs.org.uk/BallotResults2026"
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "said the call to strike applied only where a mandate had been secured",
+          "url": "https://www.pcs.org.uk/StrikeFAQ"
+        },
+        {
+          "text": ". Companies House members did not clear the turnout threshold for this ballot. HMRC members did. The Independent’s "
+        },
+        {
+          "text": "follow-up of 7 December",
+          "url": "https://www.independent.co.uk/news/uk/home-news/civil-servants-union-strike-pay-working-conditions-b3098345.html"
+        },
+        {
+          "text": " narrowed the scope by reporting pro-strike votes across 86 areas and naming HMRC and DWP among them.\n\n## Compare\n\nThese are employer-wide PCS figures, not results for a Cardiff branch.\n\n- National tally: 50.66% overall turnout, according to "
+        },
+        {
+          "text": "PCS’s announcement",
+          "url": "https://www.pcs.org.uk/news-events/news/pcs-members-vote-overwhelmingly-strike-action-national-campaign"
+        },
+        {
+          "text": ". About 74% of those voting backed strike action; that's not 74% of everyone eligible.\n- Companies House: 300 ballots returned by 649 eligible members (46.22%). 210 of 294 valid strike votes were yes (71.43%). It needed 325 returned ballots to meet 50%, so was 25 short.\n- HMRC: 13,776 ballots returned by 26,323 eligible members (52.33%). 9,475 valid votes backed striking. Another employer’s turnout could not make up the gap at Companies House. "
+        },
+        {
+          "text": "PCS’s employer-by-employer figures",
+          "url": "https://www.pcs.org.uk/BallotResults2026"
+        },
+        {
+          "text": " list the two separately."
+        },
+        {
+          "text": "\n\nthe same total can help the union show the government broad support and tell a member very little about whether their own workplace is covered. The people with the strongest support among those who voted are not necessarily the ones whose local vote cleared the turnout rule. We did not find evidence that anyone mistook this article for advice or acted on it."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    "Where can the branch collect its extra votes?",
+    "Read the employer-level ballot table. Which units actually cleared the threshold?"
+  ],
+  "interpretation": [
+    {
+      "label": "What the records show",
+      "body": [
+        {
+          "text": "On 3 December 2026, "
+        },
+        {
+          "text": "The Independent’s report",
+          "url": "https://www.independent.co.uk/news/uk/home-news/civil-servants-strike-vote-pay-b3096430.html"
+        },
+        {
+          "text": " said turnout across the PCS campaign reached 50.66%, “clearing the statutory level”. The total describes participation across the campaign. It did not give each workplace a mandate. PCS "
+        },
+        {
+          "text": "published results by employer",
+          "url": "https://www.pcs.org.uk/BallotResults2026"
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "said the call to strike applied only where a mandate had been secured",
+          "url": "https://www.pcs.org.uk/StrikeFAQ"
+        },
+        {
+          "text": ". Companies House members did not clear the turnout threshold for this ballot. HMRC members did. The Independent’s "
+        },
+        {
+          "text": "follow-up of 7 December",
+          "url": "https://www.independent.co.uk/news/uk/home-news/civil-servants-union-strike-pay-working-conditions-b3098345.html"
+        },
+        {
+          "text": " narrowed the scope by reporting pro-strike votes across 86 areas and naming HMRC and DWP among them.\n\n## Compare\n\nThese are employer-wide PCS figures, not results for a Cardiff branch.\n\n- National tally: 50.66% overall turnout, according to "
+        },
+        {
+          "text": "PCS’s announcement",
+          "url": "https://www.pcs.org.uk/news-events/news/pcs-members-vote-overwhelmingly-strike-action-national-campaign"
+        },
+        {
+          "text": ". About 74% of those voting backed strike action; that's not 74% of everyone eligible.\n- Companies House: 300 ballots returned by 649 eligible members (46.22%). 210 of 294 valid strike votes were yes (71.43%). It needed 325 returned ballots to meet 50%, so was 25 short.\n- HMRC: 13,776 ballots returned by 26,323 eligible members (52.33%). 9,475 valid votes backed striking. Another employer’s turnout could not make up the gap at Companies House. "
+        },
+        {
+          "text": "PCS’s employer-by-employer figures",
+          "url": "https://www.pcs.org.uk/BallotResults2026"
+        },
+        {
+          "text": " list the two separately."
+        }
+      ]
+    },
+    {
+      "label": "What the comparison can and cannot show",
+      "body": [
+        {
+          "text": "the same total can help the union show the government broad support and tell a member very little about whether their own workplace is covered. The people with the strongest support among those who voted are not necessarily the ones whose local vote cleared the turnout rule. We did not find evidence that anyone mistook this article for advice or acted on it."
+        }
+      ]
+    }
+  ],
+  "readerReview": {
+    "fairReading": [
+      {
+        "text": "The fair reading is that the national figure measures the strength of a pay campaign, not clearance to strike at every office. The article never says all 135 employers qualified, and PCS’s release links to the local results. The problem is the jump from a national participation figure to “clearing the statutory level” without saying that the operative check is local in this campaign. "
+      },
+      {
+        "text": "Section 226 of the 1992 Act",
+        "url": "https://www.legislation.gov.uk/ukpga/1992/52/section/226/2026-10-30"
+      },
+      {
+        "text": " and the "
+      },
+      {
+        "text": "industrial action code",
+        "url": "https://assets.publishing.service.gov.uk/media/69a8534c5fc94cfb71958f95/code-of-practice-on-industrial-action-ballots-and-notice-to-employers.pdf#page=12"
+      },
+      {
+        "text": " describe the 50% rule for eligible voters. This campaign used separate bargaining-unit ballots. PCS also says members in units that missed the threshold could still support picket lines outside working hours. That is not a claim that *every* British industrial action ballot must be structured this way; PCS separately notes Northern Ireland’s rules. A turnout pass is also not the whole legal test."
+      }
+    ],
+    "changeOurMind": "A campaign-wide aggregate would be the right test if this had been a single aggregated ballot. The published employer breakdown and campaign FAQ say otherwise for this ballot.",
+    "check": {
+      "prompt": "Read the employer-level ballot table. Which units actually cleared the threshold?",
+      "sourceLabel": "Check the source",
+      "sourceUrl": "https://www.pcs.org.uk/BallotResults2026"
+    }
+  },
+  "illustration": {
+    "path": "illustrations/cardiff-strike-ballot.jpg",
+    "width": 1200,
+    "height": 800,
+    "alt": "Two ballot boxes with a little bridge balancing one folded ballot."
+  },
+  "shareImage": {
+    "path": "social/cardiff-strike-ballot-art.jpg",
+    "alt": "Two ballot boxes with a little bridge balancing one folded ballot.",
+    "artwork": true
+  }
+}

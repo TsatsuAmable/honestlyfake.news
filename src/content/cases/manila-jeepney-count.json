@@ -1,0 +1,167 @@
+{
+  "editorial": {
+    "status": "approved",
+    "approvedBy": "Tsatsu Amable",
+    "approvedAt": "2026-12-16T13:10:53Z"
+  },
+  "title": "Manila tells stranded commuter her jeepney is on the spreadsheet",
+  "headline": [
+    {
+      "text": "Manila tells stranded commuter her jeepney is on the spreadsheet"
+    }
+  ],
+  "standfirst": "An early-shift worker has been advised to allow extra time for the figure to arrive.",
+  "summary": "An early-shift worker has been advised to allow extra time for the figure to arrive.",
+  "tags": [
+    "Public policy",
+    "Statistics"
+  ],
+  "regions": [
+    "Asia"
+  ],
+  "order": 15,
+  "paragraphs": [
+    [
+      {
+        "text": "MANILA — A worker waiting for a jeepney in Malate was told on Thursday that the city had enough vehicles overall and that hers was likely among them."
+      }
+    ],
+    [
+      {
+        "text": "She asked whether the next one would stop near the hospital. The dispatcher said the dashboard did not go down to that level of detail.",
+        "id": "comparison"
+      }
+    ],
+    [
+      {
+        "text": "A jeepney then passed on the main road. The dispatcher entered it as further evidence that she could get to work. She asked where it was going. He said the city did not want to speculate."
+      }
+    ]
+  ],
+  "reveal": "The following are invented: the worker, hospital journey, dispatcher, dashboard and dialogue. Malate is a real place. No claim is made about a particular hospital route, actual dispatcher, document, deliberate deception or permanent service loss.",
+  "reflection": "An administrative milestone is not a service guarantee.",
+  "source": {
+    "url": "https://www.philstar.com/pilipino-star-ngayon/metro/2024/01/16/2326059/97-porsyento-ng-jeep-sa-metro-manila-na-consolidate-na-ltfrb/amp/",
+    "title": "97 porsyento ng jeep sa Metro Manila, na-consolidate na – LTFRB",
+    "credit": "Pilipino Star Ngayon · 16 January 2024",
+    "publication": "Pilipino Star Ngayon"
+  },
+  "points": [
+    {
+      "id": "comparison",
+      "headline": "Does the figure tell you whether you can get there?",
+      "fictionQuote": "She asked whether the next one would stop near the hospital. The dispatcher said the dashboard did not go down to that level of detail.",
+      "sourceUrl": "https://www.philstar.com/pilipino-star-ngayon/metro/2024/01/16/2326059/97-porsyento-ng-jeep-sa-metro-manila-na-consolidate-na-ltfrb/amp/",
+      "sourceQuote": "97.18%",
+      "note": "An administrative milestone is not a service guarantee.",
+      "question": "Does the figure tell you whether you can get there?",
+      "context": "Pilipino Star Ngayon, 16 January 2024 led with the regulator’s assurance that Metro Manila would have enough public transport and put the 97.18% figure alongside it. The figure applied to public utility jeepneys registered in 2023 in Metro Manila. It described consolidation: operators joining together under the programme. It did not measure where or how often vehicles would run, or whether they would carry a particular passenger to work.",
+      "assumption": "The number answers the practical question raised by the story.",
+      "take": "An administrative milestone is not a service guarantee.",
+      "evidence": [
+        {
+          "text": "Pilipino Star Ngayon, 16 January 2024",
+          "url": "https://www.philstar.com/pilipino-star-ngayon/metro/2024/01/16/2326059/97-porsyento-ng-jeep-sa-metro-manila-na-consolidate-na-ltfrb/amp/"
+        },
+        {
+          "text": " led with the regulator’s assurance that Metro Manila would have enough public transport and put the 97.18% figure alongside it. The figure applied to public utility jeepneys registered in 2023 in Metro Manila. It described consolidation: operators joining together under the programme. It did not measure where or how often vehicles would run, or whether they would carry a particular passenger to work."
+        },
+        {
+          "text": "\n\n- The route-level picture: Four days later, "
+        },
+        {
+          "text": "The Philippine Star",
+          "url": "https://www.philstar.com/headlines/2024/01/20/2327165/313-metro-routes-still-lack-consolidated-puv-service"
+        },
+        {
+          "text": " reported regulator data showing 313 routes in the capital region lacked a consolidated transport entity. That is not 313 routes closed or 313 routes without alternatives. The regional director argued that vehicles on overlapping main roads could pick up affected passengers.\n- What people actually faced: After a deadline extension, enforcement began on 16 May. "
+        },
+        {
+          "text": "The state-run Philippine News Agency",
+          "url": "https://www.pna.gov.ph/articles/1224868"
+        },
+        {
+          "text": " reported the start and the regulator’s possible penalties. "
+        },
+        {
+          "text": "Philstar’s reporting that day",
+          "url": "https://qa.philstar.com/headlines/2024/05/16/2355617/massacre-livelihood-impounding-p50k-fine-unconsolidated-jeeps-begin/amp/"
+        },
+        {
+          "text": " described some stranded passengers and showed a scene in Malate. That does not establish how widespread or lasting the problem was, or that those passengers used any of the 313 January routes.\n- Fair reading: The January story made clear the figure was the regulator’s and went beyond the percentage: it reported route mapping, other modes and contingency plans. It did not assert that every route would stay open. Consolidation may help coordinate service, and some overlapping routes may have been adequate substitutes. The point is narrower: a fleet-wide administrative milestone does not by itself substantiate rider access.\n- What would change this reading? Route-by-route evidence showing that replacement journeys from the same neighbourhoods served the relevant stops, departure times and rider needs at comparable cost. The metric may be useful to programme managers. If it is treated as a service guarantee, it can reward paperwork progress while leaving missed connections invisible."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    "Does the figure tell you whether you can get there?",
+    "Does the January article measure whether a passenger can make the same trip at the same time and cost?"
+  ],
+  "interpretation": [
+    {
+      "label": "What the records show",
+      "body": [
+        {
+          "text": "Pilipino Star Ngayon, 16 January 2024",
+          "url": "https://www.philstar.com/pilipino-star-ngayon/metro/2024/01/16/2326059/97-porsyento-ng-jeep-sa-metro-manila-na-consolidate-na-ltfrb/amp/"
+        },
+        {
+          "text": " led with the regulator’s assurance that Metro Manila would have enough public transport and put the 97.18% figure alongside it. The figure applied to public utility jeepneys registered in 2023 in Metro Manila. It described consolidation: operators joining together under the programme. It did not measure where or how often vehicles would run, or whether they would carry a particular passenger to work."
+        }
+      ]
+    },
+    {
+      "label": "What the comparison can and cannot show",
+      "body": [
+        {
+          "text": "- The route-level picture: Four days later, "
+        },
+        {
+          "text": "The Philippine Star",
+          "url": "https://www.philstar.com/headlines/2024/01/20/2327165/313-metro-routes-still-lack-consolidated-puv-service"
+        },
+        {
+          "text": " reported regulator data showing 313 routes in the capital region lacked a consolidated transport entity. That is not 313 routes closed or 313 routes without alternatives. The regional director argued that vehicles on overlapping main roads could pick up affected passengers.\n- What people actually faced: After a deadline extension, enforcement began on 16 May. "
+        },
+        {
+          "text": "The state-run Philippine News Agency",
+          "url": "https://www.pna.gov.ph/articles/1224868"
+        },
+        {
+          "text": " reported the start and the regulator’s possible penalties. "
+        },
+        {
+          "text": "Philstar’s reporting that day",
+          "url": "https://qa.philstar.com/headlines/2024/05/16/2355617/massacre-livelihood-impounding-p50k-fine-unconsolidated-jeeps-begin/amp/"
+        },
+        {
+          "text": " described some stranded passengers and showed a scene in Malate. That does not establish how widespread or lasting the problem was, or that those passengers used any of the 313 January routes.\n- Fair reading: The January story made clear the figure was the regulator’s and went beyond the percentage: it reported route mapping, other modes and contingency plans. It did not assert that every route would stay open. Consolidation may help coordinate service, and some overlapping routes may have been adequate substitutes. The point is narrower: a fleet-wide administrative milestone does not by itself substantiate rider access.\n- What would change this reading? Route-by-route evidence showing that replacement journeys from the same neighbourhoods served the relevant stops, departure times and rider needs at comparable cost. The metric may be useful to programme managers. If it is treated as a service guarantee, it can reward paperwork progress while leaving missed connections invisible."
+        }
+      ]
+    }
+  ],
+  "readerReview": {
+    "fairReading": [
+      {
+        "text": "The January story made clear the figure was the regulator’s and went beyond the percentage: it reported route mapping, other modes and contingency plans. It did not assert that every route would stay open. Consolidation may help coordinate service, and some overlapping routes may have been adequate substitutes. The point is narrower: a fleet-wide administrative milestone does not by itself substantiate rider access."
+      }
+    ],
+    "changeOurMind": "Route-by-route evidence showing that replacement journeys from the same neighbourhoods served the relevant stops, departure times and rider needs at comparable cost.",
+    "check": {
+      "prompt": "Does the January article measure whether a passenger can make the same trip at the same time and cost?",
+      "sourceLabel": "Check the source",
+      "sourceUrl": "https://www.philstar.com/pilipino-star-ngayon/metro/2024/01/16/2326059/97-porsyento-ng-jeep-sa-metro-manila-na-consolidate-na-ltfrb/amp/"
+    }
+  },
+  "illustration": {
+    "path": "illustrations/manila-jeepney-count.jpg",
+    "width": 1200,
+    "height": 800,
+    "alt": "A Philippine jeepney parked inside a cell on a paper spreadsheet."
+  },
+  "shareImage": {
+    "path": "social/manila-jeepney-count-art.jpg",
+    "alt": "A Philippine jeepney parked inside a cell on a paper spreadsheet.",
+    "artwork": true
+  }
+}
