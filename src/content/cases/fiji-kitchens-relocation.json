@@ -1,0 +1,201 @@
+{
+  "editorial": {
+    "status": "approved",
+    "approvedBy": "Tsatsu Amable",
+    "approvedAt": "2026-12-17T21:47:51Z"
+  },
+  "title": "Fiji hands over houses, leaves room for kitchens",
+  "headline": [
+    {
+      "text": "Fiji hands over houses, leaves room for kitchens"
+    }
+  ],
+  "standfirst": "The doors have keys. The kettle will have to wait.",
+  "summary": "The doors have keys. The kettle will have to wait.",
+  "tags": [
+    "Climate",
+    "Public policy"
+  ],
+  "regions": [
+    "Oceania"
+  ],
+  "order": 16.3,
+  "paragraphs": [
+    [
+      {
+        "text": "VUNIDOGOLOA, FIJI — At the handover, a resident asked which key opened the kitchen. The clerk explained that all the keys opened parts of the house the project had built.",
+        "id": "comparison"
+      }
+    ],
+    [
+      {
+        "text": "She put the kettle back in the box marked UNPACK FIRST."
+      }
+    ]
+  ],
+  "reveal": "The clerk, resident, handover exchange, keys and kettle are invented; the relocation and reported missing kitchens are real.",
+  "reflection": "The move was real. Residents still had to build some of what made it livable.",
+  "source": {
+    "url": "https://www.fijitimes.com.fj/villagers-relocated/",
+    "title": "Villagers relocated",
+    "credit": "The Fiji Times · 2 July 2015 and 3 September 2026",
+    "publication": "The Fiji Times"
+  },
+  "points": [
+    {
+      "id": "comparison",
+      "headline": "What counted as finished when the village moved?",
+      "fictionQuote": "VUNIDOGOLOA, FIJI — At the handover, a resident asked which key opened the kitchen. The clerk explained that all the keys opened parts of the house the project had built.",
+      "sourceUrl": "https://www.fijitimes.com.fj/villagers-relocated/",
+      "sourceQuote": "successful relocation",
+      "note": "The move was real. Residents still had to build some of what made it livable.",
+      "question": "What counted as finished when the village moved?",
+      "context": "Fiji’s Auditor-General recorded the full relocation as completed in 2014. The same audit lists the missing kitchens as a lesson from earlier reporting. In Parliament on 28 September 2026, the Public Accounts Committee chair relayed what villagers told the committee: the project was still incomplete, and they were waiting for properly built roads and other facilities.",
+      "assumption": "A completed move means households received everything needed to settle.",
+      "take": "The move was real. Residents still had to build some of what made it livable.",
+      "evidence": [
+        {
+          "text": "Vunidogoloa moved inland in 2014. At the old coastal site, seawater regularly reached people’s doorsteps, the village headman later told "
+        },
+        {
+          "text": "The Fiji Times",
+          "url": "https://www.fijitimes.com.fj/homes-lacked-basic-facility/"
+        },
+        {
+          "text": ". The move was real, and so was the improvement residents reported. In "
+        },
+        {
+          "text": "July 2015",
+          "url": "https://www.fijitimes.com.fj/villagers-relocated/"
+        },
+        {
+          "text": ", the paper called it a successful relocation. The headman said children could now attend school daily and families had started businesses. He also said not everything had gone as expected.\n\nIn September 2026, "
+        },
+        {
+          "text": "the same paper reported",
+          "url": "https://www.fijitimes.com.fj/homes-lacked-basic-facility/"
+        },
+        {
+          "text": " that villagers had built their own kitchens and that some houses lacked proper toilets at the time of the move. The handover exchange, the keys and the kettle are fictional.\n\nFiji’s "
+        },
+        {
+          "text": "Auditor-General recorded the full relocation as completed in 2014",
+          "url": "https://www.parliament.gov.fj/wp-content/uploads/2025/08/98Report-of-the-Auditor-General-of-the-Republic-of-Fiji-%E2%80%93-Performance-Audit-on-Implementation-of-Climate-Change-Adaptation-Actions-in-Fiji.pdf#page=40"
+        },
+        {
+          "text": ". The same audit "
+        },
+        {
+          "text": "lists the missing kitchens as a lesson from earlier reporting",
+          "url": "https://www.parliament.gov.fj/wp-content/uploads/2025/08/98Report-of-the-Auditor-General-of-the-Republic-of-Fiji-%E2%80%93-Performance-Audit-on-Implementation-of-Climate-Change-Adaptation-Actions-in-Fiji.pdf#page=43"
+        },
+        {
+          "text": ". In "
+        },
+        {
+          "text": "Parliament on 28 September 2026",
+          "url": "https://www.parliament.gov.fj/wp-content/uploads/2026/10/Daily-Hansard-Monday-28th-September-2026.pdf#page=61"
+        },
+        {
+          "text": ", the Public Accounts Committee chair relayed what villagers told the committee: the project was still incomplete, and they were waiting for properly built roads and other facilities.\n\nThe village had moved. That wasn’t the same as finishing the project. Which date you use depends on what you count: people moving into houses, or people moving into a place where they can carry on living."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    "What counted as finished when the village moved?",
+    "What would a plausible restart plan show about how much loss an earlier tariff decision could have avoided?"
+  ],
+  "interpretation": [
+    {
+      "label": "Technically true",
+      "body": [
+        {
+          "text": "Vunidogoloa moved inland in 2014. At the old coastal site, seawater regularly reached people’s doorsteps, the village headman later told "
+        },
+        {
+          "text": "The Fiji Times",
+          "url": "https://www.fijitimes.com.fj/homes-lacked-basic-facility/"
+        },
+        {
+          "text": ". The move was real, and so was the improvement residents reported. In "
+        },
+        {
+          "text": "July 2015",
+          "url": "https://www.fijitimes.com.fj/villagers-relocated/"
+        },
+        {
+          "text": ", the paper called it a successful relocation. The headman said children could now attend school daily and families had started businesses. He also said not everything had gone as expected.\n\nIn September 2026, "
+        },
+        {
+          "text": "the same paper reported",
+          "url": "https://www.fijitimes.com.fj/homes-lacked-basic-facility/"
+        },
+        {
+          "text": " that villagers had built their own kitchens and that some houses lacked proper toilets at the time of the move. The handover exchange, the keys and the kettle are fictional."
+        }
+      ]
+    },
+    {
+      "label": "What the comparison shows",
+      "body": [
+        {
+          "text": "Fiji’s "
+        },
+        {
+          "text": "Auditor-General recorded the full relocation as completed in 2014",
+          "url": "https://www.parliament.gov.fj/wp-content/uploads/2025/08/98Report-of-the-Auditor-General-of-the-Republic-of-Fiji-%E2%80%93-Performance-Audit-on-Implementation-of-Climate-Change-Adaptation-Actions-in-Fiji.pdf#page=40"
+        },
+        {
+          "text": ". The same audit "
+        },
+        {
+          "text": "lists the missing kitchens as a lesson from earlier reporting",
+          "url": "https://www.parliament.gov.fj/wp-content/uploads/2025/08/98Report-of-the-Auditor-General-of-the-Republic-of-Fiji-%E2%80%93-Performance-Audit-on-Implementation-of-Climate-Change-Adaptation-Actions-in-Fiji.pdf#page=43"
+        },
+        {
+          "text": ". In "
+        },
+        {
+          "text": "Parliament on 28 September 2026",
+          "url": "https://www.parliament.gov.fj/wp-content/uploads/2026/10/Daily-Hansard-Monday-28th-September-2026.pdf#page=61"
+        },
+        {
+          "text": ", the Public Accounts Committee chair relayed what villagers told the committee: the project was still incomplete, and they were waiting for properly built roads and other facilities.\n\nThe village had moved. That wasn’t the same as finishing the project. Which date you use depends on what you count: people moving into houses, or people moving into a place where they can carry on living."
+        }
+      ]
+    }
+  ],
+  "readerReview": {
+    "fairReading": [
+      {
+        "text": "Moving people away from repeated coastal flooding was a success on its own terms. The 2015 report didn’t say the move solved everything. The auditor didn’t certify that the houses had everything residents needed. The relocation’s benefits stand alongside the costs residents took on themselves. Fiji adopted "
+      },
+      {
+        "text": "new relocation procedures in 2023",
+        "url": "https://fijiclimatechangeportal.gov.fj/wp-content/uploads/2023/04/Standard-Operating-Procedures-for-Planned-Relocation-in-the-Republic-of-Fiji-1.pdf#page=19"
+      },
+      {
+        "text": " that put livelihoods and residents’ needs at the centre; they weren’t the rules in 2014. This case doesn’t tell us how the newer procedures are working elsewhere."
+      }
+    ],
+    "changeOurMind": "Evidence that the kitchens were outside the agreed scope, and records showing who built and paid for them, would narrow this reading.",
+    "check": {
+      "prompt": "What counted as finished when the village moved?",
+      "sourceLabel": "Check the source",
+      "sourceUrl": "https://www.fijitimes.com.fj/homes-lacked-basic-facility/"
+    }
+  },
+  "aiDisclosure": "AI assisted with drafting and editorial checks.",
+  "illustration": {
+    "path": "illustrations/fiji-kitchens-relocation.jpg",
+    "width": 1200,
+    "height": 800,
+    "alt": "Ink illustration of a kettle waiting on a doormat beside a front door."
+  },
+  "shareImage": {
+    "path": "social/fiji-kitchens-relocation-art.jpg",
+    "alt": "Ink illustration of a kettle waiting on a doormat beside a front door.",
+    "artwork": true
+  }
+}
