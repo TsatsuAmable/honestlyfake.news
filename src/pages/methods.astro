@@ -1,11 +1,20 @@
 ---
 import Site from '../layouts/Site.astro';
+import { getEntry } from 'astro:content';
+import audit from '../../public/methods/geneva-tariffs-2025.json';
 import pilot from '../../public/methods/cuba-fuel-pilot.json';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const [us, joint] = audit.searches[0].results;
+const [china, chineseJoint] = audit.searches[3].results;
 const eligible = pilot.rows.filter(row => row.decision === 'eligible');
 const noFindings = eligible.filter(row => row.result === 'no-supported-finding');
 const drafts = eligible.filter(row => row.result === 'draft-finding');
+const havana = await getEntry('cases', 'cuba-tariff-order');
+if (havana?.data.editorial.status !== 'approved' || !drafts.some(row => row.url === havana.data.source.url)) {
+  throw new Error('Reconcile the published Havana case with its original screening record.');
+}
+const havanaUrl = base + 'cases/' + havana.id + '/';
 const repo = 'https://github.com/TsatsuAmable/honestlyfake.news';
 ---
 <Site title="How we choose and check stories | HonestlyFake.news" description="Our rules for choosing stories, testing their framing and recording what didn't make the cut.">
@@ -14,7 +23,7 @@ const repo = 'https://github.com/TsatsuAmable/honestlyfake.news';
     <p class="label">Our method · v0.2</p>
     <h1>How we choose and check stories</h1>
     <p>We have a point of view. That’s all the more reason to show you what we looked at, what we passed over, and what could prove us wrong.</p>
-    <nav aria-label="On this page"><a href="#selection">What gets looked at</a><a href="#consistency">Consistency</a><a href="#critique">How we test it</a><a href="#evidence-before-fiction">Satire and evidence</a><a href="#fiction-in-shares">Sharing</a><a href="#cuba-pilot">See a run</a></nav>
+    <nav aria-label="On this page"><a href="#selection">What gets looked at</a><a href="#consistency">Consistency</a><a href="#geneva">US and China</a><a href="#critique">How we test it</a><a href="#evidence-before-fiction">Satire and evidence</a><a href="#fiction-in-shares">Sharing</a><a href="#cuba-pilot">See a run</a></nav>
   </header>
   <section id="selection">
     <h2>What gets looked at</h2>
@@ -27,7 +36,21 @@ const repo = 'https://github.com/TsatsuAmable/honestlyfake.news';
   <section id="consistency">
     <h2>Do we apply the same test?</h2>
     <p>We have not yet demonstrated that we apply the same standards across political targets. A wider map of newsrooms helps us find different stories, but it does not answer that question.</p>
-    <p>For a comparison audit, we will fix the claim types, date window, sources and matching rules before looking at the results. We will test coverage that favours different governments or institutions, including ones our own viewpoint might give a pass. We will report what we considered, where cases were not comparable, and where no critique held up. The Cuba log below is a topical pilot, not that audit.</p>
+    <p>For each comparison we record the claim, dates, sources, matching rules and what would defeat the criticism before searching. We keep unsuccessful searches and cases where the criticism fails.</p>
+  </section>
+  <section id="geneva">
+    <h2>Who gave ground in Geneva?</h2>
+    <p><strong>21 December 2026 · Both governments described their own concessions.</strong> We checked two official accounts of the 12 May 2025 tariff agreement. We asked whether each government told readers what it gave up. We counted an answer anywhere in the text, even when it came well below the headline.</p>
+    <p>The <a href={us.url}>White House</a> credits President Trump and leads with Chinese concessions. It also spells out the US reduction. <a href={china.url}>China’s Ministry of Commerce</a> opens with the joint talks and later defends China’s response to US tariffs. The paragraph beginning <span lang="zh">美方承诺</span> describes both sides’ reductions.</p>
+    <p>The joint statement in <a href={joint.url}>English</a> and <a href={chineseJoint.url} lang="zh">中文</a> provides the check. Each side agreed to remove later April increases and suspend 24 percentage points of the original 34 for an initial 90 days. The remaining 10% was one additional duty. Other tariffs could still apply.</p>
+    <details>
+      <summary>How we found the pair</summary>
+      <p>We screened the first five results for each of three English searches. No qualifying Chinese statement appeared. We recorded that unmatched result, then set two Chinese searches using the same dates and rules. We kept the US selection. We recorded the rules locally and used AI to search and compare the texts.</p>
+      <p>Could readers miss the exchange? A reader who stops at the US opening sees a victory claim. Someone who reads on finds the US concessions under their own heading. The Chinese explanation puts both changes together. The same full-text rule applies to each.</p>
+      <p>There is a separate problem with the units. The White House describes a 115% cut. The Chinese text also uses percent signs for changes in the rate. For both sides, moving from 125% to 10% means a fall of 115 percentage points. This concerns one layer of tariffs.</p>
+      <p>We reviewed 25 search results covering 21 distinct URLs. The two official accounts differ in emphasis and format. This one pair tells us little about journalism in either country or how consistently we judge other cases.</p>
+      <p><a href={base + 'methods/geneva-tariffs-2025.json'} download>Download the rules, results and exclusions (JSON)</a></p>
+    </details>
   </section>
   <section id="critique">
     <h2>How we test it</h2>
@@ -51,12 +74,12 @@ const repo = 'https://github.com/TsatsuAmable/honestlyfake.news';
   <section id="cuba-pilot">
     <h2>A run you can inspect</h2>
     <p><strong>Cuba’s fuel supply, 9–15 February 2026.</strong> A topical test, not a representative sample. We fixed Reuters, AP and Al Jazeera and screened up to five returned links per outlet.</p>
-    <p><strong>{pilot.rows.length} screened · {eligible.length} eligible · {noFindings.length} with no supported finding on this pass · {drafts.length} draft critique.</strong> The draft is not published.</p>
+    <p>On 9 December 2026 we screened <strong>{pilot.rows.length} items</strong>. {eligible.length} qualified and {noFindings.length} yielded no supported finding. The remaining report led to <a href={havanaUrl}>our published Havana story</a>, which we have since revised. The download preserves the decisions made at screening.</p>
     <details>
       <summary>See all {pilot.rows.length} screening decisions</summary>
       <ul class="screening">{pilot.rows.map(row => <li>
         <a href={row.url}>{row.title}</a> <span class="outlet">({row.outlet})</span>
-        <p>{row.result === 'draft-finding' ? 'Draft finding, pending review.' : row.result === 'no-supported-finding' ? 'No supported finding on this pass.' : row.reason}{row.result === 'no-supported-finding' && <> {row.reason.replace('No supported finding on the brief screening: ', '')}</>}</p>
+        <p>{row.result === 'draft-finding' && row.url === havana.data.source.url ? <>Selected for drafting on 9 December. <a href={havanaUrl}>Published and subsequently revised</a>.</> : row.result === 'no-supported-finding' ? 'No supported finding on this pass.' : row.reason}{row.result === 'no-supported-finding' && <> {row.reason.replace('No supported finding on the brief screening: ', '')}</>}</p>
       </li>)}</ul>
     </details>
     <p>No overrides were applied. Search rankings can change; the download preserves the screened URLs, their order, the queries and the decision for each.</p>

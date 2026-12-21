@@ -7,6 +7,7 @@ const json64=value=>as64(utf8.encode(JSON.stringify(value)));
 const textCell=value=>({userEnteredValue:{stringValue:value}});
 
 const inboxHeader=['Received (UTC)','Receipt','Article','Comparison','Challenge','Source','May publish redacted excerpt'];
+const validSlug=value=>typeof value==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
 const isReceipt=id=>typeof id==='string'&&/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(id);
 const matchesReceipt=(m,id,value)=>m?.metadataId===id&&m.metadataKey===receiptKey&&m.metadataValue===value;
 async function receiptIdentity({id,article,point,message,source,publicationConsent}){
@@ -97,7 +98,9 @@ export function createSheetsSink({spreadsheet,tab,credentials,send=fetch,clock=D
     for(const [i,row] of rows.entries()){
       if(i===0||!isReceipt(row?.[1])||seen.get(row[1].toLowerCase())!==1) continue;
       const [when,id,article,point,message,source,publicationConsent]=row;
-      if(article!=='venezuela'||point!=='rescue'||typeof message!=='string'||!message||
+      // Expiry must keep working after a comparison is retired. A matching
+      // receipt for the exact article, point and contents is still mandatory.
+      if(!validSlug(article)||!validSlug(point)||typeof message!=='string'||!message||
           typeof source!=='string'||typeof publicationConsent!=='boolean') continue;
       if(exactTest ? id!==exactTest.id||message!==exactTest.message||source!==''||publicationConsent :
           !Number.isFinite(Date.parse(when))||new Date(when).toISOString()!==when||Date.parse(when)>clock()-age) continue;

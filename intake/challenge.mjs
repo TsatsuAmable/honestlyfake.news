@@ -1,5 +1,9 @@
 import { createSheetsSink } from './sheets-intake.mjs';
 
+import targets from './targets.json' with { type: 'json' };
+
+// The unused Apps Script fallback understands the original pilot target only.
+const legacy = { venezuela: ['rescue'] };
 const route='/api/reader-challenges';
 const origin='https://honestlyfake.news';
 const maxBytes=8192;
@@ -27,11 +31,18 @@ export async function handleChallenge(request,env,send=fetch) {
   if (request.headers.get('origin')!==origin) return error(403);
   if (request.method==='OPTIONS' && request.headers.get('access-control-request-method')==='POST')
     return new Response(null,{status:204,headers:{...cors,'Access-Control-Allow-Methods':'POST','Access-Control-Allow-Headers':'Content-Type','Access-Control-Max-Age':'600'}});
+  const direct=env.SHEETS_MODE==='direct';
+  const allowed=direct ? targets : legacy;
+  if (request.method==='GET') {
+    // Public route names only. No reader data, Sheets traffic or writes.
+    if (!direct || !env.CHALLENGE_LIMIT || !env.SHEETS_WORKBOOK_ID) return error(503);
+    try { privateInbox(env,send); } catch { return error(503); }
+    return reply(200,{targets:allowed});
+  }
   if (request.method!=='POST') return error(405);
   if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||'')) return error(415);
   if (Number(request.headers.get('content-length'))>maxBytes) return error(413);
   const ip=request.headers.get('CF-Connecting-IP');
-  const direct=env.SHEETS_MODE==='direct';
   if (!ip||!env.CHALLENGE_LIMIT||
       (direct ? !env.SHEETS_SERVICE_ACCOUNT||!env.SHEETS_WORKBOOK_ID||!env.SHEETS_TAB_ID :
       !env.INGRESS_SECRET||!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(env.SHEET_INGRESS||''))) return error(503);
@@ -43,7 +54,8 @@ export async function handleChallenge(request,env,send=fetch) {
   try { data=await readSmallJson(request); } catch { return error(400); }
   if (data==='too-large') return error(413);
   if (!data || typeof data!=='object' || data.company!=='' ||
-      data.article!=='venezuela'||data.point!=='rescue'||
+      typeof data.article!=='string'||typeof data.point!=='string'||
+      !Object.hasOwn(allowed,data.article)||!allowed[data.article].includes(data.point)||
       typeof data.id!=='string'||!/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(data.id)||
       typeof data.message!=='string'||!data.message.trim()||data.message.length>1500||
       typeof data.source!=='string'||data.source.length>500||

@@ -74,3 +74,4 @@
   .brand-header-with-search .brand-voice{flex-wrap:wrap}
   .brand-header-with-search .brand-voice .tag{white-space:normal}
 }
+.reading-guide{font:600 .92rem/1.4 var(--sans);color:var(--muted);margin:.45rem 0 .85rem}

@@ -41,6 +41,7 @@
   "reveal": "The newsroom, genealogy desk and literal deletion of six words above are fictional. This is not a judgment about any applicant’s identity.",
   "reflection": "The distinction doesn’t make the ruling harmless: changing the electorate is precisely how a ruling about a list can affect a people’s ability to govern itself.",
   "source": {
+    "revision": "We added the exact wording Yle printed under the standfirst to distinguish it from the fictional editor’s wording.",
     "url": "https://yle.fi/a/3-8343268",
     "title": "Nearly 100 new people accepted as Sámi persons against will of Sámi Parliament",
     "credit": "Pirita Näkkäläjärvi · Yle · 30 September 2015",
@@ -53,52 +54,51 @@
       "fictionQuote": "The new service began when an editor dropped the words “for the purposes of this Act” from a sentence. The edit saved six words. The headline gained jurisdiction over everyone’s grandparents.",
       "sourceUrl": "https://yle.fi/a/3-8343268",
       "sourceQuote": "accepted as Sámi persons",
-      "note": "Yle printed the legal qualification below the standfirst. The headline did not carry that limit.",
+      "note": "Immediately below the standfirst, Yle prints the words “For the purpose of this Act”. The fictional editor uses the plural.",
       "question": "What did the court’s decision change about the Sámi Parliament election?",
-      "context": "Finland’s Supreme Administrative Court added 93 people to the Sámi Parliament’s electoral roll against the position of its election committee and executive board.",
+      "context": "Finland’s Supreme Administrative Court added 93 people to the Sámi Parliament’s electoral roll over the objections of its election committee and executive board.",
       "assumption": "Being added to a statutory electoral roll settles whether someone is Sámi outside the Act.",
-      "take": "That changed who could vote for a body of Sámi self-government. The decision did not, by itself, settle anyone’s ancestry, culture or identity outside the Act.",
+      "take": "The ruling changed who could vote for a body of Sámi self-government. Its legal scope stopped short of deciding anyone’s ancestry, culture or identity outside the Act.",
       "evidence": [
         {
           "text": "Yle’s September 2015 report",
           "url": "https://yle.fi/a/3-8343268"
         },
         {
-          "text": " said people had been “accepted as Sámi persons.” The immediate effect was more specific: Finland’s Supreme Administrative Court added 93 people to the Sámi Parliament’s electoral roll against the position of its election committee and executive board. That changed who could vote for a body of Sámi self-government. The decision did not, by itself, settle anyone’s ancestry, culture or identity outside the Act. "
+          "text": " distinguished about 6,000 voters from about 10,000 Sámi in Finland. The "
         },
         {
-          "text": "Sámi Parliament account",
+          "text": "Sámi Parliament’s account",
           "url": "https://samediggi.fi/en/news/un-human-rights-committee-the-decisions-of-the-supreme-administrative-court-of-finland-on-the-electoral-roll-of-the-sami-parliaments-election-in-2015-were-a-violation-of-human-rights/"
         },
         {
-          "text": "\n\nThis was not a label Yle invented. Section 3 was headed “Definition of a Sámi,” limited to the purposes of that Act, and the article printed that qualification immediately below the standfirst. It also distinguished about 6,000 voters from about 10,000 Sámi in Finland. The headline and standfirst nevertheless drop that limit. The distinction doesn’t make the ruling harmless: changing the electorate is precisely how a ruling about a list can affect a people’s ability to govern itself. In the Sanila-Aikio case the UN Human Rights Committee found that Finland had violated her political participation rights, both on its own and in conjunction with minority rights, interpreted in light of the right to self-determination. "
+          "text": " describes the dispute over who could decide the electorate.\n\nIn the Sanila-Aikio case the UN Human Rights Committee found a violation of her political participation rights. The "
         },
         {
           "text": "Committee views, paras. 6.9–6.11 and 7",
           "url": "https://documents.un.org/doc/undoc/gen/g19/073/51/pdf/g1907351.pdf"
         },
         {
-          "text": "\n\nFinland’s 2025 reform explicitly separates eligibility to vote and stand from deciding who is Sámi. "
+          "text": " address the link to minority rights and self-determination.\n\nThe "
         },
         {
-          "text": "Finnish government reform summary",
+          "text": "Finnish government’s summary of the 2025 reform",
           "url": "https://valtioneuvosto.fi/en/-/1410853/reformed-act-on-the-sami-parliament"
+        },
+        {
+          "text": " explicitly distinguishes eligibility to vote and stand from deciding who is Sámi."
         }
       ]
     }
   ],
   "questions": [
-    "Does quoting the Act and explaining the electoral roll later in the story do enough to qualify the opening?",
-    "What does a headline leave behind when it drops the words that limit a legal definition?"
+    "What decision did the court have the power to make?",
+    "Who gains a say in governing a community when a court changes its electoral roll?"
   ],
   "readerReview": {
     "fairReading": [
       {
-        "text": "This was not a label Yle invented. Section 3 was headed “Definition of a Sámi,” limited to the purposes of that Act, and the article printed that qualification immediately below the standfirst. It also distinguished about 6,000 voters from about 10,000 Sámi in Finland. The headline and standfirst nevertheless drop that limit. The distinction doesn’t make the ruling harmless: changing the electorate is precisely how a ruling about a list can affect a people’s ability to govern itself. In the Sanila-Aikio case the UN Human Rights Committee found that Finland had violated her political participation rights, both on its own and in conjunction with minority rights, interpreted in light of the right to self-determination. "
-      },
-      {
-        "text": "Committee views, paras. 6.9–6.11 and 7",
-        "url": "https://documents.un.org/doc/undoc/gen/g19/073/51/pdf/g1907351.pdf"
+        "text": "Yle used the language of Section 3, headed “Definition of a Sámi”, and quoted the limit on that definition early in the article. A reader who continued past the standfirst could see the distinction."
       }
     ],
     "changeOurMind": "A qualification in the opening itself that clearly limited the claim to the electoral roll would narrow this criticism.",

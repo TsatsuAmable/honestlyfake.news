@@ -69,7 +69,8 @@ Warm paper, dark ink, yellow for invented passages and blue for original excerpt
 1. Check every quote in its source; inspect the primary data and document counterevidence.
 2. Run the [satire reviewer skill](../.agents/skills/hfn-satire-review/SKILL.md): first a blind cold read of the brief, then a separate evidence pass. Check that the device exposes the specific framing problem without changing a material fact. Where you use an actor swap or analogy, explain significant differences in the analysis.
 3. Build and test. Review the art alongside existing pages at phone and desktop sizes, and run the [image release checklist](image-style-guide.md#4-pre-publication-image-check). Verify each card might make sense if shared on its own. Try deep links and no-JS article reading.
-4. Hand the draft, source notes, and proposed sharing copy to the owner for review. Only publish with explicit authorization. No tracking, live feedback, scheduler or automated publishing is enabled by this template.
+4. Hand the draft, source notes, and proposed sharing copy to the owner for review. Only publish with explicit authorization. Keep moderation private. The existing Pages workflow publishes merges to main.
+5. After approval, refresh the receiver’s list with `node scripts/update-challenge-targets.mjs` and follow the [private challenge release checks](reader-challenges.md) for the separate Worker.
 
 ## Local preview
 

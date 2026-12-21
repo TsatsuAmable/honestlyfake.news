@@ -43,113 +43,57 @@
       }
     ]
   ],
-  "reveal": "The following are invented: the printer, her documents and deadlines, the tender in the scene, the clerk and all dialogue. The named city is real. No claim is made that a real winning bid failed a specification, that the old rule still applies, or that a particular clerk demanded a bank statement.",
-  "reflection": "A refundable deposit can still keep a bidder from being heard.",
+  "reveal": "The satire targets the government’s defence of the old deposit rule. Business Daily already explained the financial barrier. The printer, bid, clerk and conversation are invented. The court struck down the percentage requirement in April 2026.",
   "source": {
+    "revision": "We corrected the headline to match the linked edition and made clear that the satire targets the former deposit rule.",
     "url": "https://www.businessdailyafrica.com/bd/corporate/companies/small-firms-win-court-scraps-mandatory-deposits-tender-disputes-5514878",
-    "title": "Small firms win as court scraps mandatory deposits for tender disputes",
+    "title": "Small firms win as court scraps mandatory deposits in tender disputes",
     "credit": "Business Daily · 1 July 2026",
     "publication": "Business Daily"
   },
   "points": [
     {
       "id": "comparison",
-      "headline": "What does a deposit tell you about the complaint?",
+      "headline": "The price of a hearing",
       "fictionQuote": "She brought her bid, the rejection letter and a copy of the specification she said the winning bid did not meet. The clerk asked for a refundable deposit based on the size of the contract.",
       "sourceUrl": "https://sheriahub.com/cases/ke/caselaw/law-society-of-kenya-v-attorney-general-another-public-procurement-administrative-review-board-2-others-interested-parties-2026-kehc-7018-klr",
       "sourceQuote": "15%",
-      "note": "A refundable deposit can still keep a bidder from being heard.",
+      "note": "At the review board, the old rule used 15% of the applicant’s own tender sum.",
       "question": "What does a deposit tell you about the complaint?",
-      "context": "Kenya’s High Court struck down the percentage-based deposit requirement in April 2026. Under the former rules, a bidder had to put up a refundable deposit to seek administrative review, not disclose a bank balance. The judgment described a 15% deposit on the applicant’s own tender sum at the board stage. In an example put before the court, a bid of about KSh1.397 billion implied a deposit of roughly KSh209.6 million. The judgment uses the example to show the size of the hurdle; it is not evidence that the bidder paid it.",
-      "assumption": "The number answers the practical question raised by the story.",
+      "context": "The government wanted to deter frivolous challenges that could delay a public contract. A bidder needed to find the cash before the board considered the merits.",
+      "assumption": "The ability to raise a deposit separates serious complaints from tactical ones.",
       "take": "A refundable deposit can still keep a bidder from being heard.",
       "evidence": [
         {
-          "text": "Kenya’s High Court struck down the percentage-based deposit requirement in April 2026. Under the former rules, a bidder had to put up a refundable deposit to seek administrative review, not disclose a bank balance. The "
+          "text": "In the "
         },
         {
-          "text": "judgment",
+          "text": "Kenyan High Court judgment",
           "url": "https://sheriahub.com/cases/ke/caselaw/law-society-of-kenya-v-attorney-general-another-public-procurement-administrative-review-board-2-others-interested-parties-2026-kehc-7018-klr"
         },
         {
-          "text": " described a 15% deposit on the applicant’s own tender sum at the board stage. In an example put before the court, a bid of about KSh1.397 billion implied a deposit of roughly KSh209.6 million. The judgment uses the example to show the size of the hurdle; it is not evidence that the bidder paid it.\n\nThe "
+          "text": ", a KSh1.397 billion bid would have required roughly KSh209.6 million up front. The example illustrates the hurdle. It gives no evidence that the bidder paid it.\n\n"
         },
         {
-          "text": "Business Daily account of the judgment",
+          "text": "Business Daily",
           "url": "https://www.businessdailyafrica.com/bd/corporate/companies/small-firms-win-court-scraps-mandatory-deposits-tender-disputes-5514878"
         },
         {
-          "text": " explains the barrier and the government’s case for it. Our target is that defence of the old rule, not the reporting."
-        },
-        {
-          "text": "\n\nFair reading. An objection can delay a public contract, even when it has no merit. The respondents defended the deposit on the grounds that it would discourage tactical or frivolous objections and protect public resources. The court accepted the goal. It rejected the means: a well-funded bidder could still bring a bad case, while a cash-poor bidder with a good one might never be heard. It pointed to alternatives such as deadlines, dismissal of unmeritorious claims and costs orders.\n\nWho bears the cost? A refundable deposit still ties up cash before the board considers the complaint. The filter can therefore remove objections on the basis of who can finance them. A fall in complaints under that rule would not, by itself, show that fewer tenders had problems. This is a consequence of how the rule worked, not a claim about how often the effect occurred or whether any particular tender was improperly awarded."
-        },
-        {
-          "text": " "
-        },
-        {
-          "text": "The court struck down the percentage-based deposit requirements at the review and judicial-review stages. The "
+          "text": " described both the barrier and the government’s defence. The court set aside percentage deposits at the board and judicial review stages. The "
         },
         {
           "text": "National Treasury’s 27 November 2026 circular, §6",
           "url": "https://kism.or.ke/wp-content/uploads/2026/11/Circular.pdf#page=4"
         },
         {
-          "text": " distinguishes those invalidated deposits from any lawful filing fee. We haven’t established how consistently that guidance has been applied or how it has changed who files challenges."
+          "text": ", distinguishes those deposits from lawful filing fees. We do not know how many complaints the rule deterred."
         }
       ]
     }
   ],
   "questions": [
-    "What does a deposit tell you about the complaint?",
-    "Read the judgment on the amount and proportionality of the deposit. What does it establish about the hurdle, and what does it not show about payments or complaints?"
-  ],
-  "interpretation": [
-    {
-      "label": "What the records show",
-      "body": [
-        {
-          "text": "Kenya’s High Court struck down the percentage-based deposit requirement in April 2026. Under the former rules, a bidder had to put up a refundable deposit to seek administrative review, not disclose a bank balance. The "
-        },
-        {
-          "text": "judgment",
-          "url": "https://sheriahub.com/cases/ke/caselaw/law-society-of-kenya-v-attorney-general-another-public-procurement-administrative-review-board-2-others-interested-parties-2026-kehc-7018-klr"
-        },
-        {
-          "text": " described a 15% deposit on the applicant’s own tender sum at the board stage. In an example put before the court, a bid of about KSh1.397 billion implied a deposit of roughly KSh209.6 million. The judgment uses the example to show the size of the hurdle; it is not evidence that the bidder paid it.\n\nThe "
-        },
-        {
-          "text": "Business Daily account of the judgment",
-          "url": "https://www.businessdailyafrica.com/bd/corporate/companies/small-firms-win-court-scraps-mandatory-deposits-tender-disputes-5514878"
-        },
-        {
-          "text": " explains the barrier and the government’s case for it. Our target is that defence of the old rule, not the reporting."
-        }
-      ]
-    },
-    {
-      "label": "What the comparison can and cannot show",
-      "body": [
-        {
-          "text": "Fair reading. An objection can delay a public contract, even when it has no merit. The respondents defended the deposit on the grounds that it would discourage tactical or frivolous objections and protect public resources. The court accepted the goal. It rejected the means: a well-funded bidder could still bring a bad case, while a cash-poor bidder with a good one might never be heard. It pointed to alternatives such as deadlines, dismissal of unmeritorious claims and costs orders.\n\nWho bears the cost? A refundable deposit still ties up cash before the board considers the complaint. The filter can therefore remove objections on the basis of who can finance them. A fall in complaints under that rule would not, by itself, show that fewer tenders had problems. This is a consequence of how the rule worked, not a claim about how often the effect occurred or whether any particular tender was improperly awarded."
-        }
-      ]
-    },
-    {
-      "label": "What changed",
-      "body": [
-        {
-          "text": "The court struck down the percentage-based deposit requirements at the review and judicial-review stages. The "
-        },
-        {
-          "text": "National Treasury’s 27 November 2026 circular, §6",
-          "url": "https://kism.or.ke/wp-content/uploads/2026/11/Circular.pdf#page=4"
-        },
-        {
-          "text": " distinguishes those invalidated deposits from any lawful filing fee. We haven’t established how consistently that guidance has been applied or how it has changed who files challenges."
-        }
-      ]
-    }
+    "Who can afford to bring a complaint before anyone checks its merits?",
+    "If complaints fall, how would we distinguish fewer problems from a higher cost of reporting them?"
   ],
   "readerReview": {
     "fairReading": [
@@ -160,7 +104,7 @@
     "changeOurMind": "Evidence that the old threshold screened objections by merit rather than ability to raise cash, or data showing that the alternative safeguards could not protect procurement deadlines, would change this reading.",
     "check": {
       "prompt": "Read the judgment on the amount and proportionality of the deposit. What does it establish about the hurdle, and what does it not show about payments or complaints?",
-      "sourceLabel": "Check the source",
+      "sourceLabel": "Read the High Court judgment",
       "sourceUrl": "https://sheriahub.com/cases/ke/caselaw/law-society-of-kenya-v-attorney-general-another-public-procurement-administrative-review-board-2-others-interested-parties-2026-kehc-7018-klr"
     }
   },
@@ -174,5 +118,6 @@
     "path": "social/nairobi-tender-deposit-art.jpg",
     "alt": "A stack of coins lifts an objection letter up to a filing slot.",
     "artwork": true
-  }
+  },
+  "aiDisclosure": "AI assisted with the comparison and editorial checks."
 }

@@ -14,7 +14,7 @@ export async function getStoryCatalog() {
     const thumbnail = path && ((archiveThumbnails as Record<string, string>)[path]
       ?? (smallVariant ? path.replace(/\.jpg$/, '-' + smallVariant + '.webp') : path));
     return {
-      id, title: data.title, summary: data.standfirst, teaser: storyTeaser(id, data),
+      id, sourceLocation: data.source.location, title: data.title, summary: data.standfirst, teaser: storyTeaser(id, data),
       date: data.editorial.status === 'approved' ? data.editorial.approvedAt : '',
       themes: data.tags, regions: data.regions ?? [], primaryRegion: storyRegion(id, data.regions),
       thumbnail: thumbnail ? base + thumbnail : undefined,

@@ -35,7 +35,7 @@ export async function getStaticPaths() {
       }
     }
   }
-  validateChallengeTargets(new Map(cases.map(entry => [entry.id, new Set(entry.data.points.map(point => point.id))])));
+  validateChallengeTargets(new Map(cases.filter(({ data }) => data.editorial.status === 'approved').map(entry => [entry.id, new Set(entry.data.points.map(point => point.id))])));
   const approved = cases.filter(({ data }) => data.editorial.status === 'approved')
     .map(({ id, data }) => {
       const illustration = (articleArt as Record<string, typeof data.illustration>)[id] ?? data.illustration;
@@ -67,7 +67,10 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const illustration = (articleArt as Record<string, typeof c.illustration>)[entry.id] ?? c.illustration;
 const illustrationWidths = illustration ? (illustrationVariants as Record<string, number[]>)[illustration.path] : undefined;
 const illustrationSrcset = illustration && illustrationWidths?.map(width => base + illustration.path.replace(/\.jpg$/, '-' + width + '.webp') + ' ' + width + 'w').join(', ');
-const reflection = c.reflection.replace(/^Read the source in its own words\.\s*/i, '').trim();
+const date = c.editorial.status === 'approved' ? c.editorial.approvedAt : null;
+const dateLabel = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
+const sourceYears = [...new Set(c.source.credit.match(/\b(?:19|20)\d{2}\b/g))].join(' & ');
+const reflection = c.reflection?.replace(/^Read the source in its own words\.\s*/i, '').trim();
 const meta = satireLabel + '. ' + c.summary;
 ---
 <Site title={`HonestlyFake.news | Fiction: ${c.title}`} socialTitle={`Satire: ${c.title} | HonestlyFake.news`} description={meta} type="article" showArchiveSearch aiDisclosure={c.aiDisclosure} shareImage={getStoryShareImage(entry.id, c.title, c.shareImage)}>
@@ -75,6 +78,10 @@ const meta = satireLabel + '. ' + c.summary;
 <p class="label">{satireLabel}</p>
 <h1 id="headline"><Inline parts={c.headline} /></h1>
 <p class="standfirst">{c.standfirst}</p>
+<p class="source-line">
+  <span>{date ? <>Satire · <time datetime={date}>{dateLabel.format(new Date(date))}</time></> : 'Draft satire'}</span>
+  <a href="#compare">Compare with {c.source.publication}{sourceYears && ' · ' + sourceYears} ↓</a>
+</p>
 {illustration && <figure class="lead-illustration"><picture>{illustrationSrcset && <source type="image/webp" srcset={illustrationSrcset} sizes="(max-width: 48rem) calc(100vw - 2rem), 46rem" />}<img src={base + illustration.path} width={illustration.width} height={illustration.height} alt={illustration.alt} decoding="async" fetchpriority="high" /></picture>{illustration.caption && <figcaption>{illustration.caption}</figcaption>}</figure>}
 {c.paragraphs.map(parts => <p><Inline parts={parts} /></p>)}
 </article></section>
@@ -83,7 +90,14 @@ const meta = satireLabel + '. ' + c.summary;
 <details class="gate outer" id="compare" data-legacy-share-target><summary aria-label="Compare with the source report">Compare</summary>
 <section class="reveal" aria-labelledby="compare-title">
 <div class="reveal-lead"><div class="intro"><div class="pair-top"><h2 id="compare-title">The original reporting</h2></div><p>{c.reveal}</p></div>
-<div class="source"><p><strong>The original:</strong> <a href={c.source.url}>{c.source.title}</a></p><p class="note">{c.source.credit}</p><p><a href={c.source.url}>Read the full original at {c.source.publication} ↗</a></p>{c.readerReview && <p><a href="#mistrust-editor">Mistrust the editor ↓</a></p>}</div></div>
+<div class="source">
+  <p><strong>The original:</strong> <a href={c.source.url}>{c.source.title}</a></p>
+  <p class="note">{c.source.credit}</p>
+  <p><a href={c.source.url}>Read the full original at {c.source.publication} ↗</a></p>
+  {c.source.revision && <details class="revision"><summary>What we changed</summary><p>{c.source.revision}</p></details>}
+  {entry.id === 'cuba-tariff-order' && <p><a href={base + 'methods/#cuba-pilot'}>How this report was selected</a></p>}
+  {c.readerReview && <p><a href="#mistrust-editor">Mistrust the editor ↓</a></p>}
+</div></div>
 <section class="comparison-section" id="investigate" data-legacy-share-target aria-labelledby="investigate-title">
 <div class="intro"><div class="pair-top"><h2 id="investigate-title">{c.comparisonHeading ?? 'What the framing suggests'}</h2></div></div>
 {c.points.map((p,i) => { const keySource = keySources?.[p.id]; const closingReflection = i === c.points.length - 1 && reflection; return <article id={`share-${p.id}`} class="pair comparison-row">
@@ -110,9 +124,17 @@ const meta = satireLabel + '. ' + c.summary;
 <div class="analysis-context">
 <p class="note">{p.context}</p>
 <p class="assumption"><strong>The assumption:</strong> {p.assumption}</p>
-<details class="analysis-sources"><summary>The evidence</summary><p class="receipt"><Inline parts={p.evidence} /></p></details>
+<div class="analysis-sources"><h5>The evidence</h5>
+{p.table && <table>
+  <caption>{p.table.caption}</caption>
+  <thead><tr>{p.table.columns.map(header => <th scope="col">{header}</th>)}</tr></thead>
+  <tbody>{p.table.rows.map(row => <tr><th scope="row">{row[0]}</th>{row.slice(1).map(cell => <td>{cell}</td>)}</tr>)}</tbody>
+</table>}
+<p class="receipt"><Inline parts={p.evidence} /></p></div>
 </div>
 </details>
+{challengeGroups.some(group => group.point === p.id && group.intake) &&
+  <a class="challenge-link" href={`#challenge-${p.id}`}>Challenge this reading privately ↓</a>}
 </section>
 {closingReflection && <p class="comparison-reflection">{closingReflection}</p>}
 </div>
@@ -182,7 +204,16 @@ const meta = satireLabel + '. ' + c.summary;
 .analysis-more>summary{min-height:44px;padding:.5rem 0;align-content:center;cursor:pointer;font-weight:740}
 .analysis-context{padding-block-end:.1rem}
 .analysis-sources{margin:.65rem 0;border-block-start:1px solid var(--border)}
-.analysis-sources summary{cursor:pointer;font-weight:740;padding:.42rem 0}
+.revision summary{font-weight:700;cursor:pointer;min-height:44px;align-content:center}
+.revision p{font-size:.9em}
+.analysis-sources h5{font:740 1em var(--sans);margin:.65rem 0}
+.analysis-sources .receipt{white-space:pre-line}
+.analysis-sources table{border-collapse:collapse;width:100%;font-size:.88em;text-align:start;font-variant-numeric:tabular-nums}
+.analysis-sources caption{text-align:start;margin-bottom:.4rem}
+.analysis-sources :is(th,td):last-child{white-space:nowrap;text-align:end}
+.analysis-sources :is(th,td){border-block-end:1px solid var(--border);text-align:start;padding:.28rem .16rem}
+.challenge-link,.source-line a{display:inline-flex;align-items:center;min-height:44px;color:var(--red);font:700 .87rem/1.45 var(--sans);text-underline-offset:.18em}
+.story-layout .opening .source-line{display:flex;flex-wrap:wrap;gap:0 1rem;align-items:center;font:.85rem/1.5 var(--sans);color:var(--muted);margin:.45rem 0}
 .analysis-panel:target{outline:3px solid var(--red);outline-offset:3px}
 .lead-illustration{margin:1rem 0 1.25rem;max-width:46rem}
 .lead-illustration img{display:block;width:100%;height:auto;border:2px solid var(--ink)}

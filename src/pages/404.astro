@@ -2,7 +2,7 @@
 import Site from '../layouts/Site.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
-<Site title="Page not found · HonestlyFake.news" description="This page could not be found. See the latest stories or search the archive." hideFooter>
+<Site noindex title="Page not found · HonestlyFake.news" description="This page could not be found. See the latest stories or search the archive." hideFooter>
   <main class="missing" id="main-content" tabindex="-1">
     <article class="opening" aria-labelledby="missing-headline">
       <h1 id="missing-headline">404: Page not found</h1>
