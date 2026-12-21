@@ -34,127 +34,81 @@
     ]
   ],
   "reveal": "The cleaner’s exchange with the prospective employer, Monday timing and uniforms are fictional. The 2023 account of a worker’s approval and cancellation is reported, not reconstructed as a transcript.",
-  "reflection": "The reform removed a formal veto. An approval still was not a job start.",
   "source": {
+    "revision": "We restored the quotation marks around “dismantles” in the headline and separated the 2020 report from the cleaner’s 2023 account.",
     "url": "https://dohanews.co/qatar-dismantles-its-kafala-system-and-introduces-major-new-labour-reforms/",
-    "title": "Qatar dismantles its kafala system and introduces major new labour reforms",
-    "credit": "Doha News · August 2020",
+    "title": "Qatar ‘dismantles’ its Kafala system and introduces major new labour reforms",
+    "credit": "Doha News · August 2020, with a February 2023 follow-up",
     "publication": "Doha News"
   },
   "points": [
     {
       "id": "comparison",
-      "headline": "Does approval tell you whether the worker can start the new job?",
+      "headline": "Two uniforms, one start date",
       "fictionQuote": "DOHA — A cleaner put on her new uniform on Monday after the ministry approved her job transfer. Before she could leave for her first shift, a second message cancelled it. The new employer asked if she could give them a start date. She forwarded both messages.",
       "sourceUrl": "https://dohanews.co/qatar-dismantles-its-kafala-system-and-introduces-major-new-labour-reforms/",
       "sourceQuote": "dismantling the controversial kafala system completely",
-      "note": "The reform removed a formal veto. An approval still was not a job start.",
-      "question": "Does approval tell you whether the worker can start the new job?",
-      "context": "The law changed what an employer could *require*. The word “completely” can make it sound as though employers also lost the practical power to obstruct a switch. Those are different claims.",
+      "note": "The headline puts “dismantles” in quotation marks. The word “completely” appears in the body.",
+      "question": "If the ministry approves your transfer, when can you start work?",
+      "context": "Under kafala, a migrant worker’s right to live and work in Qatar was tied to a sponsor, usually their employer.",
       "assumption": "Removing an employer’s formal veto removes every practical obstacle to leaving.",
-      "take": "The reform removed a formal veto. An approval still was not a job start.",
+      "take": "Workers could change jobs without their employer’s permission. An approved transfer could still fall through.",
       "evidence": [
         {
-          "text": "In August 2020, "
+          "text": "In 2020 "
         },
         {
           "text": "Doha News",
           "url": "https://dohanews.co/qatar-dismantles-its-kafala-system-and-introduces-major-new-labour-reforms/"
         },
         {
-          "text": " reported that Qatar was doing away with the requirement for workers to obtain a No Objection Certificate from their current employer. It described the change as “dismantling the controversial kafala system completely.” Kafala tied a migrant worker’s right to live and work in Qatar to a sponsor, usually their employer. "
+          "text": " explained that "
         },
         {
           "text": "Law No. 19 removed the previous employer’s consent requirement for changing jobs",
           "url": "https://www.ilo.org/resource/news/labour-market-mobility-qatar"
         },
         {
-          "text": ". Workers still had to give notice, as the article explained.\n\nIn February 2023, "
+          "text": ". Workers still had to give notice.\n\nIn 2023 "
         },
         {
           "text": "the same newsroom reported on a Kenyan cleaner",
           "url": "https://dohanews.co/we-are-still-suffering-kenyan-migrant-workers-in-qatar-locked-in-job-change-limbo/"
         },
         {
-          "text": " who said her transfer was approved, then cancelled by text from the labour ministry just before she was due to switch. She said she remained with the old employer and was owed 4,200 Qatari riyals. The report did not establish why her transfer was cancelled. The Monday timing, uniforms and exchange with the prospective employer in our opening are invented.\n\nThe law changed what an employer could require. The word “completely” can make it sound as though employers also lost the practical power to obstruct a switch. Those are different claims.\n\nThe "
+          "text": " who said the ministry approved her transfer and then cancelled it by text. The report leaves the reason open.\n\nThe "
         },
         {
           "text": "ILO’s 2022 progress report, paragraphs 14–15",
           "url": "https://www.ilo.org/wcmsp5/groups/public/---arabstates/---ro-beirut/---ilo-qatar/documents/publication/wcms_859839.pdf#page=5"
         },
         {
-          "text": " documents cases where employers retaliated against workers trying to leave by cancelling residence permits or falsely reporting them as having run away. It also lists ordinary reasons applications can be rejected, such as incomplete documents. The same report says the labour and interior ministries had linked their systems to prevent employers using those tactics once someone applied for a transfer through the labour ministry’s online system. It does not establish whether that safeguard covered the cleaner’s case."
+          "text": ", describes employer retaliation, incomplete applications and new safeguards against obstruction. It does not establish what happened in this case."
         }
       ]
     }
   ],
   "questions": [
-    "Does approval tell you whether the worker can start the new job?",
-    "What share of approved transfers ended in a new job, and how many were withdrawn or cancelled before the start date?"
-  ],
-  "interpretation": [
-    {
-      "label": "Technically true",
-      "body": [
-        {
-          "text": "In August 2020, "
-        },
-        {
-          "text": "Doha News",
-          "url": "https://dohanews.co/qatar-dismantles-its-kafala-system-and-introduces-major-new-labour-reforms/"
-        },
-        {
-          "text": " reported that Qatar was doing away with the requirement for workers to obtain a No Objection Certificate from their current employer. It described the change as “dismantling the controversial kafala system completely.” Kafala tied a migrant worker’s right to live and work in Qatar to a sponsor, usually their employer. "
-        },
-        {
-          "text": "Law No. 19 removed the previous employer’s consent requirement for changing jobs",
-          "url": "https://www.ilo.org/resource/news/labour-market-mobility-qatar"
-        },
-        {
-          "text": ". Workers still had to give notice, as the article explained.\n\nIn February 2023, "
-        },
-        {
-          "text": "the same newsroom reported on a Kenyan cleaner",
-          "url": "https://dohanews.co/we-are-still-suffering-kenyan-migrant-workers-in-qatar-locked-in-job-change-limbo/"
-        },
-        {
-          "text": " who said her transfer was approved, then cancelled by text from the labour ministry just before she was due to switch. She said she remained with the old employer and was owed 4,200 Qatari riyals. The report did not establish why her transfer was cancelled. The Monday timing, uniforms and exchange with the prospective employer in our opening are invented."
-        }
-      ]
-    },
-    {
-      "label": "What the comparison shows",
-      "body": [
-        {
-          "text": "The law changed what an employer could require. The word “completely” can make it sound as though employers also lost the practical power to obstruct a switch. Those are different claims.\n\nThe "
-        },
-        {
-          "text": "ILO’s 2022 progress report, paragraphs 14–15",
-          "url": "https://www.ilo.org/wcmsp5/groups/public/---arabstates/---ro-beirut/---ilo-qatar/documents/publication/wcms_859839.pdf#page=5"
-        },
-        {
-          "text": " documents cases where employers retaliated against workers trying to leave by cancelling residence permits or falsely reporting them as having run away. It also lists ordinary reasons applications can be rejected, such as incomplete documents. The same report says the labour and interior ministries had linked their systems to prevent employers using those tactics once someone applied for a transfer through the labour ministry’s online system. It does not establish whether that safeguard covered the cleaner’s case."
-        }
-      ]
-    }
+    "Does the count stop at an approval or follow people through to their first shift?",
+    "Who records what happened to a transfer after it was approved?"
   ],
   "readerReview": {
     "fairReading": [
       {
-        "text": "This was a real reform. The report was about a change in the law, not a claim that no worker would face trouble, and Doha News later reported those troubles itself. The "
+        "text": "The 2020 article covered a real change in the law. Doha News later investigated problems workers faced. The "
       },
       {
         "text": "ILO counted about 350,000 approved applications in the first two years",
         "url": "https://www.ilo.org/resource/news/four-years-labour-reforms-qatar"
       },
       {
-        "text": ". That is evidence the new route was used. It isn't a count of distinct workers who started a new job, and neither those figures nor one worker’s account establish the prevalence of retaliation."
+        "text": ". A count of approvals cannot tell us how many workers started a new job or how often cancellations occurred."
       }
     ],
     "changeOurMind": "Job-start rates for approved transfers, with the reasons for cancellations and withdrawals, would establish how often the distinction matters.",
     "check": {
-      "prompt": "What share of approved transfers ended in a new job, and how many were withdrawn or cancelled before the start date?",
-      "sourceLabel": "Check the source",
+      "prompt": "Which parts of the transfer can the cleaner describe first-hand, and who could explain the cancellation?",
+      "sourceLabel": "Read the cleaner’s account in Doha News",
       "sourceUrl": "https://dohanews.co/we-are-still-suffering-kenyan-migrant-workers-in-qatar-locked-in-job-change-limbo/"
     }
   },

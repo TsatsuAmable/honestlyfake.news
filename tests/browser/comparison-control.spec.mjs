@@ -76,7 +76,7 @@ test('the reader review starts collapsed on phones, stays open on desktop, and h
   await page.goto('/cases/delhi-electoral-bonds/');
   await page.locator('#compare > summary').click();
   const panel = page.locator('#reader-review-details');
-  const summary = panel.locator('summary');
+  const summary = panel.locator(':scope > summary');
   const content = panel.locator('.reader-review-grid');
   if (page.viewportSize().width < 944) {
     await expect(panel).toHaveJSProperty('open', false);

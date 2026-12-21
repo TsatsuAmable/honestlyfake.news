@@ -14,11 +14,13 @@ const cases = defineCollection({
       z.object({ status: z.literal('approved'), approvedBy: text, approvedAt: z.string().datetime({ offset: true }) }).strict(),
     ]),
     title: text, standfirst: text, summary: text, tags: z.array(text).min(1), regions: z.array(text).min(1).optional(), order: z.number(),
-    headline: opening, paragraphs: z.array(opening).min(1), reveal: text, reflection: text, comparisonHeading: text.optional(),
-    source: z.object({ url: https, title: text, credit: text, publication: text }),
+    headline: opening, paragraphs: z.array(opening).min(1), reveal: text, reflection: text.optional(), comparisonHeading: text.optional(),
+    source: z.object({ url: https, title: text, credit: text, publication: text, location: text.optional(), revision: text.optional() }),
     points: z.array(z.object({
       id, headline: text, fictionQuote: text, sourceUrl: https, sourceQuote: text, note: text,
-      question: text, context: text, assumption: text, take: text, evidence: prose
+      question: text, context: text, assumption: text, take: text, evidence: prose,
+      table: z.object({ caption: text, columns: z.array(text).min(2), rows: z.array(z.array(text)).min(1) })
+        .refine(t => t.rows.every(row => row.length === t.columns.length), "Match each row to the column headings").optional()
     })).min(1),
     questions: z.array(text).min(1),
     interpretation: z.array(z.object({ label: text, body: prose })).optional(),

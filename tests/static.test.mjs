@@ -252,6 +252,11 @@ test('public methods explain selection and critique and link a reproducible pilo
   assert.equal(run.rows.filter(row => row.decision === 'eligible').length, 3);
   assert.equal(run.rows.filter(row => row.result === 'draft-finding').length, 1);
   assert.ok(!('draft' in run));
+  const havana = cases.find(c => c.slug === 'cuba-tariff-order');
+  assert.equal(run.rows.find(row => row.result === 'draft-finding').url, havana.data.source.url);
+  assert.equal(html.split('href="' + base + 'cases/cuba-tariff-order/"').length - 1, 2);
+  assert.doesNotMatch(html, /draft is not published|pending review/i);
+  assert.ok(readFileSync('dist/cases/cuba-tariff-order/index.html', 'utf8').includes('href="' + base + 'methods/#cuba-pilot"'));
   assert.ok(!existsSync('dist/cases/cuba-fuel/index.html'));
 });
 
@@ -318,7 +323,7 @@ test('lead illustrations retain alt text without boilerplate or empty captions',
   }
 });
 
-test('the feedback pilot matches its release flag and the demo never ships in release', () => {
+test('private feedback matches every approved target and the demo never ships in release', () => {
   const pilot = JSON.parse(readFileSync('src/data/challenge-pilot.json', 'utf8'));
   const rendered = readdirSync('dist/cases', { withFileTypes: true })
     .filter(entry => entry.isDirectory() && existsSync(`dist/cases/${entry.name}/index.html`))
@@ -327,17 +332,26 @@ test('the feedback pilot matches its release flag and the demo never ships in re
   assert.ok(html, 'the pilot article must exist');
   const forms = rendered.flatMap(({ slug, html }) =>
     [...html.matchAll(/<form[^>]*\sdata-native-challenge(?=[\s=>])[^>]*>/g)].map(([form]) => ({ slug, form })));
-  assert.deepEqual(forms.map(({ slug }) => slug), preview || pilot.enabled ? [pilot.article] : []);
-  if (forms.length) {
-    const attr = name => forms[0].form.match(new RegExp(name + '="([^"]*)"'))?.[1];
+  const targets = JSON.parse(readFileSync('intake/targets.json', 'utf8'));
+  const approved = cases.filter(({data}) => data.editorial.status === 'approved');
+  const expected = Object.fromEntries(approved.map(({slug, data}) => [slug, data.points.map(p => p.id)]));
+  assert.deepEqual(targets, expected, 'Intake and the approved article catalogue must agree');
+  const expectedPairs = Object.entries(expected).flatMap(([slug, points]) => points.map(point => slug + '/' + point));
+  const actualPairs = forms.map(({slug, form}) => {
+    const attr = name => form.match(new RegExp(name + '="([^"]*)"'))?.[1];
+    const page = rendered.find(item => item.slug === slug).html;
+    const point = attr('data-point');
     assert.equal(attr('data-preview'), String(preview));
-    assert.equal(attr('data-article'), pilot.article);
-    assert.equal(attr('data-point'), pilot.point);
+    assert.equal(attr('data-article'), slug);
     assert.equal(decode(attr('data-endpoint') ?? ''), pilot.endpoint ?? '/api/reader-challenges');
-    assert.ok(html.indexOf('id="mistrust-editor"') >= 0 &&
-      html.indexOf('id="mistrust-editor"') < html.indexOf(`id="challenges-${pilot.point}"`) &&
-      html.indexOf(`id="challenges-${pilot.point}"`) < html.indexOf(forms[0].form));
-  }
+    assert.equal(attr('data-pilot') === 'true', slug === pilot.article && point === pilot.point);
+    assert.ok(page.includes('href="#challenge-' + point + '"'));
+    assert.ok(page.indexOf('id="mistrust-editor"') >= 0 &&
+      page.indexOf('id="mistrust-editor"') < page.indexOf('id="challenges-' + point + '"') &&
+      page.indexOf('id="challenges-' + point + '"') < page.indexOf(form));
+    return slug + '/' + point;
+  });
+  assert.deepEqual(actualPairs.sort(), preview || pilot.enabled ? expectedPairs.sort() : []);
   const approvedDir = 'src/data/reader-challenges';
   const hasApproved = existsSync(approvedDir) && readdirSync(approvedDir).filter(file => file.endsWith('.json'))
     .map(file => JSON.parse(readFileSync(`${approvedDir}/${file}`, 'utf8')))
@@ -548,4 +562,64 @@ test('published cases expose a fair reading and a sourced way to challenge our t
     assert.doesNotMatch(disclosure, /generat\w+ the (?:image|illustration)|AI-generated (?:image|illustration)/i, slug);
     if (data.aiDisclosure) assert.match(disclosure, /How this was made/);
   }
+});
+
+test('previews, error and duplicate pages stay out of search', () => {
+  for (const path of readdirSync('dist', {recursive:true}).filter(path => path.endsWith('.html'))) {
+    const exclude = preview || path === '404.html' || path.startsWith('share/');
+    const html = readFileSync('dist/' + path, 'utf8');
+    const directives = [...html.matchAll(/<meta name="robots" content="([^"]+)"/g)].map(m => m[1]);
+    assert.deepEqual(directives, [exclude ? 'noindex,nofollow' : 'index,follow'], path);
+  }
+});
+
+test('each published comparison has an early route to the source and distinct copy', t => {
+  const questions = new Set();
+  const selections = JSON.parse(readFileSync('src/data/key-sources.json','utf8'));
+  for (const {slug,data} of cases.filter(c => c.data.editorial.status === 'approved')) {
+    const html = readFileSync('dist/cases/' + slug + '/index.html', 'utf8');
+    const lead = html.slice(0, html.indexOf('<figure class="lead-illustration"'));
+    assert.ok(lead.includes('href="#compare"'), slug);
+    assert.match(lead, /<time datetime="[\dT:.Z-]+">/);
+    const line = lead.match(/class="source-line"[\s\S]*?<\/p>/)?.[0] ?? '';
+    assert.ok(decode(line).includes(data.source.publication), slug);
+    for (const year of data.source.credit.match(/\b(?:19|20)\d{2}\b/g) ?? []) assert.ok(line.includes(year));
+    assert.doesNotMatch(html, /## Compare|\*require\*|The number answers the practical question raised by the story\./);
+    for (const p of data.points) {
+      assert.notEqual(p.headline, p.question, slug);
+      assert.notEqual(p.note, p.take, slug);
+      assert.notEqual(data.reflection, p.take, slug);
+      const section = html.split('id="evidence-' + p.id + '"')[1].split('</section>')[0];
+      const selected = selections[slug]?.[p.id];
+      if (selected) {
+        assert.ok(section.includes('class="key-source"'), slug + '/' + p.id);
+        assert.ok(decode(section).includes(selected.url));
+      } else t.diagnostic('Check whether a key source would be useful on ' + slug + '/' + p.id);
+      assert.doesNotMatch(section, /(?:^|\n)\s*(?:## |[-*] )/);
+    }
+    for (const question of data.questions) {
+      if (questions.has(question)) t.diagnostic('Repeated closing question in ' + slug + ' — ' + question);
+      questions.add(question);
+    }
+  }
+  for (const page of [home,readFileSync('dist/archive/index.html','utf8')]) assert.match(page, /Satire first\. Then check the real reporting\./);
+});
+
+test('the Geneva comparison keeps the unmatched pass, both no-findings and all ranked results', () => {
+  const html = readFileSync('dist/methods/index.html','utf8');
+  const audit = JSON.parse(readFileSync('dist/methods/geneva-tariffs-2025.json','utf8'));
+  assert.deepEqual(audit.passes.map(pass => pass.result), ['unmatched','matched']);
+  assert.deepEqual(audit.assessments.map(item => item.result), ['no-supported-omission','no-supported-omission']);
+  assert.deepEqual(audit.searches.flatMap(s => s.id), audit.passes.flatMap(p => p.queries));
+  const urls = new Set();
+  for (const search of audit.searches) {
+    assert.deepEqual(search.results.map(row => row.rank), [1,2,3,4,5]);
+    for (const row of search.results) {
+      assert.ok(row.reason && row.url.startsWith('https://'));
+      if (row.decision !== 'excluded') assert.ok(decode(html).includes(row.url));
+      urls.add(row.url);
+    }
+  }
+  assert.equal(urls.size,21);
+  assert.ok(html.includes('methods/geneva-tariffs-2025.json'));
 });

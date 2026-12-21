@@ -179,33 +179,60 @@
       "take": "The fictional brief makes the jump from optimism to approval explicit. Semafor’s wording leaves the object of approval open. It can invite readers to infer support for the intervention without saying so outright.",
       "evidence": [
         {
-          "text": "Among Chavista respondents, 64% rated the country’s direction positively ("
+          "text": "Compare the answers on the country’s direction in "
         },
         {
           "text": "figure 7",
           "url": "https://www.atlanticcouncil.org/wp-content/uploads/2026/02/02.06.2026-ENG-VZLA-Gold-Glove-PPTX.v3.nd-1-public-2-18-AC-1.pdf#page=7"
         },
         {
-          "text": "), and 91% disapproved of what happened to Maduro ("
+          "text": " with reactions to Maduro’s capture in "
         },
         {
           "text": "figure 5",
           "url": "https://www.atlanticcouncil.org/wp-content/uploads/2026/02/02.06.2026-ENG-VZLA-Gold-Glove-PPTX.v3.nd-1-public-2-18-AC-1.pdf#page=5"
         },
         {
-          "text": "). Across all respondents, 55% approved of what happened to him. The subgroup figures answer different questions; the report does not show how each person answered both."
-        },
-        {
-          "text": " The survey also found "
+          "text": ". We do not know how each person answered both questions. The survey also found "
         },
         {
           "text": "62% support for US oversight of oil sales and revenues",
           "url": "https://www.atlanticcouncil.org/wp-content/uploads/2026/02/02.06.2026-ENG-VZLA-Gold-Glove-PPTX.v3.nd-1-public-2-18-AC-1.pdf#page=27"
         },
         {
-          "text": ". That is evidence of support for a specific policy, not blanket approval of the intervention."
+          "text": ". That tells us about one policy."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Different questions in the same survey",
+        "columns": [
+          "Respondents",
+          "What they said",
+          "Share"
+        ],
+        "rows": [
+          [
+            "Chavistas",
+            "Positive about the country’s direction",
+            "64%"
+          ],
+          [
+            "Chavistas",
+            "Disapproved of what happened to Maduro",
+            "91%"
+          ],
+          [
+            "All",
+            "Approved of what happened to Maduro",
+            "55%"
+          ],
+          [
+            "All",
+            "Supported US oversight of oil sales and revenues",
+            "62%"
+          ]
+        ]
+      }
     },
     {
       "id": "halo",

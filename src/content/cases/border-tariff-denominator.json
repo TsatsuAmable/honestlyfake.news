@@ -70,7 +70,7 @@
       "fictionQuote": "She called the number at the bottom of the page. The person who answered explained that the seizure figure covered all US borders, but the charge on her ovens depended on where they were made. On a separate Canadian government page, she found a figure of 43 pounds for the northern border, attributed to US enforcement.",
       "sourceUrl": "https://www.whitehouse.gov/fact-sheets/2025/02/fact-sheet-president-donald-j-trump-imposes-tariffs-on-imports-from-canada-mexico-and-china/#:~:text=more%20than%2021%2C000%20pounds%20of%20fentanyl%20at%20our%20borders",
       "sourceQuote": "more than 21,000 pounds of fentanyl at our borders",
-      "note": "The charge is local to the import. The number in the fact sheet is not.",
+      "note": "The White House cited more than 21,000 pounds across US borders in the previous fiscal year. Canada cited 43 pounds at its US border for what it called “last year”.",
       "question": "How much of the cited total was seized at the Canadian border?",
       "context": "The White House made separate allegations about drug production and international distribution in Canada, and pointed to rising northern-border immigration encounters. Neither provides the missing geographic breakdown of the seizure total. The fact sheet separately refers to seizures as a fraction of smuggling across the southern border. It does not give the northern share.",
       "assumption": "A big national total tells you how much came through the border targeted by the tariff.",
@@ -81,7 +81,7 @@
           "url": "https://www.canada.ca/en/natural-resources-canada/news/2025/02/speaking-remarks.html"
         },
         {
-          "text": ", reported 43 pounds at the Canada–US border the previous year, about 0.2% of US border seizures. That comparison is of seized weight, not total traffic or country of manufacture. "
+          "text": ", described the 43 pounds as about 0.2% of US border seizures. The statements use different labels for the period, so we use the minister’s share directly. Seizures tell us what officers intercepted. Total traffic and country of manufacture remain separate questions. "
         },
         {
           "text": "Canada’s fentanyl commissioner",

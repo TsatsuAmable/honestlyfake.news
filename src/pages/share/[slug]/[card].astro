@@ -13,7 +13,7 @@ const { share } = Astro.props as { share: EvidenceShare };
 const destination = import.meta.env.BASE_URL.replace(/\/?$/, '/') + `cases/${share.slug}/#${share.target}`;
 const description = evidenceLabel + '. ' + share.summary;
 ---
-<Site title={share.question + ' | HonestlyFake.news'} socialTitle={share.question} {description} shareImage={share.shareImage} hideFooter>
+<Site noindex title={share.question + ' | HonestlyFake.news'} socialTitle={share.question} {description} shareImage={share.shareImage} hideFooter>
   <main id="main-content" class="evidence-handoff">
     <p class="label">{evidenceLabel}</p>
     <h1>{share.question}</h1>

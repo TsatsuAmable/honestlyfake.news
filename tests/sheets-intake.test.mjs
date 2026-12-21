@@ -171,3 +171,39 @@ test('operator test cleanup refuses a mismatched synthetic marker',async()=>{
  await assert.rejects(retentionStore(google).prune({exactTest:{id:sample.id,message:'wrong'}}));
  assert.equal(google.writes.length,0);
 });
+
+test('only supported article and comparison pairs can reach the direct inbox',async()=>{
+ const {handleChallenge}=await import('../intake/challenge.mjs');
+ const {default:targets}=await import('../intake/targets.json',{with:{type:'json'}});
+ const google=mockGoogle();
+ const env={SHEETS_MODE:'direct',SHEETS_SERVICE_ACCOUNT:JSON.stringify(creds),SHEETS_WORKBOOK_ID:'exampleSheet',
+  SHEETS_TAB_ID:'908',SHEETS_EXPECTED_EMAIL:creds.client_email,CHALLENGE_LIMIT:{limit:async()=>({success:true})}};
+ const send=(body,config=env,origin='https://honestlyfake.news')=>handleChallenge(new Request('https://example.org/api/reader-challenges',{
+   method:body?'POST':'GET',headers:{origin,'Content-Type':'application/json','CF-Connecting-IP':'192.0.2.1'},
+   body:body?JSON.stringify({...sample,company:'',...body}):undefined}),config,google.send);
+ assert.equal((await send(null,env,'https://other.test')).status,403);
+ assert.equal((await send(null,{})).status,503);
+ assert.equal((await send(null,{...env,SHEETS_EXPECTED_EMAIL:'other@example.test'})).status,503);
+ assert.deepEqual(await (await send()).json(),{targets});
+ for(const article of ['unknown','__proto__','constructor',['venezuela'],'doha-cleaner-transfer']){
+   assert.equal((await send({article})).status,422);
+ }
+ assert.equal(google.writes.length,0);
+ for (const [article,points] of Object.entries(targets)) for (const point of points) {
+   const id=crypto.randomUUID();
+   const body={article,point,id};
+   const before=google.writes.length;
+   for(let i=0;i<2;i++) assert.deepEqual(await (await send(body)).json(),{ok:true,id});
+   assert.equal(google.writes.length,before+1);
+   assert.deepEqual(google.writes.at(-1).slice(2,4).map(cell=>cell.userEnteredValue.stringValue),[article,point]);
+ }
+});
+
+test('verified expired rows can be removed after a comparison retires',async()=>{
+ for (const pair of [['doha-cleaner-transfer','comparison'],['former-story','former-point']]){
+   const google=mockRetention();
+   google.data[1].splice(2,2,...pair);
+   assert.equal(await retentionStore(google).prune(),1);
+   assert.deepEqual(google.data[1],[]);
+ }
+});

@@ -5,12 +5,15 @@ import { storyTeaser } from '../lib/story-teaser';
 import Site from '../layouts/Site.astro';
 import BrandTagline from '../components/BrandTagline.astro';
 import SearchIcon from '../components/SearchIcon.astro';
+import firstReads from '../data/first-reads.json';
 import articleArt from '../data/article-art.json';
 import illustrationVariants from '../data/illustration-variants.json';
 const preview = process.env.HFN_PREVIEW === '1';
 const publishedAt = (data: any) => data.editorial.status === 'approved' ? data.editorial.approvedAt : '';
 const stories = (await getCollection('cases', ({ data }) => preview || data.editorial.status === 'approved'))
   .sort((a, b) => Date.parse(publishedAt(b.data) || '1970-01-01') - Date.parse(publishedAt(a.data) || '1970-01-01') || a.id.localeCompare(b.id));
+const introductions = Object.entries(firstReads).filter(([slug]) =>
+  stories.some(({ id, data }) => id === slug && data.editorial.status === 'approved'));
 const mobileStoryLimit = 6;
 const desktopStoryLimit = 8;
 const leadStoryLimit = 3;
@@ -63,6 +66,7 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
       <h1 id="case-heading">News from a parallel universe</h1>
       <form id="case-filter" action={base + 'archive/'}><label class="visually-hidden" for="case-query">Find a story</label><input id="case-query" type="search" name="q" placeholder="Search stories" /><button class="visually-hidden search-submit">Search</button></form>
     </div>
+    <p class="reading-guide">Satire first. Then check the real reporting.</p>
     <p id="case-status" role="status"></p>
     {stories.length === 0 && <p>No stories published yet.</p>}
     <ul class="case-grid" id="case-list">
@@ -80,13 +84,17 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
             <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2H2v4m8-4h4v4m0 4v4h-4M2 10v4h4" /></svg>
             Enlarge image
           </span></a>}
-          {date && <p class="label card-date"><time datetime={date}>{formatDate.format(new Date(date))}</time>{primaryRegion ? <> · <span class="card-regions">{primaryRegion}</span></> : null}</p>}
+          {date && <p class="label card-date"><time datetime={date}>{formatDate.format(new Date(date))}</time>{primaryRegion ? <> · <span class="card-regions">{primaryRegion}</span></> : null}{data.source.location && ' · Based on reporting about ' + data.source.location}</p>}
           <h2><a href={base + 'cases/' + encodeURIComponent(id) + '/'}>{data.title}</a></h2>
           <p class="listing-teaser">{storyTeaser(id, data)}</p>
           <ul class="topics" aria-label="Topics">{data.tags.map(tag => <li><a href={base + 'archive/?theme=' + encodeURIComponent(tag)}>{tag}</a></li>)}</ul>
         </li>;
       })}
     </ul>
+    {introductions.length > 0 && <nav class="first-reads" aria-label="First reads">
+      <strong>New here?</strong>
+      {introductions.map(([slug, title]) => <a href={base + 'cases/' + encodeURIComponent(slug) + '/'}>{title}</a>)}
+    </nav>}
     {stories.length > mobileStoryLimit && <a id="home-archive" class:list={{ 'mobile-only-archive': stories.length <= desktopStoryLimit }} href={base + 'archive/'}>Browse all stories →</a>}
   </main>
 </div>
@@ -120,6 +128,8 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
 @media(hover:hover){.topics a:hover{background:var(--red);border-color:var(--red);color:#fff}}
 .topics a:active{background:var(--red);border-color:var(--red);color:#fff}
 .topics a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.first-reads{display:flex;align-items:center;flex-wrap:wrap;gap:0 1.25rem;font-size:.95rem;margin:1.1rem 0 0;border-block:1px solid var(--border);padding:.5rem 0}
+.first-reads a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-underline-offset:.16em}
 #home-archive{display:inline-block;margin-top:1rem}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 [hidden]{display:none!important}

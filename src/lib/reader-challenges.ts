@@ -1,6 +1,8 @@
 import { z } from 'astro/zod';
 import config from '../data/challenge-pilot.json';
 
+import targets from '../../intake/targets.json';
+
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const line = z.string().trim().min(1).max(1500);
 const externalSource = z.string().url().refine(url => url.startsWith('https://'));
@@ -42,11 +44,18 @@ export function challengesFor(article: string, point: string) {
   const pilot = article === intake.article && point === intake.point;
   const items: Challenge[] = records.filter(item => item.article === article && item.point === point);
   const demo = pilot && items.length === 0 && process.env.HFN_PREVIEW === '1';
-  return { items: demo ? [sample] : items, demo, intake: pilot && (intake.enabled || process.env.HFN_PREVIEW === '1'), endpoint: intake.endpoint || '/api/reader-challenges', preview: process.env.HFN_PREVIEW === '1' };
+  const preview = process.env.HFN_PREVIEW === '1';
+  const supported = Object.hasOwn(targets, article) && targets[article as keyof typeof targets].includes(point);
+  return {
+    items: demo ? [sample] : items, demo, preview,
+    intake: supported && (intake.enabled || preview),
+    endpoint: intake.endpoint || '/api/reader-challenges'
+  };
 }
 
 export function validateChallengeTargets(cases: Map<string, Set<string>>) {
-  for (const item of [...records, intake]) {
+  const pairs = Object.entries(targets).flatMap(([article, points]) => points.map(point => ({ article, point })));
+  for (const item of [...records, intake, ...pairs]) {
     if (!cases.get(item.article)?.has(item.point)) {
       throw new Error('Unknown reader challenge target: ' + item.article + '/' + item.point);
     }

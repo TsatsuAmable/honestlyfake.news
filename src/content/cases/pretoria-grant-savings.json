@@ -39,7 +39,6 @@
     ]
   ],
   "reveal": "The fictional pensioner, clerk and exchange are invented. The accounting claim voiced by the clerk is the joke, not a description of a demonstrated SASSA practice.",
-  "reflection": "Stopping an improper payment and delaying a proper one are different outcomes.",
   "source": {
     "url": "https://www.sanews.gov.za/south-africa/social-grants-remain-central-social-development-tables-r302bn-budget",
     "title": "Social grants remain central as Social Development tables R302bn budget",
@@ -49,88 +48,46 @@
   "points": [
     {
       "id": "comparison",
-      "headline": "A saving for whom?",
+      "headline": "When a payment disappears from the ledger",
       "fictionQuote": "The clerk said her grant might yet be paid. The office would need to see one more document first. She asked whether the savings department might lend her the money in the meantime, since it appeared to know exactly where it was.",
       "sourceUrl": "https://www.sanews.gov.za/south-africa/social-grants-remain-central-social-development-tables-r302bn-budget",
       "sourceQuote": "SASSA modernisation delivers R1 billion in savings",
-      "note": "Stopping an improper payment and delaying a proper one are different outcomes.",
-      "question": "A saving for whom?",
-      "context": "SAnews attributed the reported savings to intensified grant reviews. The underlying accounting has not been publicly broken down in the reporting examined.",
-      "assumption": "The number answers the practical question raised by the story.",
-      "take": "Stopping an improper payment and delaying a proper one are different outcomes.",
+      "note": "A grant can lapse because the recipient did not respond to a review request, even when eligibility is still an open question.",
+      "question": "How much of the R1 billion remained after reinstatements and back pay?",
+      "context": "SAnews attributed the R1 billion figure to grant reviews. To check the net saving, we would need to follow cases through to their final payments.",
+      "assumption": "Every rand counted as a saving stayed off the books after reviews and appeals.",
+      "take": "The public breakdown we found cannot tell us. Nothing ties the fictional pensioner’s delay to the reported savings.",
       "evidence": [
         {
-          "text": "In May 2026, the South African government’s news service ran the subheading “SASSA modernisation delivers R1 billion in savings.” Its "
+          "text": "The May "
         },
         {
           "text": "budget story",
           "url": "https://www.sanews.gov.za/south-africa/social-grants-remain-central-social-development-tables-r302bn-budget"
         },
         {
-          "text": " attributed the reported savings to intensified grant reviews. It did not show which cases made up that figure, whether it included grants that were later restored, or how back pay was treated.\n\nThe "
+          "text": " gives no reconciliation for reinstatements or arrears. The "
         },
         {
           "text": "South African Social Security Agency’s 2025/26 annual report, pp. 30–31",
           "url": "https://www.parliament.gov.za/storage/app/media/Docs/ann_rep/01dx3n75f5n3y6slac4jg3b3fl62be2dfq.pdf#page=33"
         },
         {
-          "text": ", gives a separate estimate of R44 million a month in review-related savings. It describes grants lapsing both where people no longer qualified and where they did not respond to review requests. That estimate is not a breakdown of the R1 billion reported by SAnews. And a non-response is not, on its own, proof of ineligibility.\n\nThere was a concrete change for recipients. SASSA’s "
+          "text": ", estimates R44 million a month separately and records grants lapsing for both ineligibility and non-response.\n\nSASSA’s "
         },
         {
           "text": "July payment notice",
           "url": "https://www.gov.za/news/media-statements/sassa-remind-social-grants-beneficiaries-identified-review-expect-payment"
         },
         {
-          "text": " scheduled selected grants for 7 August 2026, while regular older persons’ grants were scheduled for 4 August. It told selected recipients to complete the review after receiving payment. The notice announced a delay, not a cut. It does not establish that each payment arrived, and we have not traced a rand of those delayed payments into the reported savings."
-        },
-        {
-          "text": "\n\nIf the budget counts the gain from avoiding an improper payment, but has no equally visible measure for delaying a proper one, what does the department get rewarded for improving first? That is a question about incentives, not a finding about officials’ motives."
+          "text": " scheduled some payments for 7 August, three days after the regular older persons’ grant date. It asked those recipients to finish their reviews after payment. The schedule alone tells us neither who received the money nor whether a delay entered the savings figure."
         }
       ]
     }
   ],
   "questions": [
-    "A saving for whom?",
-    "Does the annual report say how the reasons for grant lapses map to the savings claimed in May?"
-  ],
-  "interpretation": [
-    {
-      "label": "What the records show",
-      "body": [
-        {
-          "text": "In May 2026, the South African government’s news service ran the subheading “SASSA modernisation delivers R1 billion in savings.” Its "
-        },
-        {
-          "text": "budget story",
-          "url": "https://www.sanews.gov.za/south-africa/social-grants-remain-central-social-development-tables-r302bn-budget"
-        },
-        {
-          "text": " attributed the reported savings to intensified grant reviews. It did not show which cases made up that figure, whether it included grants that were later restored, or how back pay was treated.\n\nThe "
-        },
-        {
-          "text": "South African Social Security Agency’s 2025/26 annual report, pp. 30–31",
-          "url": "https://www.parliament.gov.za/storage/app/media/Docs/ann_rep/01dx3n75f5n3y6slac4jg3b3fl62be2dfq.pdf#page=33"
-        },
-        {
-          "text": ", gives a separate estimate of R44 million a month in review-related savings. It describes grants lapsing both where people no longer qualified and where they did not respond to review requests. That estimate is not a breakdown of the R1 billion reported by SAnews. And a non-response is not, on its own, proof of ineligibility.\n\nThere was a concrete change for recipients. SASSA’s "
-        },
-        {
-          "text": "July payment notice",
-          "url": "https://www.gov.za/news/media-statements/sassa-remind-social-grants-beneficiaries-identified-review-expect-payment"
-        },
-        {
-          "text": " scheduled selected grants for 7 August 2026, while regular older persons’ grants were scheduled for 4 August. It told selected recipients to complete the review after receiving payment. The notice announced a delay, not a cut. It does not establish that each payment arrived, and we have not traced a rand of those delayed payments into the reported savings."
-        }
-      ]
-    },
-    {
-      "label": "What the comparison can and cannot show",
-      "body": [
-        {
-          "text": "If the budget counts the gain from avoiding an improper payment, but has no equally visible measure for delaying a proper one, what does the department get rewarded for improving first? That is a question about incentives, not a finding about officials’ motives."
-        }
-      ]
-    }
+    "When does an agency count a saving as final?",
+    "What happens to that figure if the agency later pays arrears?"
   ],
   "readerReview": {
     "fairReading": [
@@ -141,7 +98,7 @@
     "changeOurMind": "An auditable breakdown showing that the May figure reflects durable corrections after reinstatements and back pay would answer the accounting question. Separately, reporting the time and costs recipients bear would show what the Treasury’s figure cannot.",
     "check": {
       "prompt": "Does the annual report say how the reasons for grant lapses map to the savings claimed in May?",
-      "sourceLabel": "Check the source",
+      "sourceLabel": "Read SASSA’s annual report, pp. 30–31",
       "sourceUrl": "https://www.parliament.gov.za/storage/app/media/Docs/ann_rep/01dx3n75f5n3y6slac4jg3b3fl62be2dfq.pdf#page=33"
     }
   },
@@ -155,5 +112,6 @@
     "path": "social/pretoria-grant-savings-art.jpg",
     "alt": "A payment envelope with a coin-shaped hole beside a counter.",
     "artwork": true
-  }
+  },
+  "aiDisclosure": "AI assisted with the comparison and editorial checks."
 }

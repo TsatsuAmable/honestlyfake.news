@@ -67,6 +67,7 @@ function card(story) {
       regions.className = 'card-regions';
       metadata.append(' · ', regions);
     }
+    if (story.sourceLocation) metadata.append(' · Based on reporting about ' + story.sourceLocation);
     copy.append(metadata);
   }
   if (story.thumbnail) {

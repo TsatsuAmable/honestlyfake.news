@@ -148,9 +148,13 @@ for (const { slug, data } of published) {
     await expect(satireLabel).toHaveText('Satire · From a parallel universe');
     await expect(opening.getByRole('heading', { level: 1 })).toHaveText(data.title);
     await expect(opening.locator('.standfirst')).toHaveText(data.standfirst);
-    await expect(opening.locator('article > p:not(.label):not(.standfirst)'))
+    await expect(opening.locator('article > p:not(.label):not(.standfirst):not(.source-line)'))
       .toHaveText(data.paragraphs.map(plainText));
 
+    const sourceLine = opening.locator('.source-line');
+    await expect(sourceLine.getByRole('link')).toHaveAttribute('href','#compare');
+    await expect(sourceLine).toContainText(data.source.publication);
+    await expect(sourceLine.locator('time')).toHaveAttribute('datetime',data.editorial.approvedAt);
     const illustration = art[slug] ?? data.illustration;
     expect(illustration, 'approved articles have lead art').toBeDefined();
     const lead = opening.getByRole('img', { name: illustration.alt });
@@ -327,12 +331,11 @@ test('article header search sits beside the tagline and opens the archive', asyn
 test('a key source is available without expanding the rest of the evidence', async ({ page }) => {
   await page.goto('/cases/venezuela/#evidence-rescue');
   const panel = page.locator('#evidence-rescue');
-  const fullEvidence = panel.locator('details.analysis-sources');
+  const fullEvidence = panel.locator('.analysis-sources');
   const source = panel.getByRole('link', { name: 'U.S. Treasury oil licence (General License 46A)' });
   await expect(source).toBeVisible();
   await expect(source).toHaveAttribute('href', 'https://ofac.treasury.gov/media/935001/download?inline=');
-  await expect(fullEvidence).not.toHaveAttribute('open', '');
-  await fullEvidence.locator('summary').click();
+  await expect(fullEvidence).toBeVisible();
   await expect(fullEvidence.getByRole('link', { name: 'Treasury’s downstream guidance' })).toBeVisible();
   await expect(source).toBeVisible();
   await expectNoHorizontalScroll(page);

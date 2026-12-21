@@ -1,11 +1,12 @@
 ---
+import pilot from '../data/challenge-pilot.json';
 interface Props { article: string; point: string; preview: boolean; endpoint: string }
 const { article, point, preview, endpoint } = Astro.props;
 ---
-<details class="challenge-form-panel">
+<details class="challenge-form-panel" id={`challenge-${point}`} data-legacy-share-target>
   <summary>Challenge this reading</summary>
-  <form aria-label="Challenge this reading" data-native-challenge data-preview={String(preview)} data-article={article} data-point={point} data-endpoint={endpoint}>
-    <p>Tell us what we got wrong or left out. This goes to the editor, not the comments. Please leave out names and contact details. We remove submissions from the inbox after 30 days.</p>
+  <form aria-label="Challenge this reading" data-native-challenge data-pilot={article === pilot.article && point === pilot.point ? 'true' : undefined} data-preview={String(preview)} data-article={article} data-point={point} data-endpoint={endpoint}>
+    <p>Tell us what we got wrong or left out. Your message goes to the editorial inbox. We need your permission to publish a redacted excerpt. Please leave out names and contact details. We remove submissions from the inbox after 30 days.</p>
     <label>What did we get wrong or leave out?
       <textarea name="message" rows="4" maxlength="1500" required></textarea>
     </label>
@@ -25,10 +26,33 @@ const { article, point, preview, endpoint } = Astro.props;
     const status = form.querySelector<HTMLElement>('[role=status]')!;
     let retryId: string | undefined;
     let lastFields = '';
-    button.disabled = false;
+    const panel = form.closest('details')!;
+    // A staged site release must never invite submissions the old Worker will reject.
+    let checking = false;
+    let ready = form.dataset.preview === 'true' || form.dataset.pilot === 'true';
+    button.disabled = !ready;
+    const checkTarget = async () => {
+      if (ready || checking || !panel.open) return;
+      checking = true;
+      status.textContent = 'Checking the private inbox…';
+      try {
+        const response = await fetch(form.dataset.endpoint!, {
+          credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(6000)
+        });
+        if (response.ok) {
+          const points = (await response.json()).targets?.[form.dataset.article!];
+          ready = Array.isArray(points) && points.includes(form.dataset.point);
+        }
+      } catch { /* Leave the public corrections route available. */ }
+      checking = false;
+      button.disabled = !ready;
+      status.textContent = ready ? '' : 'Private challenges are unavailable here. Reopen to retry. The corrections link below is public.';
+    };
+    panel.addEventListener('toggle', checkTarget);
+    void checkTarget();
     form.addEventListener('submit', async event => {
       event.preventDefault();
-      if (button.disabled) return;
+      if (!ready || button.disabled) return;
       status.textContent = '';
       const data = new FormData(form);
       const message = String(data.get('message') || '').trim();
@@ -50,7 +74,7 @@ const { article, point, preview, endpoint } = Astro.props;
       try {
         retryId ??= crypto.randomUUID();
         const result = await fetch(form.dataset.endpoint || '/api/reader-challenges', {
-          method: 'POST', credentials: 'omit', headers: {'Content-Type':'application/json'},
+          method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', headers: {'Content-Type':'application/json'},
           body: JSON.stringify({...fields, id: retryId, article: form.dataset.article, point: form.dataset.point, company: data.get('company')}),
           signal: AbortSignal.timeout(18000)
         });

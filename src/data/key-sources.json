@@ -5,10 +5,46 @@
       "url": "https://www.canada.ca/en/natural-resources-canada/news/2025/02/speaking-remarks.html"
     }
   },
+  "cardiff-strike-ballot": {
+    "comparison": {
+      "label": "PCS ballot results by employer",
+      "url": "https://www.pcs.org.uk/BallotResults2026"
+    }
+  },
   "cuba-tariff-order": {
     "citation": {
       "label": "Fourth Geneva Convention, Article 2 (scope)",
       "url": "https://ihl-databases.icrc.org/en/ihl-treaties/gciv-1949/article-2"
+    }
+  },
+  "delhi-electoral-bonds": {
+    "whose-name": {
+      "label": "Supreme Court of India: why the scheme was struck down",
+      "url": "https://api.sci.gov.in/supremecourt/2024/10865/10865_2024_1_302_51365_Judgement_11-Mar-2024.pdf#page=2"
+    }
+  },
+  "doha-cleaner-transfer": {
+    "comparison": {
+      "label": "Doha News follows up with a cleaner in 2023",
+      "url": "https://dohanews.co/we-are-still-suffering-kenyan-migrant-workers-in-qatar-locked-in-job-change-limbo/"
+    }
+  },
+  "emalahleni-tariff-delay": {
+    "comparison": {
+      "label": "NERSA’s timeline of the furnace closures, §1.6",
+      "url": "https://www.nersa.org.za/files/files/2026/03/_ConsultationPaper-temporaryamendmentoftakeorpayforTransalloys.pdf#page=3"
+    }
+  },
+  "fiji-kitchens-relocation": {
+    "comparison": {
+      "label": "The Fiji Times on kitchens and toilets, 2026",
+      "url": "https://www.fijitimes.com.fj/homes-lacked-basic-facility/"
+    }
+  },
+  "huawei-backup": {
+    "sides-or-suppliers": {
+      "label": "UK 5G diversification strategy",
+      "url": "https://www.gov.uk/government/publications/5g-supply-chain-diversification-strategy/5g-supply-chain-diversification-strategy"
     }
   },
   "island-return-agreement": {
@@ -23,16 +59,46 @@
       "url": "https://laotiantimes.com/2023/08/04/vientiane-residents-affected-by-laos-china-railway-project-still-await-compensation/"
     }
   },
+  "manila-jeepney-count": {
+    "comparison": {
+      "label": "The Philippine Star on 313 routes",
+      "url": "https://www.philstar.com/headlines/2024/01/20/2327165/313-metro-routes-still-lack-consolidated-puv-service"
+    }
+  },
+  "nairobi-tender-deposit": {
+    "comparison": {
+      "label": "Kenya’s High Court on the 15% deposit",
+      "url": "https://sheriahub.com/cases/ke/caselaw/law-society-of-kenya-v-attorney-general-another-public-procurement-administrative-review-board-2-others-interested-parties-2026-kehc-7018-klr"
+    }
+  },
   "namibia-hall": {
     "terms-of-redress": {
       "label": "Draft joint declaration, paragraphs 15–20",
       "url": "https://www.dngev.de/wp-content/uploads/2024/11/joint-declaration_2021-05.pdf#page=5"
     }
   },
+  "pretoria-grant-savings": {
+    "comparison": {
+      "label": "SASSA annual report, pp. 30–31",
+      "url": "https://www.parliament.gov.za/storage/app/media/Docs/ann_rep/01dx3n75f5n3y6slac4jg3b3fl62be2dfq.pdf#page=33"
+    }
+  },
+  "redcycle-warehouse": {
+    "cleared-or-recycled": {
+      "label": "SPSA’s stockpile report, pp. 3 and 8",
+      "url": "https://spsa.au/wp-content/uploads/2026/11/July-September-2026-SPSA-Quarterly-Report.pdf#page=8"
+    }
+  },
   "tuvalu-radio": {
     "security-consent": {
       "label": "Falepili Union treaty, Article 4(4)",
       "url": "https://www.dfat.gov.au/geo/tuvalu/australia-tuvalu-falepili-union-treaty/treaty-text-falepili-union"
+    }
+  },
+  "ulez-price-cut": {
+    "which-baseline": {
+      "label": "City Hall’s ULEZ findings summary",
+      "url": "https://www.london.gov.uk/print/pdf/node/1277791#page=2"
     }
   },
   "venezuela": {
@@ -53,16 +119,16 @@
       "url": "https://www.atlanticcouncil.org/wp-content/uploads/2026/02/02.06.2026-ENG-VZLA-Gold-Glove-PPTX.v3.nd-1-public-2-18-AC-1.pdf#page=8"
     }
   },
+  "voter-roll-family-tree": {
+    "electoral-roll": {
+      "label": "The Sámi Parliament on the electoral roll",
+      "url": "https://samediggi.fi/en/news/un-human-rights-committee-the-decisions-of-the-supreme-administrative-court-of-finland-on-the-electoral-roll-of-the-sami-parliaments-election-in-2015-were-a-violation-of-human-rights/"
+    }
+  },
   "wine-duties": {
     "bargain": {
       "label": "Australia’s statement on ending its WTO case",
       "url": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/resolution-wine-dispute-china"
-    }
-  },
-  "delhi-electoral-bonds": {
-    "whose-name": {
-      "label": "Supreme Court of India: why the scheme was struck down",
-      "url": "https://api.sci.gov.in/supremecourt/2024/10865/10865_2024_1_302_51365_Judgement_11-Mar-2024.pdf#page=2"
     }
   }
 }

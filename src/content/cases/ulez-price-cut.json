@@ -51,9 +51,9 @@
       "sourceQuote": "have decreased by 27% across London since Ulez was introduced in 2019",
       "note": "The first findings bullet makes the estimate read like a comparison between two dates.",
       "question": "Compared with 2019, or compared with a 2024 without ULEZ?",
-      "context": "That wording reads like a comparison between two dates. City Hall’s One Year Report uses a different comparison: actual policy in 2024 versus an estimated 2024 without any phase of ULEZ. The report estimates that London-wide roadside nitrogen dioxide was 27% lower than it would have been without the scheme and its expansions. That’s not the same as a measured 27% fall from 2019 to 2024.",
+      "context": "The bakery’s price fell by 20p. Its £1 saving depends on a price it never charged. City Hall likewise compared 2024 roadside nitrogen dioxide across London with a modelled 2024 without any phase of ULEZ.",
       "assumption": "The reported percentage is the measured fall between the introduction of ULEZ and 2024.",
-      "take": "The report gives evidence for both a real improvement and a policy effect. Average nitrogen dioxide fell at 99% of the 92 included monitoring sites between 2019 and 2024. And the authors estimated a reduction of up to 4.8% in outer London roadside nitrogen dioxide from the 2023 expansion alone in its first year, against a scenario without that expansion. The percentages answer different questions over different areas. Don’t subtract one from the other.",
+      "take": "The 27% compares two versions of 2024. The measured change since 2019 answers a different question. The report found improvement at 99% of the 92 monitoring sites it studied.",
       "evidence": [
         {
           "text": "City Hall’s London-wide ULEZ One Year Report, findings summary: 27% lower London-wide roadside nitrogen dioxide in 2024 compared with a modelled 2024 without any phase of ULEZ. The measured fall and modelled policy effect are different comparisons.",

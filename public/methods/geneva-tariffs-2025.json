@@ -1,0 +1,251 @@
+{
+  "id": "geneva-tariffs-2025",
+  "runDate": "2026-12-21",
+  "methodRevision": "4aa58be72e1dcbaa49ab3685f65a71bb85ed6b90",
+  "question": "When crediting a government with securing tariff relief, does its account identify the corresponding concession made by that same government?",
+  "scope": "One pair of government explanations of the same decision, dated 12–14 May 2025 by the issuer. Only the April tariff increments announced at Geneva are assessed. This is a check of one editorial rule, with no estimate of prevalence or audience effects.",
+  "method": "The selection and defeat rules were recorded locally before each search. There was no public registration or blind second review. Web search results can change. URLs below preserve the returned order with tracking parameters stripped.",
+  "selection": "Screen the first five returned URLs per query in order. Select the first accessible, dated, attributable substantive unilateral public explainer, statement or ministerial readout per side describing both the Geneva decision and the other party's tariff relief. For China, use the ministry query before the State Council. A verbatim official transcript is eligible. Exclude duplicate texts, joint text, general indexes, advance notices, news reporting and wire summaries. Log all including exclusions. No replacements beyond these caps. A joint statement may be located separately as reference. If one side is missing, report unmatched.",
+  "test": "Record the favoured actor separately from publisher. Test each statement independently. Does the headline/opening foreground the other side's action? Does the full text give the author's own corresponding action? Does it distinguish temporary suspension from removal? Test only the stated bilateral increments, not headline all-in rates.",
+  "defeat": "A clear statement of the reciprocal concession anywhere defeats an omission finding. A geopolitical victory claim or headline order alone is insufficient. Record emphasis separately. A material mismatch with the joint record supports only the narrow mismatch. A fair short summary need not include every rate. Either side may have no finding. Hold for insufficient evidence, mark incomparable where genres or scope defeat the match. Do not infer motives or audience response.",
+  "passes": [
+    {
+      "queries": [
+        "Q1",
+        "Q2",
+        "Q3"
+      ],
+      "language": "English",
+      "result": "unmatched",
+      "reason": "No eligible unilateral Chinese explanation in the first five results for either English query. The joint statement cannot stand in for it."
+    },
+    {
+      "queries": [
+        "Q4",
+        "Q5"
+      ],
+      "language": "Chinese",
+      "result": "matched",
+      "change": "The English-only frame yielded no Chinese match. Preserve that result. Supplement with a native-language search before judging the two sides. Reuse the US selection without replacement. This is a follow-up, not a blind replication. Retain the original dates, eligibility, first eligible rule, same duties, evidence and defeat test. Government Q&A qualifies. No pure news or syndicated summaries."
+    }
+  ],
+  "record": "Both countries agreed to remove later April increases, pause 24 percentage points of the original 34 for an initial 90 days and retain 10. The specified increment fell from 125% to 10%, a change of 115 percentage points. Other duties were outside the test. Total duties need not be equal.",
+  "reference": [
+    "Q1.2",
+    "Q4.2"
+  ],
+  "assessments": [
+    {
+      "source": "Q1.1",
+      "issuer": "White House",
+      "favoured": "US administration",
+      "lead": "Credits President Trump and leads with Chinese concessions.",
+      "ownConcession": "Yes. The summary describes both reductions. The paragraph on US action gives the pause and retained 10%.",
+      "temporaryReliefIdentified": true,
+      "otherConcessionIdentified": true,
+      "result": "no-supported-omission",
+      "date": "2025-05-12"
+    },
+    {
+      "source": "Q4.1",
+      "issuer": "Chinese Ministry of Commerce",
+      "favoured": "Chinese government",
+      "lead": "Opens with the meeting and joint work. The account then describes Chinese retaliation as justified in response to US action.",
+      "ownConcession": "Yes. In the paragraph beginning 美方承诺 the ministry describes US action, then specifies China’s matching reduction, pause and retained 10%. English paraphrase by Honestly Fake.",
+      "temporaryReliefIdentified": true,
+      "otherConcessionIdentified": true,
+      "result": "no-supported-omission",
+      "date": "2025-05-12 15:00 (as displayed)",
+      "languageNote": "The reading is based on the Chinese text. English descriptions are paraphrases and have not received an independent translation check."
+    }
+  ],
+  "limits": "Emphasis differs. A presidential fact sheet and a ministry statement serve different audiences, and neither can stand in for independent journalism. One comparison cannot establish general consistency. No inference about motives, tariff outcomes or readers.",
+  "searches": [
+    {
+      "id": "Q1",
+      "query": "site:whitehouse.gov Geneva China tariffs May 12 2025 fact sheet trade deal",
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.whitehouse.gov/fact-sheets/2025/05/fact-sheet-president-donald-j-trump-secures-a-historic-trade-win-for-the-united-states/",
+          "decision": "selected",
+          "reason": "Selected US fact sheet, 12 May."
+        },
+        {
+          "rank": 2,
+          "url": "https://www.whitehouse.gov/briefings-statements/2025/05/joint-statement-on-u-s-china-economic-and-trade-meeting-in-geneva/",
+          "decision": "reference",
+          "reason": "Joint text used as reference only."
+        },
+        {
+          "rank": 3,
+          "url": "https://www.whitehouse.gov/releases/2025/05/art-of-the-deal-u-s-china-ink-initial-trade-deal/",
+          "decision": "excluded",
+          "reason": "Video roundup after the first qualifying account."
+        },
+        {
+          "rank": 4,
+          "url": "https://www.whitehouse.gov/fact-sheets/2025/11/fact-sheet-president-donald-j-trump-strikes-deal-on-economic-and-trade-relations-with-china/",
+          "decision": "excluded",
+          "reason": "November decision outside the window."
+        },
+        {
+          "rank": 5,
+          "url": "https://www.whitehouse.gov/releases/2025/05/u-s-announces-china-trade-deal-in-geneva/",
+          "decision": "excluded",
+          "reason": "11 May precedes the window."
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "query": "site:english.mofcom.gov.cn Geneva China US tariffs May 12 2025 spokesperson meeting",
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://english.mofcom.gov.cn/News/PressConference/art/2025/art_2822201e74a844859550521c782253b6.html",
+          "decision": "excluded",
+          "reason": "15 May falls outside the window."
+        },
+        {
+          "rank": 2,
+          "url": "https://english.mofcom.gov.cn/News/SignificantNews/art/2025/art_69c52a2ebdac44db93ffbcafca031897.html",
+          "decision": "excluded",
+          "reason": "July wire report outside the window."
+        },
+        {
+          "rank": 3,
+          "url": "https://english.mofcom.gov.cn/News/SpokesmansRemarks/art/2026/art_0b3b19498a844cd0bdb4ca0deb281a9d.html",
+          "decision": "excluded",
+          "reason": "2026 adjustment outside the window."
+        },
+        {
+          "rank": 4,
+          "url": "https://english.mofcom.gov.cn/News/SpokesmansRemarks/art/2026/art_db2ec7eb62bc41e29cbef627a4ed99cf.html",
+          "decision": "excluded",
+          "reason": "2026 consultation outside the window."
+        },
+        {
+          "rank": 5,
+          "url": "https://english.mofcom.gov.cn/News/PressConference/art/2025/art_7968224d00dc4519be3ab9241636f44e.html",
+          "decision": "excluded",
+          "reason": "8 May precedes the window."
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "query": "site:english.www.gov.cn Geneva China US tariffs May 12 2025 trade meeting official",
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://english.www.gov.cn/news/202505/12/content_WS6821a0bbc6d0868f4e8f2792.html",
+          "decision": "excluded",
+          "reason": "Joint text in a wire report, reference only."
+        },
+        {
+          "rank": 2,
+          "url": "https://english.www.gov.cn/news/202505/12/content_WS68212de4c6d0868f4e8f2735.html",
+          "decision": "excluded",
+          "reason": "Xinhua wire report."
+        },
+        {
+          "rank": 3,
+          "url": "https://english.www.gov.cn/news/202505/10/content_WS681f1c48c6d0868f4e8f26e6.html",
+          "decision": "excluded",
+          "reason": "10 May advance coverage by Xinhua."
+        },
+        {
+          "rank": 4,
+          "url": "https://english.www.gov.cn/english.www.gov.cn/news/202505/12/content_WS682166fac6d0868f4e8f278e.html",
+          "decision": "excluded",
+          "reason": "Wire report on the WTO, outside the scope of the claim."
+        },
+        {
+          "rank": 5,
+          "url": "https://english.www.gov.cn/news/202505/12/content_WS68212d5fc6d0868f4e8f2731.html",
+          "decision": "excluded",
+          "reason": "Xinhua wire report."
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "query": "site:mofcom.gov.cn 商务部新闻发言人就中美日内瓦经贸会谈联合声明答记者问 2025年5月12日 关税",
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2025/art_8e2fab61345b4978bf0190e2dc4ccbb1.html",
+          "decision": "selected",
+          "reason": "Selected Chinese ministry statement, 12 May."
+        },
+        {
+          "rank": 2,
+          "url": "https://www.mofcom.gov.cn/xwfb/ldrhd/art/2025/art_8055948aadb5450598bf73d1aae6828e.html",
+          "decision": "reference",
+          "reason": "Chinese joint text used as reference only."
+        },
+        {
+          "rank": 3,
+          "url": "https://www.mofcom.gov.cn/syxwfb/art/2025/art_57f3e899628743c58dd6877ad9dfdc70.html",
+          "decision": "excluded",
+          "reason": "2 June reaction outside the window."
+        },
+        {
+          "rank": 4,
+          "url": "https://www.mofcom.gov.cn/syxwfb/art/2025/art_e05c50ab975a47599699c11eacd684cd.html",
+          "decision": "excluded",
+          "reason": "August Stockholm meeting outside the window."
+        },
+        {
+          "rank": 5,
+          "url": "https://www.mofcom.gov.cn/syxwfb/art/2025/art_b0e9e30cb23841c9bc6025d8e12fbced.html",
+          "decision": "excluded",
+          "reason": "7 May advance notice."
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "query": "site:gov.cn 2025年5月12日 商务部新闻发言人就中美日内瓦经贸会谈联合声明答记者问 关税",
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2025/art_8e2fab61345b4978bf0190e2dc4ccbb1.html",
+          "decision": "excluded",
+          "reason": "Duplicate of Q4 result 1."
+        },
+        {
+          "rank": 2,
+          "url": "https://www.mofcom.gov.cn/xwfb/ldrhd/art/2025/art_8055948aadb5450598bf73d1aae6828e.html",
+          "decision": "excluded",
+          "reason": "Duplicate of Q4 result 2."
+        },
+        {
+          "rank": 3,
+          "url": "https://www.mofcom.gov.cn/syxwfb/art/2025/art_57f3e899628743c58dd6877ad9dfdc70.html",
+          "decision": "excluded",
+          "reason": "Duplicate of Q4 result 3."
+        },
+        {
+          "rank": 4,
+          "url": "https://www.mofcom.gov.cn/syxwfb/art/2025/art_e05c50ab975a47599699c11eacd684cd.html",
+          "decision": "excluded",
+          "reason": "Duplicate of Q4 result 4."
+        },
+        {
+          "rank": 5,
+          "url": "https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2025/art_89f7cb660ffe49e6a70bfb778ede6e22.html",
+          "decision": "excluded",
+          "reason": "Second copy of the 7 May advance notice."
+        }
+      ]
+    }
+  ],
+  "review": {
+    "scope": "Adversarial checks by the same AI reviewer, with no independent replication.",
+    "alternative": "A US headline reader may miss the concession. A Chinese reader may take the description of retaliation as justified at face value. The strongest defence on both sides is that a short official opening can frame a result for domestic readers if the detail follows. The US sections on Chinese and American actions and the corresponding Chinese paragraph both supply it.",
+    "units": "Check rates against the bilateral text. The US summary labels the drop 115%. The Chinese text also uses percent signs for component adjustments. Treat 125% down to 10% as a 115 percentage point fall for each side. This is a units issue, separate from omission.",
+    "match": "The event, announcement stage, baseline and reciprocal tariff actions match. Different languages, genres and historical reference points rule out a score for tone, balance or intent. Requiring an English account on both sides would have left this test unmatched."
+  }
+}

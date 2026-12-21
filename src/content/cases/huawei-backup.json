@@ -38,8 +38,9 @@
   "reveal": "The planner, dialogue, office and procurement list are invented. The UK evidence concerns concentration among large radio-access suppliers, not an audit of any real operator’s list or a legal limit of two. In July 2020 the UK announced a phase-out by the end of 2027, not immediate removal.",
   "reflection": "Whose side Britain took and what Britain could still choose are different questions.",
   "source": {
+    "revision": "We restored the 2027 deadline in the linked Reuters headline. Our earlier comparison gave too little weight to the section naming alternative suppliers.",
     "url": "https://uk.investing.com/news/stock-market-news/huawei-faces-ban-in-britain-uncertainty-swirls-over-timing-extent-2161340",
-    "title": "Britain bans Huawei from 5G, siding with Trump over China",
+    "title": "UK to purge Huawei from 5G by end of 2027, siding with Trump over China",
     "credit": "Reuters, 14 July 2020; paired with the 28 January 2020 dispatch",
     "publication": "Reuters, republished by Investing.com"
   },
@@ -49,7 +50,7 @@
       "headline": "Britain changed its Huawei decision. Its fallback options changed, too.",
       "sourceUrl": "https://uk.investing.com/news/stock-market-news/huawei-faces-ban-in-britain-uncertainty-swirls-over-timing-extent-2161340",
       "sourceQuote": "siding with Trump over China",
-      "note": "January’s Reuters dispatch used the reverse alignment in its body. Both reports also describe practical constraints.",
+      "note": "Reuters covered the alternatives in a later section. Our question is how much weight to give them.",
       "question": "How many workable suppliers would Britain have left?",
       "context": "The January Reuters dispatch described a restricted role for Huawei and said Britain had “sided with Beijing”. In July, the headline described the phase-out as siding with Trump over China. The two reports make the diplomatic stakes legible. They are not evidence of a trend across all Reuters coverage.",
       "assumption": "A switch of geopolitical sides tells us what changed in Britain's security and procurement choices.",
@@ -100,12 +101,12 @@
   "readerReview": {
     "fairReading": [
       {
-        "text": "The diplomatic frame was relevant. Both Reuters dispatches also explained the security judgment and restrictions. The January story included diversification; the July story included the new US rules and British security advice. This comparison does not establish a double standard, a false security concern, a sole motive or the current state of networks."
+        "text": "The diplomatic split mattered. The January dispatch covered diversification. In July, Reuters explained the US restrictions and British security advice. Under “HUAWEI ALTERNATIVE?” it named the incumbents Nokia and Ericsson and potential entrants Samsung and NEC. The timing of any new supplier’s arrival matters to the risk of relying on two firms."
       }
     ],
     "changeOurMind": "If the July story gave vendor concentration the same prominence as the diplomatic shift, our criticism of its emphasis would be weaker. If credible independent suppliers were available at comparable scale, the specific resilience trade-off in our satire would also be weaker.",
     "check": {
-      "prompt": "Compare the headline with the paragraphs on the US restrictions and the UK security advice. Which explanation is in the headline, and which is already in the story?",
+      "prompt": "Would you give the supplier question more prominence? What would you need to know about how quickly Samsung or NEC could step in?",
       "sourceLabel": "Read the July Reuters dispatch",
       "sourceUrl": "https://uk.investing.com/news/stock-market-news/huawei-faces-ban-in-britain-uncertainty-swirls-over-timing-extent-2161340"
     }

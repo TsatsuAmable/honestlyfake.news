@@ -39,7 +39,6 @@
     ]
   ],
   "reveal": "The invoice, newspaper item, supervisor and all dialogue in the opening are invented. The source did not report that any such bill was sent.",
-  "reflection": "Cumulative losses and losses an earlier approval would have prevented are different figures.",
   "source": {
     "url": "https://www.dailymaverick.co.za/article/2026-12-16-a-r50m-electricity-tariff-delay-puts-transalloys-jobs-on-the-line/?dm_campaign=top_reads&dm_medium=card-link&dm_position=6",
     "title": "A R50m electricity tariff delay puts Transalloys jobs on the line",
@@ -49,103 +48,64 @@
   "points": [
     {
       "id": "comparison",
-      "headline": "How much of the loss would a faster approval have avoided?",
+      "headline": "The smelter’s running bill",
       "fictionQuote": "The plant has been idle since winter. Its invoice covers the period since October, when the new tariff was submitted. The final line is marked payable immediately. The invoice made it into the evening paper. The calculation didn’t.",
       "sourceUrl": "https://www.dailymaverick.co.za/article/2026-12-16-a-r50m-electricity-tariff-delay-puts-transalloys-jobs-on-the-line/?dm_campaign=top_reads&dm_medium=card-link&dm_position=6",
       "sourceQuote": "pushing cumulative losses past R50-million",
-      "note": "Cumulative losses and losses an earlier approval would have prevented are different figures.",
+      "note": "The furnaces had already stopped before the October application.",
       "question": "How much of the loss would a faster approval have avoided?",
-      "context": "Daily Maverick’s headline attaches R50m to the tariff delay. The standfirst uses the more cautious 'While'; paragraph seven, beginning 'Yet more than six weeks', says the wait was 'pushing cumulative losses past R50-million.' The report gives the running loss, but doesn’t show how much a faster approval would have avoided. That is a point about what the article shows, not a claim that Transalloys never supplied evidence. Original reporting by Koena Mashale, Daily Maverick, 16 December 2026.",
+      "context": "Daily Maverick connects R50 million to the delay in its headline. The quoted passage describes cumulative losses while Transalloys waited.",
       "assumption": "The running loss can stand in for the loss caused by the delay.",
-      "take": "Cumulative losses and losses an earlier approval would have prevented are different figures.",
+      "take": "To price the delay, we need to know when the plant could have restarted, what it could have sold and which costs would have continued anyway.",
       "evidence": [
         {
-          "text": "The plant and its workers have good reasons to care about the delay. The report says cuts were paused, not cancelled, and January pay was uncertain. It also says three furnaces stopped in December 2025 and ferroalloy production halted in July, before the October concessionary submission. The regulator’s March consultation separately records the earlier furnace suspensions; its May statement confirms a six-month relaxation of the obligation to pay for a minimum volume of power, starting 1 July. That was not the same thing as the new price deal. The question is not whether cheaper power could help. It is what comparison justifies attaching the plant’s cumulative losses to the wait. That would require, among other things, a plausible date for approval and restart and an estimate of how its losses would differ under an earlier approval, allowing for restart lead-time, costs and sales. Faster approval could have reduced losses even if the plant still wouldn’t have made a profit.\n\n- "
+          "text": "The "
+        },
+        {
+          "text": "Daily Maverick report",
+          "url": "https://www.dailymaverick.co.za/article/2026-12-16-a-r50m-electricity-tariff-delay-puts-transalloys-jobs-on-the-line/?dm_campaign=top_reads&dm_medium=card-link&dm_position=6"
+        },
+        {
+          "text": " says three furnaces stopped in December 2025 and ferroalloy production halted in July 2026. The company submitted its proposal in October. Job cuts were on hold and January pay was uncertain.\n\n"
         },
         {
           "text": "NERSA’s consultation paper, especially §1.6",
           "url": "https://www.nersa.org.za/files/files/2026/03/_ConsultationPaper-temporaryamendmentoftakeorpayforTransalloys.pdf#page=3"
         },
         {
-          "text": ": the earlier furnace suspensions predated the October submission reported by Daily Maverick.\n- "
+          "text": ", records the earlier suspensions. "
         },
         {
           "text": "NERSA’s announcement, Transalloys section",
           "url": "https://www.nersa.org.za/files/files/2026/05/MediaStatement-NERSAapprovesamendmenttoEskomNegotiatedPricingAgreements_.pdf#page=1"
         },
         {
-          "text": ": the regulator temporarily relaxed a minimum-volume obligation, a separate intervention from a new rate.\n\nDaily Maverick’s headline attaches R50m to the tariff delay. The standfirst uses the more cautious 'While'; paragraph seven, beginning 'Yet more than six weeks', says the wait was 'pushing cumulative losses past R50-million.' The report gives the running loss, but doesn’t show how much a faster approval would have avoided. That is a point about what the article shows, not a claim that Transalloys never supplied evidence. "
-        },
-        {
-          "text": "Original reporting by Koena Mashale, Daily Maverick, 16 December 2026",
-          "url": "https://www.dailymaverick.co.za/article/2026-12-16-a-r50m-electricity-tariff-delay-puts-transalloys-jobs-on-the-line/?dm_campaign=top_reads&dm_medium=card-link&dm_position=6"
-        },
-        {
-          "text": "."
+          "text": ", describes separate relief from a minimum power purchase obligation for six months from 1 July. That relief left the price decision outstanding."
         }
       ]
     }
   ],
   "questions": [
-    "How much of the loss would a faster approval have avoided?",
-    "What would a plausible restart plan show about how much loss an earlier tariff decision could have avoided?"
-  ],
-  "interpretation": [
-    {
-      "label": "Technically true",
-      "body": [
-        {
-          "text": "The plant and its workers have good reasons to care about the delay. The report says cuts were paused, not cancelled, and January pay was uncertain. It also says three furnaces stopped in December 2025 and ferroalloy production halted in July, before the October concessionary submission. The regulator’s March consultation separately records the earlier furnace suspensions; its May statement confirms a six-month relaxation of the obligation to pay for a minimum volume of power, starting 1 July. That was not the same thing as the new price deal. The question is not whether cheaper power could help. It is what comparison justifies attaching the plant’s cumulative losses to the wait. That would require, among other things, a plausible date for approval and restart and an estimate of how its losses would differ under an earlier approval, allowing for restart lead-time, costs and sales. Faster approval could have reduced losses even if the plant still wouldn’t have made a profit.\n\n- "
-        },
-        {
-          "text": "NERSA’s consultation paper, especially §1.6",
-          "url": "https://www.nersa.org.za/files/files/2026/03/_ConsultationPaper-temporaryamendmentoftakeorpayforTransalloys.pdf#page=3"
-        },
-        {
-          "text": ": the earlier furnace suspensions predated the October submission reported by Daily Maverick.\n- "
-        },
-        {
-          "text": "NERSA’s announcement, Transalloys section",
-          "url": "https://www.nersa.org.za/files/files/2026/05/MediaStatement-NERSAapprovesamendmenttoEskomNegotiatedPricingAgreements_.pdf#page=1"
-        },
-        {
-          "text": ": the regulator temporarily relaxed a minimum-volume obligation, a separate intervention from a new rate."
-        }
-      ]
-    },
-    {
-      "label": "What the comparison shows",
-      "body": [
-        {
-          "text": "Daily Maverick’s headline attaches R50m to the tariff delay. The standfirst uses the more cautious 'While'; paragraph seven, beginning 'Yet more than six weeks', says the wait was 'pushing cumulative losses past R50-million.' The report gives the running loss, but doesn’t show how much a faster approval would have avoided. That is a point about what the article shows, not a claim that Transalloys never supplied evidence. "
-        },
-        {
-          "text": "Original reporting by Koena Mashale, Daily Maverick, 16 December 2026",
-          "url": "https://www.dailymaverick.co.za/article/2026-12-16-a-r50m-electricity-tariff-delay-puts-transalloys-jobs-on-the-line/?dm_campaign=top_reads&dm_medium=card-link&dm_position=6"
-        },
-        {
-          "text": "."
-        }
-      ]
-    }
+    "When could production realistically have resumed?",
+    "Which bills would the plant still have paid, even with cheaper power?"
   ],
   "readerReview": {
     "fairReading": [
       {
-        "text": "The report describes structural power costs, an earlier shutdown, tariff relief elsewhere that accompanied restarts, and the regulator’s concern over shifting costs. Eskom’s "
+        "text": "The wait could have prolonged losses and put jobs at risk. The report describes restarts elsewhere, and Eskom’s "
       },
       {
         "text": "interim commentary",
         "url": "https://www.eskom.co.za/wp-content/uploads/2026/11/Eskom-November-2027-Interim-Commentary.pdf#page=4"
       },
       {
-        "text": " also describes ferrochrome production ramping up elsewhere after concessionary rates. Those are different operations. The report’s most charitable reading is that waiting prolonged losses and put jobs at risk, not that the delay created the whole crisis. But the R50m framing does not show how much of the loss the wait added. An attributable company estimate with a transparent restart counterfactual could defeat or narrow this criticism. Nothing here proves that faster approval would have made no difference, that the regulator was right to wait, that the company actually sent a bill or that any worker lost a job."
+        "text": " records rising ferrochrome production at other operations. An earlier decision could have helped Transalloys even if its plant still ran at a loss."
       }
     ],
     "changeOurMind": "An attributable estimate with a plausible earlier restart and transparent costs and sales would narrow or defeat this criticism.",
     "check": {
-      "prompt": "How much of the loss would a faster approval have avoided?",
-      "sourceLabel": "Check the source",
+      "prompt": "Which furnaces had stopped before the application for a new rate?",
+      "sourceLabel": "Read NERSA’s account of the shutdowns",
       "sourceUrl": "https://www.nersa.org.za/files/files/2026/03/_ConsultationPaper-temporaryamendmentoftakeorpayforTransalloys.pdf#page=3"
     }
   },
