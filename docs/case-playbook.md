@@ -8,6 +8,12 @@ Record the selection rule, why the story qualifies, how you searched for evidenc
 
 Choose the device after identifying the mechanism. Actor inversion can make a possible double standard visible, but cannot establish a reader effect without a separate test. Drop or narrow the swap if legal or geopolitical differences change the claim. Use scale contrast for a missing denominator, chronology for a missing action, bureaucratic translation when unequal obligations hide behind polite language, and genre parody when the format lends a claim more certainty than the evidence. The device is a tool, not the subject of the story. Don't use a swap simply because the last piece did.
 
+### Comparing two real reports
+
+When the reporting itself supplies the contrast, put a factual draft in `src/content/cases/analysis/<slug>.json`. Pair the two original headlines in date order. Link the actions and responses, distinguish allegations from established facts, credit prior local reporting, and explain where the parallel breaks down. Keep the reader check and the disclosure. Omit the fictional opening and reveal.
+
+Use `HFN_PREVIEW=1 npm run dev` to review `/analysis/<slug>/` alongside the homepage and archive. Check both headlines together on a phone and the side-by-side comparison on desktop. The same editorial approval and reader challenge rules apply to both formats.
+
 ### Give the reader a real place to stand
 
 Use a real town, city, region or country when its name makes the stakes recognisable. A specific place people know or care about puts them closer to the scene than an invented country does. This matters most in actor inversion, where familiarity helps the reader notice whether their judgement changes, but it can also ground an ordinary scene without a swap. Pick the place because its role fits the finding, not just because it is famous.

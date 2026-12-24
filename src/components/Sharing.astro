@@ -36,7 +36,8 @@ import { satireLabel } from '../lib/satire-label';
     const manual=tools.querySelector(".share-manual"), native=tools.querySelector("[data-native]");
     const url = new URL(location.href); url.search=""; url.hash=tools.dataset.share;
     const kind = tools.dataset.kind;
-    const label = kind === "analysis" ? "Analysis of a satirical story"
+    const label = kind === "report" ? "Media analysis"
+      : kind === "analysis" ? "Analysis of a satirical story"
       : kind === "comparison" ? "Satire vs. the original report" : satireLabel;
     const headline = label + ": " + tools.dataset.title;
     const data={title:headline, text:headline, url:url.href};

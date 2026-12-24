@@ -6,7 +6,7 @@ test('archive card headlines are bold links without underlines', async ({ page }
   await page.goto('/archive/');
   const first = page.locator(headline).first();
   await expect(first).toBeVisible();
-  await expect(first).toHaveAttribute('href', /\/cases\//);
+  await expect(first).toHaveAttribute('href', /\/(?:cases|analysis)\//);
   await expect(first).toHaveCSS('font-weight', '700');
   await expect(first).toHaveCSS('text-decoration-line', 'none');
   if (!(await page.evaluate(() => matchMedia('(hover: none)').matches))) {

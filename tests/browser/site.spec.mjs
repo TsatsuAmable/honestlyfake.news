@@ -95,6 +95,7 @@ test('story-card tag pills use red fill and white text when interacted with', as
 
 test('story-card tags open the archive with exact matches and a removable filter', async ({ page, isMobile }) => {
   await page.goto('/');
+  const catalog = await (await page.request.get('/archive/catalog.json')).json();
   const tag = 'Public policy';
   const tagLink = page.locator(`${homepageCard} .topics`).getByRole('link', { name: tag, exact: true }).first();
   await expect(tagLink).toBeVisible();
@@ -104,19 +105,19 @@ test('story-card tags open the archive with exact matches and a removable filter
     await tagLink.press('Enter');
   }
   await expect(page).toHaveURL(url => url.pathname === '/archive/' && url.searchParams.get('theme') === tag);
-  const matches = published.filter(({ data }) => data.tags.includes(tag));
+  const matches = catalog.filter(story => story.themes.includes(tag));
   await expect(page.locator('#arc-status')).toHaveText(`${matches.length} stories found.`);
   const headlines = page.locator('#arc-results h2 a');
   await expect(headlines).toHaveCount(matches.length);
   expect((await headlines.evaluateAll(links => links.map(link => link.getAttribute('href')))).sort())
-    .toEqual(matches.map(({ slug }) => '/cases/' + slug + '/').sort());
+    .toEqual(matches.map(story => story.href).sort());
   const remove = page.getByRole('link', { name: 'Remove theme: ' + tag });
   await expect(remove).toBeVisible();
   await expectNoHorizontalScroll(page);
   await remove.click();
   await expect(page).toHaveURL(url => url.pathname === '/archive/' && !url.searchParams.has('theme'));
   await expect(page.locator('#arc-applied')).toBeHidden();
-  await expect(headlines).toHaveCount(published.length);
+  await expect(headlines).toHaveCount(Math.min(20, catalog.length));
 });
 
 test('archive search finds a story by its real-world subject', async ({ page, isMobile }) => {
@@ -463,8 +464,9 @@ test('archive art appears beside desktop stories without downloading it on phone
   for (const url of ['/archive/', '/archive/?q=Chagos']) {
     await page.goto(url);
     if (url.includes('?')) await expect(page.locator('#arc-status')).toContainText('found.');
-    const rows = page.locator('#arc-results > li');
+    const rows = page.locator('#arc-results > li').filter({ has: page.locator('a[href^="/cases/"]') });
     const row = rows.first();
+    await expect(row).toBeVisible();
     const img = row.locator('.arc-thumb img');
     if (isMobile) {
       await expect(img).toBeHidden();
