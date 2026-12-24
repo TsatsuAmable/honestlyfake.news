@@ -35,7 +35,10 @@ export async function getStaticPaths() {
       }
     }
   }
-  validateChallengeTargets(new Map(cases.filter(({ data }) => data.editorial.status === 'approved').map(entry => [entry.id, new Set(entry.data.points.map(point => point.id))])));
+  const analyses = await getCollection('analysis');
+  const all = [...cases, ...analyses];
+  if (new Set(all.map(entry => entry.id)).size !== all.length) throw new Error('Story IDs must be unique across formats');
+  validateChallengeTargets(new Map(all.filter(({ data }) => data.editorial.status === 'approved').map(entry => [entry.id, new Set(entry.data.points.map(point => point.id))])));
   const approved = cases.filter(({ data }) => data.editorial.status === 'approved')
     .map(({ id, data }) => {
       const illustration = (articleArt as Record<string, typeof data.illustration>)[id] ?? data.illustration;

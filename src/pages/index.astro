@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { getAnalyses } from '../lib/story-catalog';
 import { storyRegion } from '../lib/story-region';
 import { storyTeaser } from '../lib/story-teaser';
 import Site from '../layouts/Site.astro';
@@ -12,6 +13,8 @@ const preview = process.env.HFN_PREVIEW === '1';
 const publishedAt = (data: any) => data.editorial.status === 'approved' ? data.editorial.approvedAt : '';
 const stories = (await getCollection('cases', ({ data }) => preview || data.editorial.status === 'approved'))
   .sort((a, b) => Date.parse(publishedAt(b.data) || '1970-01-01') - Date.parse(publishedAt(a.data) || '1970-01-01') || a.id.localeCompare(b.id));
+const analyses = await getAnalyses();
+const [feature] = analyses;
 const introductions = Object.entries(firstReads).filter(([slug]) =>
   stories.some(({ id, data }) => id === slug && data.editorial.status === 'approved'));
 const mobileStoryLimit = 6;
@@ -20,8 +23,8 @@ const leadStoryLimit = 3;
 const desktopMedia = '(min-width:52rem)';
 const transparentPixel = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const options = (items: string[]) => [...new Set(items)].sort((a, b) => a.localeCompare(b));
-const regions = options(stories.flatMap(({ data }) => data.regions ?? []));
-const themes = options(stories.flatMap(({ data }) => data.tags));
+const regions = options([...stories.flatMap(({ data }) => data.regions ?? []), ...analyses.flatMap(a => a.regions)]);
+const themes = options([...stories.flatMap(({ data }) => data.tags), ...analyses.flatMap(a => a.themes)]);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const artById = articleArt as Record<string, (typeof stories)[number]['data']['illustration']>;
 const variantsByPath = illustrationVariants as Record<string, number[]>;
@@ -35,7 +38,7 @@ const leadArt = (id: string, data: (typeof stories)[number]['data']) => {
 };
 const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
 ---
-<Site title="HonestlyFake.news" description="Fictional news briefs from HonestlyFake.news." hideMasthead mainId="browse">
+<Site mediaAnalysis={!!feature} title="HonestlyFake.news" description={feature ? 'Satire and factual media analysis from HonestlyFake.news.' : 'Fictional news briefs from HonestlyFake.news.'} hideMasthead mainId="browse">
 <div class="home" id="top">
   <aside class="home-menu">
     <div class="brand-sidebar">
@@ -75,7 +78,7 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
         const primaryRegion = storyRegion(id, data.regions);
         const isLead = index < leadStoryLimit;
         const illustration = isLead ? leadArt(id, data) : undefined;
-        return <li data-lead={isLead || undefined} class:list={['case-card', { 'desktop-only-card': index >= mobileStoryLimit, latest: index === 0 && !!date }]} data-case data-regions={JSON.stringify(data.regions ?? [])} data-themes={JSON.stringify(data.tags)}>
+        return <><li data-lead={isLead || undefined} class:list={['case-card', { 'desktop-only-card': index >= mobileStoryLimit, latest: index === 0 && !!date }]} data-case data-regions={JSON.stringify(data.regions ?? [])} data-themes={JSON.stringify(data.tags)}>
           {illustration && <a class="image-enlarge" href={base + illustration.path} aria-label={`Enlarge image for ${data.title}`}><picture class="lead-picture">
             {illustration.webpSrcset && <source media={desktopMedia} type="image/webp" srcset={illustration.webpSrcset} sizes="(min-width:68rem) 34vw, (min-width:52rem) 65vw, 1px" />}
             <source media={desktopMedia} srcset={base + illustration.path} />
@@ -88,7 +91,14 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
           <h2><a href={base + 'cases/' + encodeURIComponent(id) + '/'}>{data.title}</a></h2>
           <p class="listing-teaser">{storyTeaser(id, data)}</p>
           <ul class="topics" aria-label="Topics">{data.tags.map(tag => <li><a href={base + 'archive/?theme=' + encodeURIComponent(tag)}>{tag}</a></li>)}</ul>
-        </li>;
+        </li>
+        {feature && index === Math.min(leadStoryLimit, stories.length) - 1 &&
+          <li class="report-feature">
+            <div><span class="label">Media analysis{!feature.date && ' · Draft'}</span>
+              <p>Meanwhile, in this universe…</p></div>
+            <div><h2><a href={feature.href}>{feature.title}</a></h2><p>{feature.teaser}</p></div>
+          </li>}
+        </>;
       })}
     </ul>
     {introductions.length > 0 && <nav class="first-reads" aria-label="First reads">
@@ -115,6 +125,14 @@ const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
 #case-status:empty{display:none}
 .case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(16rem,100%),1fr));gap:1rem;margin:0;padding:0;list-style:none}
 .case-card{padding:clamp(.8rem,2.5vw,1.35rem);border:1px solid var(--border);background:var(--cream);overflow-wrap:anywhere}
+.report-feature{position:relative;grid-column:1/-1;display:grid;grid-template-columns:1fr 2fr;align-items:center;gap:.8rem 1.5rem;border-block:2px solid var(--ink);padding:1rem .25rem}
+.report-feature p{margin:0;font-size:.94rem;line-height:1.45}
+.report-feature div:first-child p{font:italic 1.25rem/1.25 var(--serif);color:var(--muted)}
+.report-feature h2{font:700 clamp(1.5rem,2.3vw,2rem)/1.1 var(--serif);letter-spacing:-.03em;margin:0 0 .25rem}
+.report-feature h2 a{color:var(--ink);text-decoration:none}
+.report-feature h2 a:after{content:"";position:absolute;inset:0}
+.report-feature h2 a:hover,.report-feature h2 a:focus-visible{color:var(--red)}
+@media(max-width:51.999rem){.report-feature{grid-template-columns:1fr;gap:.5rem}}
 .image-enlarge{display:none}
 .case-card .card-date time{white-space:nowrap}
 .case-card.latest{background:var(--blue)}

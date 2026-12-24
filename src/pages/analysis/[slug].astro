@@ -1,0 +1,133 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import Inline from '../../components/Inline.astro';
+import ReaderChallenges from '../../components/ReaderChallenges.astro';
+import ReaderReview from '../../components/ReaderReview.astro';
+import Share from '../../components/Share.astro';
+import Sharing from '../../components/Sharing.astro';
+import { challengesFor } from '../../lib/reader-challenges';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('analysis', ({ data }) =>
+    process.env.HFN_PREVIEW === '1' || data.editorial.status === 'approved');
+  return articles.map(entry => ({ params: { slug: entry.id }, props: { entry } }));
+}
+interface Props { entry: CollectionEntry<'analysis'> }
+const { entry } = Astro.props;
+const { data } = entry;
+const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+const groups = data.points.map(point => ({
+  point: point.id, headline: point.headline, ...challengesFor(entry.id, point.id)
+})).filter(group => group.items.length || group.intake);
+---
+<Site title={`Media analysis · ${data.title} | HonestlyFake.news`} description={data.summary}
+  type="article" mediaAnalysis showArchiveSearch aiDisclosure={data.aiDisclosure}>
+  <main id="main-content" tabindex="-1">
+    <article aria-labelledby="headline">
+      <div class="intro-line">
+        <div>
+          <p class="label">Media analysis · {data.editorial.status === 'draft' ? 'Draft' :
+            <time datetime={data.editorial.approvedAt}>{date.format(new Date(data.editorial.approvedAt))}</time>}</p>
+          <p class="series">Meanwhile, in this universe…</p>
+        </div>
+        <Share title={data.title} kind="report" />
+      </div>
+      <h1 id="headline">{data.title}</h1>
+      <p class="deck">{data.standfirst}</p>
+      <div class="reports">
+        {data.reports.map((report, i) =>
+          <a class="report-title" href={report.url} id={`report-${i+1}`}>
+            <span class="line"><span>{report.publication} <svg aria-hidden="true" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 10.5l9-9m-7 0h7v7"/></svg></span>
+              <time datetime={report.date}>{date.format(new Date(report.date))}</time>
+            </span>
+            <h2>{report.title}</h2>
+            <span class="credit">{report.credit}</span>
+          </a>
+        )}
+        {data.reports.map(({event, action, reply}, i) => {
+          const [before, after] = reply.quote.split(reply.highlight);
+          return <section class="event" aria-labelledby={`report-${i+1}`}>
+            <div class="action">
+              <h3 class="label">{event}</h3>
+              <p><Inline parts={action} /></p>
+            </div>
+            <figure>
+              <figcaption class="label">{reply.label}</figcaption>
+              <blockquote cite={reply.url}>“{before}<mark>{reply.highlight}</mark>{after}”</blockquote>
+              <a class="speaker" href={reply.url}>{reply.speaker} <svg aria-hidden="true" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 10.5l9-9m-7 0h7v7"/></svg></a>
+            </figure>
+          </section>;
+        })}
+      </div>
+      <div class="reading">
+        <p class="report-context"><Inline parts={data.context} /></p>
+        {data.points.map(point => (
+          <section id={`share-${point.id}`} class="reading-point">
+            <div class="pair-top">
+              <h2>{point.headline}</h2>
+              <Share kind="report" target={`share-${point.id}`} title={`${data.title} — ${point.headline}`} />
+            </div>
+            <p><Inline parts={point.body} /></p>
+            {point.closing && <p class="closing"><Inline parts={point.closing} /></p>}
+            {groups.some(group => group.point === point.id && group.intake) &&
+              <a class="challenge-link" href={`#challenge-${point.id}`}>Challenge this reading privately ↓</a>}
+          </section>
+        ))}
+      </div>
+      <ReaderReview review={data.readerReview} preserveInterpretationLink={false}>
+        <ReaderChallenges groups={groups} article={entry.id} />
+      </ReaderReview>
+    </article>
+  </main>
+  <Sharing />
+</Site>
+<style>
+  article{padding-top:clamp(1rem,2.8vw,2.1rem);overflow-wrap:anywhere}
+  p,figure,blockquote,h2,h3{margin:0}
+  .intro-line,.line{display:flex;align-items:center;justify-content:space-between;gap:.25rem .75rem}
+  .intro-line :global(.article-share){position:relative;inset:auto;flex:none}
+  .label,.line{font:800 .73rem/1.4 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--red)}
+  .intro-line .label{margin:0 0 .18rem}
+  .series{font:italic clamp(1.04rem,2vw,1.35rem)/1.2 var(--serif);color:var(--muted)}
+  h1{font:700 clamp(2.4rem,5.4vw,4.6rem)/1.02 var(--serif);letter-spacing:-.048em;margin:.75rem 0 .65rem;text-wrap:balance}
+  .deck{font:400 clamp(1.05rem,2vw,1.3rem)/1.4 var(--sans);margin:0 0 1.35rem;text-wrap:pretty}
+  .reports{display:grid;border-block:2px solid var(--ink)}
+  .report-title{display:block;text-decoration:none;color:var(--ink);padding:1rem 0;border-bottom:1px solid var(--border)}
+  .line{flex-wrap:wrap}
+  .line time,.credit{color:var(--muted)}
+  .credit,.speaker{font:600 .83rem/1.4 var(--sans)}
+  h2{font:bold clamp(1.52rem,2.5vw,2rem)/1.12 var(--serif);letter-spacing:-.03em;text-wrap:pretty}
+  .report-title h2{margin:.45rem 0 .3rem}
+  .report-title:hover h2,.report-title:focus-visible h2{color:var(--red)}
+  .event{padding:1.2rem 0 1.4rem}
+  .action p,.reading-point p{font:400 clamp(1.03rem,1.5vw,1.13rem)/1.55 var(--sans);text-wrap:pretty}
+  .label{margin-bottom:.45rem}
+  figure{margin-top:1rem;padding:.25rem 0 .25rem 1rem;border-left:3px solid var(--border)}
+  blockquote{font:italic clamp(1.3rem,2vw,1.6rem)/1.3 var(--serif);letter-spacing:-.012em;text-wrap:pretty}
+  mark{color:inherit;background:linear-gradient(transparent 64%,var(--blue) 64%)}
+  .speaker{display:inline-block;color:var(--muted);margin-top:.6rem}
+  .reading{max-width:46rem;margin:0 auto}
+  .report-context{padding:1.35rem 0;font-size:.99rem;line-height:1.55;color:var(--muted);border-bottom:1px solid var(--border)}
+  .reading-point{margin:1.35rem 0}
+  .reading-point .pair-top{align-items:center;margin:0 0 .45rem}
+  .reading-point .closing{margin:1rem 0;border-left:3px solid var(--red);padding-left:1rem;font:400 clamp(1.35rem,2.2vw,1.75rem)/1.32 var(--serif);letter-spacing:-.02em}
+  .challenge-link{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+  @media(max-width:43.74rem){
+    .event+.event{border-top:1px solid var(--border)}
+    .report-title:nth-child(2){border-bottom:2px solid var(--ink)}
+    .line,.label{font-size:.675rem;letter-spacing:.085em}
+    .report-title{padding:.8rem 0}
+    .report-title h2{font-size:clamp(1.3rem,5.8vw,1.6rem)}
+    .intro-line{gap:.4rem}
+    .intro-line :global(.article-share>summary){font-size:.8rem;padding-inline:.5rem}
+  }
+  @media(min-width:43.75rem){
+    .reports{position:relative;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(2rem,5vw,4rem)}
+    .reports:after{content:'';position:absolute;inset-block:1.25rem;left:50%;border-left:1px solid var(--border)}
+    .report-title{padding:1.3rem 0;display:flex;flex-direction:column;align-items:stretch}
+    .report-title .credit{margin-top:auto}
+    .event{display:grid;grid-row:span 2;grid-template-rows:subgrid}
+    figure{border:0;border-top:1px solid var(--border);padding:1.1rem 0 0}
+  }
+</style>

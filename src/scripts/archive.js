@@ -54,6 +54,11 @@ function card(story) {
   heading.append(anchor);
   const copy = node('div', '');
   copy.className = 'arc-story';
+  if (story.kind === 'analysis') {
+    const label = node('span', 'Media analysis');
+    label.className = 'label';
+    copy.append(label);
+  }
   copy.append(heading, node('p', story.teaser ?? story.summary));
   li.append(copy);
   if (story.date) {

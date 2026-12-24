@@ -1,0 +1,97 @@
+{
+  "editorial": { "status": "draft" },
+  "title": "Who gets to choose Belize’s friends?",
+  "standfirst": "Al Jazeera ran these headlines 71 days apart. Read them together.",
+  "summary": "China barred Belize’s foreign minister. The US revoked a former minister’s visa. Each government defended Belize’s freedom to choose when the other acted.",
+  "teaser": "Two Al Jazeera headlines, 71 days apart. Washington and Beijing take turns defending Belize’s freedom to choose.",
+  "regions": ["Latin America & Caribbean", "Asia", "North America"],
+  "tags": ["Sovereignty", "Foreign policy", "Media framing"],
+  "reports": [
+    {
+      "publication": "Al Jazeera",
+      "date": "2026-10-12",
+      "credit": "AFP and Reuters",
+      "title": "China sanctions Paraguay, Belize ministers over Taiwan ties",
+      "url": "https://www.aljazeera.com/news/2026/10/12/china-sanctions-paraguay-belize-ministers-over-taiwan-ties",
+      "event": "October · China acts",
+      "action": [
+        { "text": "Belize’s foreign minister, Francis Fonseca, backed keeping diplomatic ties with Taiwan. " },
+        { "text": "China barred him from entering the country", "url": "https://www.mfa.gov.cn/web/wjbxw_new/202610/t20261012_12038393.shtml" },
+        { "text": ", banned dealings with him and ordered a freeze on any assets he held in China." }
+      ],
+      "reply": {
+        "label": "Washington’s reply",
+        "quote": "The Trump administration opposes coercion and aggression by China against countries in our hemisphere for exercising their sovereign rights.",
+        "highlight": "exercising their sovereign rights",
+        "speaker": "Tommy Pigott, US State Department",
+        "url": "https://www.greaterbelize.com/us-condemns-chinas-coercion-after-belize-minister-sanctioned/"
+      }
+    },
+    {
+      "publication": "Al Jazeera",
+      "date": "2026-12-22",
+      "credit": "Al Jazeera Staff and AFP",
+      "title": "China decries US disruption of its Latin America ties after visas revoked",
+      "url": "https://www.aljazeera.com/news/2026/12/22/china-decries-us-disruption-of-its-latin-america-ties-after-visas-revoked",
+      "event": "November · The US acts",
+      "action": [
+        { "text": "Godfrey Smith, a former Belizean foreign minister, wanted Belize to switch recognition from Taiwan to Beijing. The US " },
+        { "text": "revoked his visa on 7 November", "url": "https://lovefm.com/sc-godfrey-smith-says-u-s-embassy-offered-no-clear-explanation-for-visa-revocation/" },
+        { "text": ". The notice gave no specific reason. Explaining the decision on 21 December, Washington " },
+        { "text": "accused him", "url": "https://www.forth.news/lists/state/CiFHb85oT6X2ZLWxbSzxM" },
+        { "text": " of spreading propaganda for the Chinese Communist Party. It offered no supporting evidence in that statement." }
+      ],
+      "reply": {
+        "label": "Beijing’s reply",
+        "quote": "[Latin American and Caribbean] countries are independent sovereign countries, not someone’s backyard, hence they have the right to independently choose development paths and cooperation partners.",
+        "highlight": "independently choose development paths and cooperation partners",
+        "speaker": "Guo Jiakun, Chinese foreign ministry",
+        "url": "https://www.mfa.gov.cn/eng/xw/fyrbt/lxjzh/202612/t20261222_12084362.html"
+      }
+    }
+  ],
+  "context": [
+    { "text": "Belizean reporter Paul Lopez " },
+    { "text": "put the two cases together on News Five", "url": "https://www.greaterbelize.com/belizes-foreign-policy-faces-global-pressure/" },
+    { "text": " in November, before Washington publicly explained its decision. Al Jazeera’s December report names Smith but leaves Fonseca out." }
+  ],
+  "points": [
+    {
+      "id": "limits",
+      "headline": "Where the comparison stops",
+      "body": [
+        { "text": "Beijing explicitly cited Belize’s ties with Taiwan. Washington alleged that Smith acted on the Chinese Communist Party’s behalf. " },
+        { "text": "Smith says", "url": "https://www.greaterbelize.com/senior-counsel-godfrey-smith-barred-from-u-s-travel/" },
+        { "text": " he arranged exchanges with Chinese officials and denies receiving payment from the Chinese government. The public record does not establish that the US revoked his visa simply for taking a position." }
+      ]
+    },
+    {
+      "id": "belize",
+      "headline": "The view from Belize",
+      "body": [
+        { "text": "In October, Prime Minister John Briceño " },
+        { "text": "condemned China’s sanctions", "url": "https://focustaiwan.tw/politics/202610140023" },
+        { "text": " and stood by Taiwan. Asked about Smith in November, before Washington made its allegation public, he acknowledged that the US could decide whom to admit." }
+      ],
+      "closing": [
+        { "text": "He " },
+        { "text": "saw no reason", "url": "https://www.greaterbelize.com/prime-minister-and-foreign-minister-shocked-by-smiths-visa-cancellation/" },
+        { "text": " why the man arguing the other side should lose his US visa." }
+      ]
+    }
+  ],
+  "readerReview": {
+    "fairReading": [
+      { "text": "Al Jazeera’s " },
+      { "text": "December brief", "url": "https://www.aljazeera.com/news/2026/12/22/china-decries-us-disruption-of-its-latin-america-ties-after-visas-revoked" },
+      { "text": " covers Beijing’s response to nine visa decisions across four countries. It reports the lack of public evidence and gives space to a denial. Leaving out the October case tells us nothing about the editors’ motives." }
+    ],
+    "changeOurMind": "Evidence that the party directed Smith’s work would weaken the parallel with a minister carrying out Belize’s own policy. Evidence that Washington acted on his views alone would strengthen it.",
+    "check": {
+      "prompt": "Read the Belize paragraph. What evidence would persuade you that Smith was taking instructions from Beijing? Would you ask for the same evidence if he were arguing for closer ties with Washington?",
+      "sourceLabel": "Read the US statement of 21 December",
+      "sourceUrl": "https://www.forth.news/lists/state/CiFHb85oT6X2ZLWxbSzxM"
+    }
+  },
+  "aiDisclosure": "AI assisted with research, source comparison and drafting. The two headlines and official responses are quoted from the linked sources. Brackets expand an abbreviation."
+}

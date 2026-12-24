@@ -9,10 +9,11 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const archive = base + 'archive/';
 const withBase = (url: string) => url.startsWith(base) ? url : base + url.replace(/^\/+/, '');
 const catalog = await getStoryCatalog();
+const hasAnalysis = catalog.some(story => story.kind === 'analysis');
 const options = (key: 'regions' | 'themes') => [...new Set(catalog.flatMap(story => story[key]))].sort((a,b) => a.localeCompare(b));
 const dateLabel = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
 ---
-<Site title="All stories · HonestlyFake.news" description="Browse and search the HonestlyFake.news story archive." hideMasthead>
+<Site mediaAnalysis={hasAnalysis} title="All stories · HonestlyFake.news" description="Browse and search the HonestlyFake.news story archive." hideMasthead>
 <div id="top" class="archive" data-archive={archive}>
   <aside>
     <div class="brand-sidebar"><a class="logo logo-link" href={base}>honestlyfake<b>.news</b></a><BrandTagline /></div>
@@ -47,7 +48,9 @@ const dateLabel = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZo
         </div>
       </form>
     </div>
-    <p class="reading-guide">Satire first. Then check the real reporting.</p>
+    <p class="reading-guide">{hasAnalysis
+      ? 'Browse satire and factual media analysis. Follow the links to check the reporting.'
+      : 'Satire first. Then check the real reporting.'}</p>
     <noscript><p>Search and filters need JavaScript. You can still browse all stories below.</p></noscript>
     <section id="arc-applied" aria-label="Active filters" hidden>
       <div class="applied-filters"><strong>Active filters:</strong><span id="arc-filter-links"></span><a id="arc-clear" href={archive}>Clear filters</a></div>
@@ -73,7 +76,7 @@ const dateLabel = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZo
     </div>
     <ul id="arc-results">
       {page.data.map(story => <li class:list={[{ 'arc-has-thumb': story.thumbnail }]}>
-        <div class="arc-story"><h2><a href={story.href}>{story.title}</a></h2><p>{story.teaser}</p>{story.date && <span class="card-date"><time datetime={story.date}>{dateLabel.format(new Date(story.date))}</time>{story.primaryRegion ? <> · <span class="card-regions">{story.primaryRegion}</span></> : null}{story.sourceLocation && ' · Based on reporting about ' + story.sourceLocation}</span>}</div>
+        <div class="arc-story">{story.kind === 'analysis' && <span class="label">Media analysis</span>}<h2><a href={story.href}>{story.title}</a></h2><p>{story.teaser}</p>{story.date && <span class="card-date"><time datetime={story.date}>{dateLabel.format(new Date(story.date))}</time>{story.primaryRegion ? <> · <span class="card-regions">{story.primaryRegion}</span></> : null}{story.sourceLocation && ' · Based on reporting about ' + story.sourceLocation}</span>}</div>
         {story.thumbnail && <picture class="arc-thumb">
           <source media="(min-width:52rem)" srcset={story.thumbnail} />
           <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="144" height="72" loading="lazy" decoding="async" />

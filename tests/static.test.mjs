@@ -11,6 +11,9 @@ const dir = 'src/content/cases';
 const cases = readdirSync(dir).filter(f => f.endsWith('.json')).map(f => ({
   slug: f.slice(0, -5), data: JSON.parse(readFileSync(`${dir}/${f}`, 'utf8'))
 }));
+const analyses = readdirSync(dir + '/analysis').filter(f => f.endsWith('.json')).map(f => ({
+  slug: f.slice(0, -5), data: JSON.parse(readFileSync(dir + '/analysis/' + f, 'utf8'))
+}));
 const visible = data => preview || data.editorial.status === 'approved';
 const decode = value => value.replace(/&(amp|quot|apos|lt|gt|#39);/g, (_, key) => ({amp:'&',quot:'"',apos:"'",'#39':"'",lt:'<',gt:'>'})[key]);
 
@@ -77,7 +80,7 @@ test('the rendered archive index finds Chagos beyond the fictional headline', ()
   assert.ok(island);
   assert.doesNotMatch(island.title, /Chagos/i);
   assert.match(island.body, /Chagos/i);
-  assert.ok(indexed.every(entry => entry.href.startsWith((process.env.SITE_BASE || '/').replace(/\/?$/, '/') + 'cases/')));
+  assert.ok(indexed.every(entry => entry.href.startsWith((process.env.SITE_BASE || '/').replace(/\/?$/, '/') + (entry.kind === 'analysis' ? 'analysis/' : 'cases/'))));
   const expected = Math.min(cases.filter(({ data }) => visible(data)).length, 8);
   assert.equal([...home.matchAll(/data-case(?=[\s=>])/g)].length, expected);
   assert.equal([...home.matchAll(/class="case-card desktop-only-card"/g)].length, Math.max(0, expected - 6));
@@ -128,13 +131,16 @@ test('stories with teaser art expose a large card and a real JPEG', () => {
 });
 
 test('plain share text leads with a cue and has just one destination URL', () => {
-  for (const { slug, data } of cases.filter(({ data }) => visible(data))) {
-    const story = readFileSync(`dist/cases/${slug}/index.html`, 'utf8');
+  for (const { slug, data } of [...cases, ...analyses].filter(({ data }) => visible(data))) {
+    const section = data.reports ? 'analysis' : 'cases';
+    const story = readFileSync(`dist/${section}/${slug}/index.html`, 'utf8');
     const script = [...story.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(([, body]) => body.includes('const shareMenus ='))?.[1];
     assert.ok(script, 'Rendered sharing script');
     const actualTitle = story.match(/<details[^>]*data-share(?:="")?(?=\s|>)[^>]*data-title="([^"]+)"/)?.[1];
     assert.equal(actualTitle && decode(actualTitle), data.title, 'Whole-article share uses the story headline');
-    const defs = [{ share: '', title: data.title, kind: 'fiction' }, ...data.points.flatMap(point => [
+    const defs = data.reports ? [{ share: '', title: data.title, kind: 'report' },
+      ...data.points.map(p => ({ share: 'share-' + p.id, title: data.title + ' — ' + p.headline, kind: 'report' }))
+    ] : [{ share: '', title: data.title, kind: 'fiction' }, ...data.points.flatMap(point => [
       { share: 'evidence-' + point.id, title: point.question, kind: 'analysis' },
       { share: 'share-' + point.id, title: point.headline, kind: 'comparison' },
     ])];
@@ -149,7 +155,7 @@ test('plain share text leads with a cue and has just one destination URL', () =>
       node('[data-native]').addEventListener = (_, callback) => { node('[data-native]').click = callback; };
       return { dataset, links, addEventListener: () => {}, querySelector: node, querySelectorAll: () => links };
     });
-    const location = new URL('https://honestlyfake.news/cases/' + slug + '/');
+    const location = new URL('https://honestlyfake.news/' + section + '/' + slug + '/');
     runInNewContext(script, {
       URL, URLSearchParams, location,
       document: { querySelectorAll: () => menus, getElementById: () => null, addEventListener: () => {} },
@@ -157,7 +163,7 @@ test('plain share text leads with a cue and has just one destination URL', () =>
     });
     for (const menu of menus) {
       const expectedUrl = location.href + (menu.dataset.share ? '#' + menu.dataset.share : '');
-      const label = { fiction: 'Satire · From a parallel universe', analysis: 'Analysis of a satirical story', comparison: 'Satire vs. the original report' }[menu.dataset.kind];
+      const label = { report: 'Media analysis', fiction: 'Satire · From a parallel universe', analysis: 'Analysis of a satirical story', comparison: 'Satire vs. the original report' }[menu.dataset.kind];
       const expectedTitle = label + ': ' + menu.dataset.title;
       for(const link of menu.links) {
         const params = new URL(link.href).searchParams;
@@ -325,15 +331,15 @@ test('lead illustrations retain alt text without boilerplate or empty captions',
 
 test('private feedback matches every approved target and the demo never ships in release', () => {
   const pilot = JSON.parse(readFileSync('src/data/challenge-pilot.json', 'utf8'));
-  const rendered = readdirSync('dist/cases', { withFileTypes: true })
-    .filter(entry => entry.isDirectory() && existsSync(`dist/cases/${entry.name}/index.html`))
-    .map(entry => ({ slug: entry.name, html: readFileSync(`dist/cases/${entry.name}/index.html`, 'utf8') }));
+  const rendered = ['cases', 'analysis'].filter(dir => existsSync('dist/' + dir)).flatMap(dir => readdirSync('dist/' + dir, { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && existsSync(`dist/${dir}/${entry.name}/index.html`))
+    .map(entry => ({ slug: entry.name, html: readFileSync(`dist/${dir}/${entry.name}/index.html`, 'utf8') })));
   const html = rendered.find(page => page.slug === pilot.article)?.html;
   assert.ok(html, 'the pilot article must exist');
   const forms = rendered.flatMap(({ slug, html }) =>
     [...html.matchAll(/<form[^>]*\sdata-native-challenge(?=[\s=>])[^>]*>/g)].map(([form]) => ({ slug, form })));
   const targets = JSON.parse(readFileSync('intake/targets.json', 'utf8'));
-  const approved = cases.filter(({data}) => data.editorial.status === 'approved');
+  const approved = [...cases, ...analyses].filter(({data}) => data.editorial.status === 'approved');
   const expected = Object.fromEntries(approved.map(({slug, data}) => [slug, data.points.map(p => p.id)]));
   assert.deepEqual(targets, expected, 'Intake and the approved article catalogue must agree');
   const expectedPairs = Object.entries(expected).flatMap(([slug, points]) => points.map(point => slug + '/' + point));
@@ -497,7 +503,7 @@ test('a named source is visible before the extended evidence for the oil-sales a
 test('listing teasers are short while the original description stays searchable', () => {
   const records = JSON.parse(readFileSync('dist/archive/catalog.json', 'utf8'));
   const indexed = JSON.parse(readFileSync('dist/archive/search-index.json', 'utf8'));
-  const sourceBySlug = new Map(cases.map(c => [c.slug, c.data]));
+  const sourceBySlug = new Map([...cases, ...analyses].map(c => [c.slug, c.data]));
   for (const record of records) {
     assert.ok(record.teaser?.trim() && record.teaser.length <= 130, 'Missing or long teaser: ' + record.id);
     assert.equal(record.summary, sourceBySlug.get(record.id).standfirst);
@@ -602,7 +608,9 @@ test('each published comparison has an early route to the source and distinct co
       questions.add(question);
     }
   }
-  for (const page of [home,readFileSync('dist/archive/index.html','utf8')]) assert.match(page, /Satire first\. Then check the real reporting\./);
+  assert.match(home, /Satire first\. Then check the real reporting\./);
+  assert.match(readFileSync('dist/archive/index.html','utf8'), analyses.some(({data}) => visible(data))
+    ? /Browse satire and factual media analysis/ : /Satire first\. Then check the real reporting\./);
 });
 
 test('the Geneva comparison keeps the unmatched pass, both no-findings and all ranked results', () => {
@@ -622,4 +630,37 @@ test('the Geneva comparison keeps the unmatched pass, both no-findings and all r
   }
   assert.equal(urls.size,21);
   assert.ok(html.includes('methods/geneva-tariffs-2025.json'));
+});
+
+test('media analysis keeps both sources, factual labels and the editorial boundary', () => {
+  const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
+  const indexed = JSON.parse(readFileSync('dist/archive/search-index.json', 'utf8'));
+  for (const { slug, data } of analyses) {
+    const route = 'analysis/' + slug + '/';
+    const record = indexed.find(item => item.id === slug);
+    assert.equal(existsSync('dist/' + route + 'index.html'), visible(data));
+    assert.equal(!!record, visible(data));
+    if (!visible(data)) {
+      assert.ok(!home.includes(route) && !home.includes(data.title));
+      assert.ok(!archiveRecords.some(item => item.id === slug));
+      continue;
+    }
+    assert.equal(record.href, base + route);
+    assert.equal(record.kind, 'analysis');
+    assert.ok(record.body.includes(data.reports[0].reply.speaker));
+    const html = readFileSync('dist/' + route + 'index.html', 'utf8');
+    assert.match(html, /property="og:title" content="Media analysis/);
+    assert.match(html, /name="twitter:title" content="Media analysis/);
+    assert.doesNotMatch(html, /The opening is fiction|Draft satire|data-kind="fiction"|Satire · From a parallel universe<\/p>/);
+    assert.equal((html.match(/data-kind="report"/g) ?? []).length, data.points.length + 1);
+    assert.doesNotMatch(html.slice(html.indexOf('<footer')), /data-share=/);
+    for (const report of data.reports) {
+      for (const url of [report.url,report.reply.url]) assert.ok(decode(html).includes('href="' + url + '"'));
+      assert.ok(record.body.includes(report.title));
+    }
+    for (const point of data.points) assert.ok(html.includes('id="share-' + point.id + '"'));
+    assert.ok(html.includes('href="' + data.readerReview.check.sourceUrl + '"'));
+    assert.match(html, /How this was made/);
+    if (data.editorial.status === 'draft') assert.match(html, /noindex,nofollow/);
+  }
 });

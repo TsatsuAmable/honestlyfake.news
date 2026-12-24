@@ -70,6 +70,9 @@ test('an edited synthetic draft renders in the actual Astro template and stays o
     const html = await readFile(join(output, 'cases', name, 'index.html'), 'utf8');
     assert.match(html, /<h1[^>]*>Private editor smoke test only<\/h1>/);
     assert.match(await readFile(join(output, 'editor/previews/index.html'), 'utf8'), /cases\/editor-smoke-test-only\//);
+    const analysis = await readFile(join(output, 'analysis', 'belize-71-days', 'index.html'), 'utf8');
+    assert.match(analysis, /Media analysis/);
+    assert.match(analysis, /noindex,nofollow/);
     await access(join(output, 'editor', 'sveltia-cms.mjs'));
     await assert.rejects(access(join('dist', 'editor')));
     await assert.rejects(access(join('dist', 'cases', name)));

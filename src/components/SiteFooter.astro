@@ -1,6 +1,6 @@
 ---
 import { frontmatter as copy } from '../content/site-info/footer.md';
-const { aiDisclosure } = Astro.props;
+const { aiDisclosure, mediaAnalysis } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const legacy = Astro.url.pathname !== base + 'disclaimer/';
 ---
@@ -9,7 +9,7 @@ const legacy = Astro.url.pathname !== base + 'disclaimer/';
     <div class="site-info-footer-grid">
       <section aria-labelledby="footer-about">
         <h2 id="footer-about">{copy.aboutHeading}</h2>
-        <p>{copy.aboutSummary}</p>
+        <p>{mediaAnalysis ? 'We use satire and media analysis to examine what reporting leads us to believe.' : copy.aboutSummary}</p>
         <nav aria-label="About this site">
           <a href={base + 'about/'}>{copy.aboutLink}</a>
           <a href={base + 'methods/'}>{copy.methodsLink}</a>
@@ -19,7 +19,7 @@ const legacy = Astro.url.pathname !== base + 'disclaimer/';
         {legacy && <span id="honestly-fake"></span>}
         {legacy && <span id="technically-true"></span>}
         <h2 id="footer-disclaimer">{copy.disclaimerHeading}</h2>
-        <p>{copy.disclaimerSummary}</p>
+        <p>{mediaAnalysis ? 'Media analysis compares real reports. Our satirical stories open with fiction. The interpretation is ours.' : copy.disclaimerSummary}</p>
         <nav aria-label="Disclaimer">
           <a href={base + 'disclaimer/'}>{copy.disclaimerLink}</a>
         </nav>

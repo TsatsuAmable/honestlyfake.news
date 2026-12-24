@@ -56,9 +56,12 @@ const routeFor = (dist, file) => {
 export function writeArchiveIndex(outputDir) {
   const dir = fileURLToPath(outputDir);
   const published = JSON.parse(fs.readFileSync(path.join(dir, 'archive/catalog.json'), 'utf8'));
-  const pages = new Map((fs.existsSync(path.join(dir, 'cases')) ? walk(path.join(dir, 'cases')) : []).filter(file => file.endsWith('/index.html')).map(file => [routeFor(dir, file), file]));
+  const pages = new Map(['cases', 'analysis'].flatMap(section => {
+    const folder = path.join(dir, section);
+    return fs.existsSync(folder) ? walk(folder) : [];
+  }).filter(file => file.endsWith('/index.html')).map(file => [routeFor(dir, file), file]));
   const entries = published.map(record => {
-    const file = pages.get('/cases/' + record.id + '/');
+    const file = pages.get((record.kind === 'analysis' ? '/analysis/' : '/cases/') + record.id + '/');
     if (!file) throw new Error('Archive entry without rendered article: ' + record.id);
     const html = fs.readFileSync(file, 'utf8');
     const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? '';

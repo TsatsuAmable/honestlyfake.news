@@ -15,7 +15,7 @@ export async function buildEditor({ repo, origin, output, draftFolder, workspace
   const config = { ...makeConfig(repo), site_url: origin, display_url: origin + "/editor/previews/" };
   const temp = await mkdtemp(join(tmpdir(), 'hfn-editor-build-'));
   try {
-    for (const path of ['src', 'public', 'astro.config.mjs', 'package.json']) {
+    for (const path of ['src', 'public', 'intake/targets.json', 'astro.config.mjs', 'package.json']) {
       await cp(resolve(workspace, path), join(temp, path), { recursive: true });
     }
     const drafts = [];
